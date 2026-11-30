@@ -80,7 +80,10 @@ class, and `make images` checks the images a host holds.  Open:
 `PREFIX` env var re-tags the images (`PREFIX=archaic ./build.sh` →
 `archaic/msvc:6.0-win32`). The builder adds OCI labels for the checkout's Git
 version and commit. Use `REBREW_RELEASE_BUILD=1 ./build.sh` for release
-images. This requires a clean checkout at a version tag.
+images. This requires a clean checkout at a version tag. Before publishing,
+run `PREFIX=<build-prefix> REBREW_SMOKE_BUILT=1 sh tests/smoke.sh <profile> ...`
+on every profile selected for the release. This exercises the local images
+that will be published.
 
 The builder follows the selected images’ base
 dependency chains and builds only the required shared bases, in order: `rebrew/base` (Debian + wine/wibo/dosbox), `rebrew/base-noble`
@@ -154,8 +157,8 @@ A tag built before a re-pin keeps serving the old compiler until it is
 rebuilt; this is the check that sees it.  Run it before publishing.
 
 `make smoke` is the Docker-requiring counterpart: it builds one image per
-runtime class and compiles with it, which is how "the build succeeded but the
-compiler emitted nothing" gets caught (see below).  It is not part of
+runtime class. A valid fixture must produce exactly its declared artifact.
+A malformed fixture must fail and leave no artifacts. It is not part of
 `make test` because it needs network and, for the dosemu2 family, `/dev/kvm`
 (skipped with a line where it is missing).  On an engine whose default
 seccomp profile refuses 32-bit sockets (Docker 29.4.2), it runs the Wine cases

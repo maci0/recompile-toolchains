@@ -48,6 +48,7 @@ class TestManifestField(unittest.TestCase):
                 self.assertEqual(_field(profile, "host_dir"), entry["host_dir"])
                 self.assertEqual(_field(profile, "arg_style"), entry.get("arg_style", ""))
                 self.assertEqual(_field(profile, "runner"), _runner(entry))
+                self.assertEqual(_field(profile, "log"), entry["recipe"]["wrapper"].get("log", ""))
 
     def test_the_recipe_env_selects_the_runner(self) -> None:
         # psyq-4.0's recipe sets REBREW_RUNNER=wibo; psyq-4.6 runs the default wine.
@@ -62,7 +63,9 @@ class TestManifestField(unittest.TestCase):
 
 
 class TestSmoke(unittest.TestCase):
-    def run_smoke(self, profile: str) -> tuple[str, list[str]]:
+    def run_smoke(
+        self, profile: str, *, fault: str = "", built: bool = False
+    ) -> tuple[str, list[str]]:
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory)
             docker = work / "docker"
@@ -75,8 +78,22 @@ while [ "$#" -gt 0 ]; do
         --entrypoint) exit 124 ;;
         -v)
             mount="${2%:/work}"
-            printf 'fixture\n' > "$mount/t.o"
-            printf 'fixture\n' > "$mount/t.obj"
+            case "$*" in
+                *' /c t.c') artifact=t.obj ;;
+                *) artifact=t.o ;;
+            esac
+            if grep -Fq '(x + )' "$mount/t.c"; then
+                case "$SMOKE_FAULT" in
+                    accepted) exit 0 ;;
+                    leaked) touch "$mount/$artifact" ;;
+                    unavailable) exit 127 ;;
+                esac
+                exit 1
+            fi
+            printf 'fixture\n' > "$mount/$artifact"
+            if [ "$SMOKE_FAULT" = extra ]; then
+                touch "$mount/extra.o"
+            fi
             exit ;;
     esac
     shift
@@ -96,30 +113,52 @@ done
                     PATH=f"{work}:{os.environ['PATH']}",
                     PREFIX="fixture",
                     DOCKER_LOG=str(log),
+                    REBREW_SMOKE_BUILT=str(int(built)),
+                    SMOKE_FAULT=fault,
                 ),
                 capture_output=True,
                 text=True,
                 check=False,
                 timeout=_TIMEOUT_SECONDS,
             )
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            return result.stdout, log.read_text().splitlines() if log.exists() else []
+            output = result.stdout + result.stderr
+            self.assertEqual(result.returncode, int(bool(fault)), output)
+            return output, log.read_text().splitlines() if log.exists() else []
 
     def test_smoke_runs_and_probes_the_tag_it_builds(self) -> None:
         _, calls = self.run_smoke("msvc-6.0-sp6")
         tag = "fixture/msvc:6.0-sp6-win32"
         self.assertTrue(any(f"-t {tag} " in call for call in calls), calls)
-        self.assertEqual(len([call for call in calls if call.startswith("run ")]), 2, calls)
+        self.assertEqual(len([call for call in calls if call.startswith("run ")]), 3, calls)
         for call in calls:
             if call.startswith("run "):
                 self.assertIn(f" {tag} ", call)
+
+    def test_prebuilt_smoke_does_not_rebuild_or_pull(self) -> None:
+        _, calls = self.run_smoke("ido-4.1", built=True)
+        self.assertEqual(len(calls), 2, calls)
+        for call in calls:
+            self.assertTrue(call.startswith("run "), call)
+            self.assertIn("--pull=never", call)
+
+    def test_smoke_rejects_incorrect_exit_or_output(self) -> None:
+        for fault, expected in (
+            ("accepted", "invalid source exited 0"),
+            ("leaked", "invalid source exited 1"),
+            ("unavailable", "invalid source exited 127"),
+            ("extra", "expected exactly t.o"),
+        ):
+            with self.subTest(fault=fault):
+                output, _ = self.run_smoke("ido-4.1", fault=fault, built=True)
+                self.assertIn(expected, output)
 
     def test_explicit_dosemu_profile_requires_kvm(self) -> None:
         output, calls = self.run_smoke("psyq-3.3")
         if Path("/dev/kvm").exists():
             runs = [call for call in calls if call.startswith("run ")]
-            self.assertEqual(len(runs), 1, calls)
-            self.assertIn(" --device /dev/kvm ", runs[0])
+            self.assertEqual(len(runs), 2, calls)
+            for run in runs:
+                self.assertIn(" --device /dev/kvm ", run)
         else:
             self.assertIn("skipping psyq-3.3: no /dev/kvm", output)
             self.assertEqual(calls, [])

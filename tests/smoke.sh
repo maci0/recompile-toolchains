@@ -10,6 +10,7 @@
 #
 # Usage:  tests/smoke.sh [profile ...]     (default: one image per runtime)
 #
+# Set REBREW_SMOKE_BUILT=1 to run locally built images under PREFIX.
 # Needs Docker and network access for the first build of each image.  The
 # dosemu2 images additionally need /dev/kvm (GitHub's ubuntu runners have it)
 # and are skipped with a message where it is missing, so the same script runs
@@ -40,15 +41,8 @@ command -v file >/dev/null 2>&1 || {
 
 # Scratch lives in the repository's ignored .scratch/, on disk: never a tmpfs.
 mkdir -p "$REPO/.scratch"
-work="$(mktemp -d "$REPO/.scratch/smoke.XXXXXX")"
-trap 'rm -rf "$work"' EXIT
-# The toolchain images drop to uid 1000 (`rebrew`), so the mount must be
-# readable *and writable* by that uid.  `mktemp -d` is 0700, and a CI runner's
-# user is uid 1001, not 1000: without this the container cannot traverse the
-# mount (every compile reports "no readable source file") or write the object
-# back.  0777 on a throwaway scratch dir is deliberate — a real `-v "$PWD":/work`
-# works because a developer's uid is normally 1000.
-chmod 777 "$work"
+scratch="$(mktemp -d "$REPO/.scratch/smoke.XXXXXX")"
+trap 'rm -rf "$scratch"' EXIT
 
 fail=0
 ran=0
@@ -62,18 +56,23 @@ wine_engine=""
 # until `timeout` stops it (124); a refused one exits at once.
 wine_probe() {
     [ -z "$wine_engine" ] || return 0
-    if docker run --rm --network=none --entrypoint timeout "$1" \
-        3 /usr/lib/wine/wineserver32 -f -p0 >"$work/probe.log" 2>&1; then
+    if docker run --rm --pull=never --network=none --entrypoint timeout "$1" \
+        3 /usr/lib/wine/wineserver32 -f -p0 >"$scratch/probe.log" 2>&1; then
         _status=0
     else
         _status=$?
     fi
-    if [ "$_status" -ne 124 ] && grep -q 'socket: Function not implemented' "$work/probe.log"; then
+    if [ "$_status" -ne 124 ] && grep -q 'socket: Function not implemented' "$scratch/probe.log"; then
         wine_engine=refused
         echo "-- this engine's seccomp profile refuses a 32-bit socket (wineserver: socket: Function not implemented); Wine cases run with --security-opt seccomp=unconfined"
     else
         wine_engine=ok
     fi
+}
+
+# Everything except the fixture and the wrapper's declared DOSBox log is an output.
+artifacts() {
+    find "$1" -mindepth 1 ! -path "$1/$source" ! -path "$1/${diagnostic:-$source}"
 }
 
 # run_case <profile> <arguments> <artifact> <expected-fragment> [extra docker args...]
@@ -105,21 +104,35 @@ run_case() {
     fi
     tag="$PREFIX/${host_dir%%/*}:${host_dir#*/}"
     echo "== $profile ($tag)"
-    case "$profile" in
-        delphi-1.0)
-            printf 'program Hello; begin WriteLn(42); end.\n' > "$work/t.dpr"
-            chmod 644 "$work/t.dpr"
+    fixture="$(mktemp -d "$scratch/case.XXXXXX")"
+    work="$fixture/valid"
+    reject="$fixture/invalid"
+    log="$fixture/compile.log"
+    # The image user is uid 1000 and CI runs as uid 1001.
+    mkdir -m 777 "$work" "$reject"
+    diagnostic="$(sh tests/manifest_field.sh "$profile" log)"
+    case "$args" in
+        t.dpr)
+            source=t.dpr
+            diagnostic=dccout.txt
+            printf 'program Hello; begin WriteLn(42); end.\n' > "$work/$source"
+            printf 'program Hello; begin WriteLn(42 + ); end.\n' > "$reject/$source"
             ;;
         *)
-            printf 'int f(int x){return x+1;}\n' > "$work/t.c"
-            chmod 644 "$work/t.c"
+            case "$args" in
+                *t.cpp*) source=t.cpp ;;
+                *) source=t.c ;;
+            esac
+            printf 'int f(int x) { return x + 1; }\n' > "$work/$source"
+            printf 'int f(int x) { return (x + ); }\n' > "$reject/$source"
             ;;
     esac
-    rm -f "$work/t.o" "$work/t.obj" "$work/t.OBJ" "$work/T.OBJ" "$work/t.EXE" "$work/T.EXE"
+    chmod 644 "$work/$source" "$reject/$source"
     ran=$((ran + 1))
-    if ! PREFIX="$PREFIX" ./build.sh "$host_dir" >"$work/build.log" 2>&1; then
+    if [ "${REBREW_SMOKE_BUILT:-0}" != 1 ] &&
+        ! PREFIX="$PREFIX" ./build.sh "$host_dir" >"$fixture/build.log" 2>&1; then
         echo "FAIL $profile: build failed" >&2
-        tail -20 "$work/build.log" >&2
+        tail -20 "$fixture/build.log" >&2
         fail=$((fail + 1))
         return 0
     fi
@@ -131,19 +144,20 @@ run_case() {
         fi
     fi
     # shellcheck disable=SC2086  # args are a deliberately word-split list
-    if ! docker run --rm "$@" -v "$work":/work -w /work "$tag" \
-        $args >"$work/compile.log" 2>&1; then
+    if ! docker run --rm --pull=never --network=none "$@" -v "$work":/work -w /work "$tag" \
+        $args >"$log" 2>&1; then
         echo "FAIL $profile: compile failed" >&2
-        tail -20 "$work/compile.log" >&2
+        tail -20 "$log" >&2
         fail=$((fail + 1))
         return 0
     fi
     # DOSBox keeps the stem's case and uppercases the extension (t.OBJ), and
     # Borland writes .obj for a .c source, so match the name case-insensitively.
-    artifact="$(find "$work" -maxdepth 1 -iname "$artifact_name" | head -n 1)"
-    if [ -z "$artifact" ] || [ ! -s "$artifact" ]; then
-        echo "FAIL $profile: no object produced" >&2
-        tail -20 "$work/compile.log" >&2
+    artifact="$(find "$work" -maxdepth 1 -type f -iname "$artifact_name")"
+    outputs="$(artifacts "$work")"
+    if [ "$outputs" != "$artifact" ] || [ ! -s "$artifact" ]; then
+        printf 'FAIL %s: expected exactly %s, found [%s]\n' "$profile" "$artifact_name" "$outputs" >&2
+        tail -20 "$log" >&2
         fail=$((fail + 1))
         return 0
     fi
@@ -151,6 +165,21 @@ run_case() {
     kind="$(file -b "$artifact")"
     if [ -n "$expect" ] && ! printf '%s' "$kind" | grep -q "$expect"; then
         echo "FAIL $profile: object is '$kind' (wanted $expect)" >&2
+        fail=$((fail + 1))
+        return 0
+    fi
+    # Exit 124 and above includes Docker, timeout, and runner failures.
+    # shellcheck disable=SC2086  # args are a deliberately word-split list
+    if docker run --rm --pull=never --network=none "$@" -v "$reject":/work -w /work "$tag" \
+        $args >"$log" 2>&1; then
+        status=0
+    else
+        status=$?
+    fi
+    outputs="$(artifacts "$reject")"
+    if [ "$status" -eq 0 ] || [ "$status" -ge 124 ] || [ -n "$outputs" ]; then
+        printf 'FAIL %s: invalid source exited %s, outputs [%s]\n' "$profile" "$status" "$outputs" >&2
+        tail -20 "$log" >&2
         fail=$((fail + 1))
         return 0
     fi
@@ -164,7 +193,7 @@ run_case() {
     fi
     case "$profile" in
         *-maspsx-4ffa8b5)
-            if ! docker run --rm --network=none --entrypoint python3 \
+            if ! docker run --rm --pull=never --network=none --entrypoint python3 \
                 -w /opt/maspsx "$tag" -m unittest discover -s tests -t . \
                 >"$work/compile.log" 2>&1; then
                 echo "FAIL $profile: upstream maspsx regression tests failed" >&2
@@ -177,7 +206,7 @@ run_case() {
     esac
     case "$profile" in
         saturn-cygnus-2.7-96Q3-native|shc-5.0r32-sh2|*-daze-0.3.0)
-            if ! docker run --rm -v "$work":/work -w /work "$tag" \
+            if ! docker run --rm --pull=never --network=none -v "$work":/work -w /work "$tag" \
                 -o t.o -c t.c >"$work/compile.log" 2>&1; then
                 echo "FAIL $profile: cannot replace an output named before the source" >&2
                 fail=$((fail + 1))
@@ -186,7 +215,7 @@ run_case() {
             case "$profile" in
                 *-daze-0.3.0)
                     cp "$work/t.c" "$work/expected-source"
-                    if docker run --rm -v "$work":/work -w /work "$tag" \
+                    if docker run --rm --pull=never --network=none -v "$work":/work -w /work "$tag" \
                         -o t.c -c t.c >"$work/compile.log" 2>&1 \
                         || ! cmp -s "$work/t.c" "$work/expected-source"; then
                         echo "FAIL $profile: source/output collision was not refused safely" >&2
@@ -202,7 +231,7 @@ run_case() {
             printf 'keep existing output\n' > "$work/t.o"
             cp "$work/t.o" "$work/expected"
             printf 'this is not C;\n' > "$work/t.c"
-            if docker run --rm -v "$work":/work -w /work "$tag" \
+            if docker run --rm --pull=never --network=none -v "$work":/work -w /work "$tag" \
                 -o t.o -c t.c >"$work/compile.log" 2>&1; then
                 echo "FAIL $profile: accepted invalid C" >&2
                 fail=$((fail + 1))
@@ -216,7 +245,7 @@ run_case() {
             ;;
         *) ;;
     esac
-    echo "ok  $profile: $kind"
+    echo "ok  $profile: $kind, invalid source rejected without an artifact"
     return 0
 }
 
@@ -244,7 +273,8 @@ delphi_module_names() {
         printf 'program Hello; begin WriteLn(42); end.\n' > "$work/$_src"
         chmod 644 "$work/$_src"
         rm -f "$work/$_exe"
-        if ! docker run --rm -v "$work":/work -w /work "$1" "$_src" >"$work/compile.log" 2>&1; then
+        if ! docker run --rm --pull=never --network=none -v "$work":/work -w /work "$1" \
+            "$_src" >"$work/compile.log" 2>&1; then
             echo "FAIL delphi-1.0: $_src did not compile" >&2
             tail -20 "$work/compile.log" >&2
             return 0
@@ -275,6 +305,7 @@ if [ "$#" -gt 0 ]; then
                 run_case "$profile" '-c t.c -o t.o' t.o 'Renesas SH' ;;
             gcc-16.2.0|clang-23.1.4)
                 run_case "$profile" '-c t.c -o t.o' t.o 'x86-64' ;;
+            gcc-*-cxx|ido-*-cxx) run_case "$profile" '-c t.cpp -o t.o' t.o '' ;;
             *)
                 # The image's argument dialect decides the invocation: `cl`
                 # ignores `-o` and writes t.obj, so a POSIX call reads as

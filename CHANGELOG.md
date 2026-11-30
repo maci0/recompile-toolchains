@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Smoke each selected compiler with valid and malformed source, and let release builds check their existing local images before publishing.
+
 - Return the real IRIX child wait status in IDO 4.1 so a failed compiler stage cannot produce a successful compile result.
 
 - Make the Borland C++ 3.1 decomp.me install readable and traversable by the runtime user so the wrapper can stage the compiler.

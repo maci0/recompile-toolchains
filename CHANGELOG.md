@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The DOS Saturn Cygnus wrapper now stops when preprocessing, compilation or assembly fails. It discards the host preprocessor's incompatible line-zero markers so valid source compiles without a spurious DOS compiler error.
+
 - Stop the DOS PSY-Q 2.6.3 and 3.x wrappers when the compiler or assembler fails. A rejected source could previously return a converted object from partial assembly.
 
 ## [1.19.4] - 2026-11-30

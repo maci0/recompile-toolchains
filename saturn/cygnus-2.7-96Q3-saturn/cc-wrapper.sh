@@ -42,32 +42,36 @@ _work="$(mktemp -d)" || rebrew_die "cannot create a temporary directory"
 trap "rm -rf '$_work'" EXIT
 cd "$_work" || rebrew_die "cannot enter temporary directory"
 
-# The DOS side sees this directory as drive D:; CRLF input because CPP.EXE is
-# a DOS binary.
-# shellcheck disable=SC2086  # CC_FLAGS is a deliberate flag list, word-split
-/usr/bin/cpp -E "$SRC_ABS" | unix2dos > dos_src.c \
-    || rebrew_die "preprocessing $SRC failed"
+# The DOS preprocessor turns GNU cpp's line-zero markers into invalid line -1
+# markers. Keep the numbered source markers for diagnostics.
+/usr/bin/cpp -E "$SRC_ABS" > input.i \
+    || rebrew_stage_error "$?" "preprocessing $SRC failed"
+sed '/^# 0 /d' input.i > dos_src.c || rebrew_die "line filtering for $SRC failed"
+unix2dos -q dos_src.c || rebrew_die "line conversion for $SRC failed"
 
 rebrew_dosemu_run "$_work" /opt/saturn-cygnus \
     "CPP.EXE D:\\dos_src.c -o D:\\src_proc.c"
-if [ ! -s "$_work/src_proc.c" ]; then
+if [ "$DOSEMU_STATUS" -ne 0 ] || [ ! -s "$_work/src_proc.c" ]; then
     _note=$(rebrew_dosemu_failure_note)
-    rebrew_die "cpp.exe produced no preprocessed source for $SRC$_note"
+    tail -n 12 "$_work/dosemu.log" >&2
+    rebrew_stage_error "$DOSEMU_STATUS" "cpp.exe failed for $SRC$_note"
 fi
 
 # shellcheck disable=SC2086  # CC_FLAGS is a flag list, word-split
 rebrew_dosemu_run "$_work" /opt/saturn-cygnus \
     "CC1.EXE -quiet $CC_FLAGS D:\\src_proc.c -o D:\\output.s"
-if [ ! -s "$_work/output.s" ]; then
+if [ "$DOSEMU_STATUS" -ne 0 ] || [ ! -s "$_work/output.s" ]; then
     _note=$(rebrew_dosemu_failure_note)
-    rebrew_die "cc1.exe produced no assembly for $SRC$_note"
+    tail -n 12 "$_work/dosemu.log" >&2
+    rebrew_stage_error "$DOSEMU_STATUS" "cc1.exe failed for $SRC$_note"
 fi
 
 rebrew_dosemu_run "$_work" /opt/saturn-cygnus \
     "AS.EXE D:\\output.s -o D:\\output.o"
-if [ ! -s "$_work/output.o" ]; then
+if [ "$DOSEMU_STATUS" -ne 0 ] || [ ! -s "$_work/output.o" ]; then
     _note=$(rebrew_dosemu_failure_note)
-    rebrew_die "as.exe produced no object for $SRC$_note"
+    tail -n 12 "$_work/dosemu.log" >&2
+    rebrew_stage_error "$DOSEMU_STATUS" "as.exe failed for $SRC$_note"
 fi
 
 # The archive's DOS OBJCOPY.EXE cannot do this conversion under dosemu2

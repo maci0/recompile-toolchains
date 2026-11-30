@@ -12,11 +12,16 @@ rebrew_die() {
     exit 1
 }
 
-# A stage has already logged its watchdog timeout.
 rebrew_stage_error() {
-    [ "$1" -ne 124 ] || exit 124
+    _stage_status="$1"
     shift
-    rebrew_die "$@"
+    case "$_stage_status" in
+        124|125|126|127|137|143)
+            echo "rebrew: $*" >&2
+            exit "$_stage_status"
+            ;;
+        *) rebrew_die "$@" ;;
+    esac
 }
 
 # rebrew_timeout_secs <default> <value> <name> — echoes the effective
@@ -311,10 +316,10 @@ rebrew_dosbox_collect() {
     _note=$(rebrew_dosbox_failure_note)
     if [ -f "$_sandbox/$_sandbox_log" ]; then
         _log="$(cat "$_sandbox/$_sandbox_log" 2>/dev/null)"
-        rebrew_die "$6${_note} (see /work/$_work_log); compiler log:
+        rebrew_stage_error "${DOSBOX_STATUS:-0}" "$6${_note} (see /work/$_work_log); compiler log:
 $_log"
     fi
-    rebrew_die "$6${_note} (no compiler log written)"
+    rebrew_stage_error "${DOSBOX_STATUS:-0}" "$6${_note} (no compiler log written)"
 }
 
 # rebrew_dosbox_compile <tree> <tmp-prefix> <autoexec> <log-name> — the

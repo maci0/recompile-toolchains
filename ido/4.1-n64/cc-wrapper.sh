@@ -43,7 +43,7 @@ case "$OUT" in /*) OUT_ABS="$OUT" ;; *) OUT_ABS="$(pwd)/$OUT" ;; esac
 ( rebrew_exec /opt/ido-4.1/usr/bin/qemu-irix-4.0 -silent -L /opt/ido-4.1 \
     /opt/ido-4.1/usr/bin/cc -I /opt/ido-4.1/usr/include \
     -EL -c -Xcpluscomm $CC_FLAGS -o "$OUT_ABS" "$SRC_ABS" ) \
-    || rebrew_die "qemu-irix-4.0 / IDO 4.1 failed on $SRC"
+    || rebrew_stage_error "$?" "qemu-irix-4.0 / IDO 4.1 failed on $SRC"
 
 [ -s "$OUT_ABS" ] || rebrew_die "IDO 4.1 produced no object for $SRC"
 

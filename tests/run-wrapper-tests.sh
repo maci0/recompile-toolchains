@@ -281,6 +281,17 @@ case "$out" in
   *) echo "FAIL watchdog kill fails loudly: st=$st out=[$out]"; fail=1 ;;
 esac
 
+# Staged wrappers preserve the runner statuses used for infrastructure failures.
+for status in 1 2 124 125 126 127 137 143; do
+  expected=$status
+  [ "$status" -ne 2 ] || expected=1
+  STUB_STATUS="$status" PATH="$BIN:$PATH" sh -c '
+    . "$1"
+    ( rebrew_run compiler.exe ) || rebrew_stage_error "$?" "compiler stage failed"
+  ' sh "$WC" >/dev/null 2>&1
+  check "staged runner exit $status" "$expected" "$?"
+done
+
 # 13. rebrew_dosbox_collect: artifact-or-die contract with the embedded log
 SBOX2="$TMP/sbox2"
 mkdir -p "$SBOX2"
@@ -299,6 +310,7 @@ case "$out" in
   *) echo "FAIL collect die message: [$out]"; fail=1 ;;
 esac
 out=$(sh -c ". '$WC'; DOSBOX_STATUS=124; rebrew_dosbox_collect $COLLECT_ARGS" 2>&1)
+check "collect preserves the DOSBox timeout status" "124" "$?"
 case "$out" in
   *"DOSBox was killed after exceeding REBREW_DOSBOX_TIMEOUT (see /work/tcout.txt)"*)
     echo "ok   collect appends the DOSBox timeout note" ;;

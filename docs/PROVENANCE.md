@@ -101,10 +101,22 @@ also read:
 
 ## Image repairs
 
-- `borland-3.1-decompme`: the pinned archive installs its compiler tree
+- The pinned `borland-3.1-decompme` archive installs its compiler tree
   with mode 0700. The build makes it readable and traversable so uid 1000
   can stage it. A local rebuilt image compiled a C fixture to OMF and
   rejected malformed C with exit 1 and no object.
+- The pinned x86-64 QEMU binary in `ido-4.1` mishandles IRIX syscall
+  1007 (`wait`). Linux returned status 0x100 for a failed `accom`, but
+  the emulator left the guest's `v1` at zero. The driver stored that
+  zero in its status pointer and proceeded to assembly. The build
+  verifies both emulator digests around a 26-byte patch at 0x6ee11.
+  At that offset the wait has succeeded and its PID is saved. The
+  patch loads the host wait status from `-0x1330(%rbp)`, calls
+  `host_to_target_waitstatus` (0x63d77), loads the guest CPU state
+  from `-0x1758(%rbp)`, copies `eax` to its `v1` slot (offset 12),
+  and jumps to the existing return path (0x6ef41). The valid fixture
+  produced identical ECOFF bytes and the invalid one exited 1 without
+  an object. The patch touches only the emulator executable.
 
 ## Community id mappings
 

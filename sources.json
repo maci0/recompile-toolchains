@@ -7730,8 +7730,24 @@
           "cmd": "chmod +x /opt/ido-4.1/usr/bin/qemu-irix-4.0"
         },
         {
+          "op": "script",
+          "run": "qemu=/opt/ido-4.1/usr/bin/qemu-irix-4.0"
+        },
+        {
+          "op": "script",
+          "run": "printf '%s  %s\\n' 877233f21ff0c4e017cc78ecfd2878a3e97f333c2cb660921f3229bae00a2f42 \"$qemu\" | sha256sum -c -"
+        },
+        {
+          "op": "script",
+          "run": "printf '%b' '\\0213\\0275\\0320\\0354\\0377\\0377\\0350\\0133\\0117\\0377\\0377\\0110\\0213\\0215\\0250\\0350\\0377\\0377\\0211\\0101\\0014\\0351\\0026\\0001\\0000\\0000' | dd of=\"$qemu\" bs=1 seek=$((0x6ee11)) conv=notrunc status=none"
+        },
+        {
+          "op": "script",
+          "run": "printf '%s  %s\\n' e7fbc55fdac568726197985cf33fa03f0024204e0e5ca00858dfd645a3396e94 \"$qemu\" | sha256sum -c -"
+        },
+        {
           "op": "check_run",
-          "cmd": "/opt/ido-4.1/usr/bin/qemu-irix-4.0 --version 2>&1 | head -1 || true"
+          "cmd": "\"$qemu\" -version"
         }
       ],
       "env": {},

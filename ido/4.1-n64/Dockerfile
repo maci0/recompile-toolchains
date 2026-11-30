@@ -26,7 +26,11 @@ RUN rm -rf /var/lib/apt/lists/* \
     && chmod -R a+rX /opt/ido-4.1 \
     && rm /tmp/ido41.tar.gz \
     && chmod +x /opt/ido-4.1/usr/bin/qemu-irix-4.0 \
-    && /opt/ido-4.1/usr/bin/qemu-irix-4.0 --version 2>&1 | head -1 || true
+    && qemu=/opt/ido-4.1/usr/bin/qemu-irix-4.0 \
+    && printf '%s  %s\n' 877233f21ff0c4e017cc78ecfd2878a3e97f333c2cb660921f3229bae00a2f42 "$qemu" | sha256sum -c - \
+    && printf '%b' '\0213\0275\0320\0354\0377\0377\0350\0133\0117\0377\0377\0110\0213\0215\0250\0350\0377\0377\0211\0101\0014\0351\0026\0001\0000\0000' | dd of="$qemu" bs=1 seek=$((0x6ee11)) conv=notrunc status=none \
+    && printf '%s  %s\n' e7fbc55fdac568726197985cf33fa03f0024204e0e5ca00858dfd645a3396e94 "$qemu" | sha256sum -c - \
+    && "$qemu" -version
 
 COPY cc-wrapper.sh /usr/local/bin/cc
 RUN chmod +x /usr/local/bin/cc

@@ -299,6 +299,7 @@ ido-4.1|-c t.c -o t.o|t.o|MIPS
 msvc-6.0-sp6|/c t.c|t.obj|COFF
 icc-5.0.1-010525z|-c t.c -o t.obj|t.obj|COFF
 borland-5.6|-c t.c|t.obj|relocatable
+borland-3.1-decompme|t.c|t.obj|relocatable
 msc-6.0|t.c|t.obj|relocatable
 delphi-1.0|t.dpr|t.exe|MS-DOS
 psyq-4.0|-c t.c -o t.o|t.o|MIPS

@@ -99,6 +99,13 @@ also read:
 
 - `github.com/archaic-toolchains/dosemu2-noble` hosts our copies of the `dosemu2/ppa` and `stsp-0/dj64` PPA builds: `dosemu2` (x86 virtualisation for DOS), `fdpp`/`libfdpp35`/`libfdldr35` (the FreeDOS++ kernel), `comcom64`/`comcom32`, and the dj64 DPMI host (`dj64`, `djstub`, `libdjstub64-0`, `libdjdev64-0`) that lets DJGPP `go32` binaries run under dosemu2: the DOS runtime the 16-bit toolchains run on (GPL)
 
+## Image repairs
+
+- `borland-3.1-decompme`: the pinned archive installs its compiler tree
+  with mode 0700. The build makes it readable and traversable so uid 1000
+  can stage it. A local rebuilt image compiled a C fixture to OMF and
+  rejected malformed C with exit 1 and no object.
+
 ## Community id mappings
 
 decomp.me names some of these compilers differently.  Where the images

@@ -1626,6 +1626,10 @@
           "into": "/opt/bcc3.1dm"
         },
         {
+          "op": "chmod",
+          "cmd": "chmod -R a+rX /opt/bcc3.1dm"
+        },
+        {
           "op": "rm",
           "cmd": "rm -rf /tmp/bcc"
         },

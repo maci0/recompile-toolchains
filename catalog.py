@@ -1142,6 +1142,13 @@ def provenance(entries: dict[str, dict[str, object]]) -> str:
 
     out += [
         "",
+        "## Image repairs",
+        "",
+        "- `borland-3.1-decompme`: the pinned archive installs its compiler tree",
+        "  with mode 0700. The build makes it readable and traversable so uid 1000",
+        "  can stage it. A local rebuilt image compiled a C fixture to OMF and",
+        "  rejected malformed C with exit 1 and no object.",
+        "",
         "## Community id mappings",
         "",
         "decomp.me names some of these compilers differently.  Where the images",

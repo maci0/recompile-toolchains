@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Stop the DOS PSY-Q 2.6.3 and 3.x wrappers when the compiler or assembler fails. A rejected source could previously return a converted object from partial assembly.
+
 ## [1.19.4] - 2026-11-30
 
 - Smoke each selected compiler with valid and malformed source, and let release builds check their existing local images before publishing.

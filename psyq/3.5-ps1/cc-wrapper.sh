@@ -63,19 +63,19 @@ unix2dos < input.i > dos_src.c || rebrew_die "line conversion for $SRC failed"
 } > COMPILE.BAT
 
 rebrew_dosemu_run "$_work" /opt/psyq-3.5 "D:\\COMPILE.BAT"
-if [ ! -s "$_work/output.s" ]; then
+if [ "$DOSEMU_STATUS" -ne 0 ] || [ ! -s "$_work/output.s" ]; then
     # Assign first: SC2312 — a command substitution inside the message would
     # mask rebrew_dosemu_failure_note's own exit status.
     _note=$(set -e; rebrew_dosemu_failure_note)
-    printf 'cc1psx produced no assembly for %s%s\n' "$SRC" "$_note" >&2
-    sed -n '$p' "$_work/dosemu.log" >&2 2>/dev/null
-    exit 1
+    tail -n 12 "$_work/dosemu.log" >&2
+    rebrew_stage_error "$DOSEMU_STATUS" "cc1psx failed for $SRC$_note"
 fi
 
 rebrew_dosemu_run "$_work" /opt/psyq-3.5 "ASPSX.EXE -quiet D:\\output.s -o D:\\output.obj"
-if [ ! -s "$_work/output.obj" ]; then
+if [ "$DOSEMU_STATUS" -ne 0 ] || [ ! -s "$_work/output.obj" ]; then
     _note=$(set -e; rebrew_dosemu_failure_note)
-    rebrew_die "aspsx produced no object for $SRC$_note"
+    tail -n 12 "$_work/dosemu.log" >&2
+    rebrew_stage_error "$DOSEMU_STATUS" "aspsx failed for $SRC$_note"
 fi
 
 /opt/psyq-3.5/psyq-obj-parser "$_work/output.obj" -o "$OUT_ABS"

@@ -15,6 +15,19 @@ migration = importlib.import_module("tools.migrate.verify_migration")
 
 
 class TestMigration(unittest.TestCase):
+    def test_only_the_known_source_label_move_is_acknowledged(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            old, new = root / "old", root / "new"
+            old.mkdir()
+            new.mkdir()
+            label = 'LABEL org.opencontainers.image.source="https://github.com/maci0/{}"\n'
+            (old / "Dockerfile").write_text(label.format("rebrew"))
+            (new / "Dockerfile").write_text(label.format("recompile-toolchains"))
+            self.assertEqual(migration.diff(old, migration.unmirrored(new, root / "compared")), [])
+            (new / "Dockerfile").write_text(label.format("unreviewed"))
+            self.assertTrue(migration.diff(old, migration.unmirrored(new, root / "changed")))
+
     def test_install_steps_after_inline_wrapper_are_compared(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             old, new = Path(temporary) / "old", Path(temporary) / "new"

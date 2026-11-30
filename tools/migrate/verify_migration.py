@@ -108,11 +108,15 @@ COMMIT_ARCHIVES: dict[str, CommitArchive] = json.loads(
 
 
 def predecessors() -> dict[str, str]:
-    """Every pin string to read as the one it replaced: mirror URLs and commit archives."""
+    """Every pinned or labelled string to read as the one it replaced."""
     found = dict(MIRRORS)
     for url, archive in COMMIT_ARCHIVES.items():
         found[url] = archive["branch"]
         found[archive["sha256"]] = archive["branch_sha256"]
+    # The generated image label now names the repository that builds it.
+    found['org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains"'] = (
+        'org.opencontainers.image.source="https://github.com/maci0/rebrew"'
+    )
     return found
 
 
@@ -176,7 +180,7 @@ QUALIFIED_REPAIRS: dict[str, str] = {
     "agbcc-old-gba": "74f028cd719034d83608501562ef96163213bafb9fbc3b57e4ce0ec49367eefa",
     "agbccpp": "bd9ba1351e3334233802ddfa71dcffec9fa5b895e75c91a270188f0de5a19c1b",
     "gcc-2.8.1-pm": "f7d4c1539c74ab2d48142cdcafd73f6f941bb2e82009f2a2549e09bc8e0f7b36",
-    "ido-4.1": "6b0a18def4d67e7a84dafe6a1aa3dfa164cd68bce725e6753d528b48112ac7d7",
+    "ido-4.1": "503534d74460dcbc93c2c1ace6ddd1284d1beebda8a34917ed25f85d2a1595fe",
     "msc-6.0": "6f967ae6409917976bc6602e3fe1612aa2bb6defaffa523142b20ed504fe87f8",
     "psyq-4.6": "88638dfdc721a4669ab8bd84cefb128537a30974261e7026b986974786e51ec3",
     "shc-5.0r10": "396959d62ca8c0785186efd53cdab980b8bea19e9fce00b56ad07761318e7fb0",

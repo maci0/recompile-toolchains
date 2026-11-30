@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew Microsoft C 5.1 (DOS)" \
       org.opencontainers.image.description="Microsoft C 5.1 (16-bit DOS compiler, DOSBox) toolchain image"

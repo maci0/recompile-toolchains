@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew IA-16 GCC 6.3.0 (20260612)" \
       org.opencontainers.image.description="Pinned IA-16 GCC, binutils, newlib and libi86 for segmented 16-bit DOS code"

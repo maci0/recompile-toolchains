@@ -31,7 +31,7 @@ FROM ${NOBLE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew base-dosemu (dosemu2 + dj64 runtime layer)" \
       org.opencontainers.image.description="dosemu2/dj64 runtime base for 16-bit DOS toolchain images (needs --device /dev/kvm)"

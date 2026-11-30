@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew Android NDK r8e GCC 4.4.3 (x86)" \
       org.opencontainers.image.description="Android NDK r8e GCC 4.4.3 (i686-linux-android, native x86_64) toolchain image"

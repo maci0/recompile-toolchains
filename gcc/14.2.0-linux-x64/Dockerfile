@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew GCC 14.2.0 (ELF/x86_64, native, C)" \
       org.opencontainers.image.description="GCC 14.2.0 (ELF/x86_64, C only, built from source) toolchain image"

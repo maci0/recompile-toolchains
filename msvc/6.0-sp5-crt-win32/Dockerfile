@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew MSVC 6.0-sp5 with native VC6 CRT (win32, wine)" \
       org.opencontainers.image.description="Stock SP5 tools and archives; pinned Microsoft MSVCRT 6.0.8797 for native import qsort ordering"

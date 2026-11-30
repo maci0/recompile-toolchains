@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew bootlin-m68k-glibc-2026.08-1" \
       org.opencontainers.image.description="bootlin-m68k-glibc-2026.08-1 pinned compiler toolchain image"

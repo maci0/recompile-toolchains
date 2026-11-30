@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew Open Watcom 2.0 (win32, native) 2026-10-01" \
       org.opencontainers.image.description="Open Watcom 2.0 (win32, native) toolchain image 2026-10-01"

@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew Clang 3.9.1 (Switch)" \
       org.opencontainers.image.description="Clang 3.9.1 (LLVM prebuilt, native x86_64, Switch decomp) toolchain image"

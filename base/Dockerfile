@@ -73,7 +73,7 @@ FROM debian:bookworm-slim@${DEBIAN_DIGEST}
 ARG DEBIAN_SNAPSHOT
 
 # OCI provenance labels (org.opencontainers.image).
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew base (OS + wine/wibo + dosbox + wrapper helpers)" \
       org.opencontainers.image.description="base (OS + wine/wibo + dosbox + wrapper helpers) toolchain image"

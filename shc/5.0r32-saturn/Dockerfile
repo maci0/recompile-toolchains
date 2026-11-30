@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew SHC 5.0r32 (Saturn SH-2)" \
       org.opencontainers.image.description="SHC 5.0r32 (SH-2, Sega Saturn, PE compiler and ROF-to-ELF pipeline) toolchain image"

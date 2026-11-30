@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew MIPSpro 7.4.4 (N64, qemu-irix)" \
       org.opencontainers.image.description="MIPSpro 7.4.4 (SGI MIPS, N64, IRIX binaries under qemu-irix) toolchain image"

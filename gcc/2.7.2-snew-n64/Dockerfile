@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew GCC 2.7.2 SNEW (N64)" \
       org.opencontainers.image.description="GCC 2.7.2 SNEW (SN64, N64, native x86_64 + modern-asn64.py) toolchain image"

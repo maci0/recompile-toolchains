@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew VBCC 0.9h patch 2 for Amiga m68k" \
       org.opencontainers.image.description="Commit-pinned VBCC VASM VLINK build with retained original archives and Amiga m68k target"

@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew MSVC 6.0 SP5 + Processor Pack (win32, wine)" \
       org.opencontainers.image.description="MSVC 6.0-sp5 + VC6 Processor Pack (win32, wine) toolchain image"

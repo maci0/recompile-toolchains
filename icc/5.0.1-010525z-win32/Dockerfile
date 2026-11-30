@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew Intel C++ 5.0.1 (win32)" \
       org.opencontainers.image.description="Intel C++ Compiler 5.0.1 build 010525Z (i386 COFF, wine/wibo) toolchain image"

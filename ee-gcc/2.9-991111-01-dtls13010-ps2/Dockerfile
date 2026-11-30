@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew EE-GCC 2.9-991111-01-dtls13010 (PS2)" \
       org.opencontainers.image.description="EE-GCC 2.9-991111-01-dtls13010 (PS2 Emotion Engine, native i386) toolchain image"

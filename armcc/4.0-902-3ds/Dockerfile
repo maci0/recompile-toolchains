@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew ARMCC 4.0-902 (3DS)" \
       org.opencontainers.image.description="ARM Compiler 4.0-902 (Nintendo 3DS, PE/x86_32) toolchain image"

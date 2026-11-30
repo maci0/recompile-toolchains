@@ -127,7 +127,7 @@ def render_dockerfile(profile: str, entry: dict[str, object]) -> str:
     lines += [f"ARG BASE_IMAGE=rebrew/{base}:1.0", "", "FROM ${BASE_IMAGE}", "", "USER root", ""]
     title, description = _title(profile, entry)
     lines += [
-        'LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \\',
+        'LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \\',
         '      org.opencontainers.image.licenses="MIT" \\',
         f'      org.opencontainers.image.title="{title}" \\',
         f'      org.opencontainers.image.description="{description}"',

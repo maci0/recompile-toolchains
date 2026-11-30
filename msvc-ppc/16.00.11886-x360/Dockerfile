@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew MSVC PPC 16.00.11886 (Xbox 360)" \
       org.opencontainers.image.description="MSVC for Xbox 360 (PowerPC, 16.00.11886.00, PE/x86_32) toolchain image"

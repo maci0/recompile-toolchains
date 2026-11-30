@@ -31,7 +31,7 @@ ARG UBUNTU_SNAPSHOT
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew base-noble (Ubuntu 24.04 + wrapper helpers)" \
       org.opencontainers.image.description="Ubuntu-noble layer for toolchains that need a newer glibc or non-Debian runtime packages"

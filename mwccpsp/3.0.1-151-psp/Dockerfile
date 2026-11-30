@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew MWCCPSP 3.0.1-151 (PSP)" \
       org.opencontainers.image.description="MWCCPSP 3.0.1-151 (CodeWarrior PSP, PE/x86_32) toolchain image"

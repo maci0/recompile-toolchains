@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew PSY-Q 3.5 (PlayStation 1, dosemu2)" \
       org.opencontainers.image.description="PSY-Q 3.5 (MIPS R3000, PS1, DOS binaries under dosemu2) toolchain image"

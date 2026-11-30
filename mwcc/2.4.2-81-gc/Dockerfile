@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew MWCC 2.4.2-81 (gc)" \
       org.opencontainers.image.description="MWCC 2.4.2-81 (CodeWarrior gc, PE/x86_32) toolchain image"

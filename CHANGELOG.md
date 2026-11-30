@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- D3-data8-018. Label images with this repository, the Git version and the commit. Release builds require a clean version tag.
+
 - D3-data8-017. Staged compiler wrappers preserve watchdog and runner failure exit statuses so the caller can distinguish them from a compiler rejection.
 
 ## [1.19.3] - 2026-11-28

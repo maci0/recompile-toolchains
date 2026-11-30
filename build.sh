@@ -41,6 +41,23 @@ require_positive_int "REBREW_BUILD_JOBS must be a positive integer" "$JOBS"
 BUILD_TIMEOUT="${REBREW_BUILD_TIMEOUT:-3600}"
 require_positive_int "REBREW_BUILD_TIMEOUT must be a positive integer of seconds" "$BUILD_TIMEOUT"
 
+REVISION="$(git -C "$ROOT" rev-parse HEAD)"
+VERSION="$(git -C "$ROOT" describe --tags --match 'v[0-9]*' --always "$REVISION")"
+DIRTY="$(git -C "$ROOT" status --porcelain --untracked-files=all)"
+if [ "${REBREW_RELEASE_BUILD:-0}" = 1 ]; then
+  if [ -n "$DIRTY" ] ||
+     ! VERSION="$(git -C "$ROOT" describe --tags --match 'v[0-9]*' --exact-match "$REVISION" 2>/dev/null)"; then
+    echo "release image builds require a clean checkout at a version tag" >&2
+    exit 2
+  fi
+elif [ -n "$DIRTY" ]; then
+  VERSION="$VERSION-dirty"
+fi
+OCI_LABELS=(
+  --label "org.opencontainers.image.version=$VERSION"
+  --label "org.opencontainers.image.revision=$REVISION"
+)
+
 # rebrew profile name -> toolchain dir + pinned url/sha256, parsed from
 # sources.json (the single source of truth; a parse failure must stop the
 # build, not silently drop profiles).  Every profile header is emitted even
@@ -287,7 +304,7 @@ build_pool() {
     echo "==> building $tag (from $dir)"
     # The direct background child must be `timeout` itself (no wrapping
     # subshell): $! then names the process cleanup() has to signal.
-    timeout --kill-after=30 "$BUILD_TIMEOUT" docker build \
+    timeout --kill-after=30 "$BUILD_TIMEOUT" docker build "${OCI_LABELS[@]}" \
       --build-arg "BASE_IMAGE=$base" -t "$tag" \
       "$ROOT/$dir" >>"$log" 2>&1 &
     PIDS+=("$!")
@@ -381,7 +398,7 @@ for _base_name in "${base_order[@]}"; do
   _base_dir="$ROOT/$_base_name/"
   echo "==> building $PREFIX/$_base_name:1.0"
   set +e
-  timeout --kill-after=30 "$BUILD_TIMEOUT" docker build \
+  timeout --kill-after=30 "$BUILD_TIMEOUT" docker build "${OCI_LABELS[@]}" \
     --build-arg "HELPER_IMAGE=$PREFIX/base:1.0" \
     --build-arg "NOBLE_IMAGE=$PREFIX/base-noble:1.0" \
     -t "$PREFIX/$_base_name:1.0" "$_base_dir" &

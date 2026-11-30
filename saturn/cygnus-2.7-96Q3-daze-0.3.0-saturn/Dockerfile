@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew Saturn Cygnus 2.7-96Q3 (Daze 0.3.0)" \
       org.opencontainers.image.description="Cygnus 2.7-96Q3 (SH-2, Sega Saturn, DOS binaries under Daze 0.3.0 (Unicorn)) toolchain image"

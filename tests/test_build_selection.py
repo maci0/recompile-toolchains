@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -12,6 +13,36 @@ _REPO = Path(__file__).resolve().parents[1]
 
 
 class TestBuildSelection(unittest.TestCase):
+    def test_release_build_refuses_a_dirty_checkout_before_docker(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            git = work / "git"
+            git.write_text(
+                "#!/bin/sh\n"
+                'if [ "$3" = status ]; then echo " M build.sh"; exit 0; fi\n'
+                'exec "$REAL_GIT" "$@"\n'
+            )
+            docker = work / "docker"
+            docker.write_text('#!/bin/sh\necho "docker was called" >&2\nexit 99\n')
+            git.chmod(0o755)
+            docker.chmod(0o755)
+            result = subprocess.run(  # noqa: S603  (tracked builder, stubbed docker)
+                [str(_REPO / "build.sh"), "base"],
+                env=dict(
+                    os.environ,
+                    PATH=f"{work}:{os.environ['PATH']}",
+                    REAL_GIT=shutil.which("git") or "",
+                    REBREW_RELEASE_BUILD="1",
+                ),
+                capture_output=True,
+                text=True,
+                timeout=10,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+            self.assertIn("release image builds require a clean checkout", result.stderr)
+            self.assertNotIn("docker was called", result.stderr)
+
     def test_all_zero_build_limits_are_rejected_before_docker(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory)
@@ -113,6 +144,11 @@ class TestBuildSelection(unittest.TestCase):
                     self.assertEqual([p.name for p in contexts[:-1]], bases)
                     self.assertEqual(len(calls), len(bases) + 1)
                     self.assertTrue(all("-t test-registry/team/" in line for line in calls))
+                    for call in calls:
+                        self.assertRegex(call, r"--label org\.opencontainers\.image\.version=\S+")
+                        self.assertRegex(
+                            call, r"--label org\.opencontainers\.image\.revision=[a-f0-9]{40}"
+                        )
 
     def _run_stubbed(self, args: list[str]) -> tuple[subprocess.CompletedProcess[str], list[str]]:
         """build.sh with a docker stub that logs its calls; (result, calls)."""

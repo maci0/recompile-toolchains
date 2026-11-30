@@ -78,7 +78,11 @@ class, and `make images` checks the images a host holds.  Open:
 ```
 
 `PREFIX` env var re-tags the images (`PREFIX=archaic ./build.sh` →
-`archaic/msvc:6.0-win32`). The builder follows the selected images’ base
+`archaic/msvc:6.0-win32`). The builder adds OCI labels for the checkout's Git
+version and commit. Use `REBREW_RELEASE_BUILD=1 ./build.sh` for release
+images. This requires a clean checkout at a version tag.
+
+The builder follows the selected images’ base
 dependency chains and builds only the required shared bases, in order: `rebrew/base` (Debian + wine/wibo/dosbox), `rebrew/base-noble`
 (Ubuntu 24.04 + the wrapper helpers and user, for toolchains Debian cannot
 host) and `rebrew/base-dosemu` (base-noble + dosemu2 + dj64, for the 16-bit DOS

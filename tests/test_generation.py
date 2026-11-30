@@ -43,6 +43,14 @@ _REQUIRED_RECIPE_KEYS = ("base", "fetch", "steps", "root", "entrypoint", "wrappe
 
 
 class TestGeneration(unittest.TestCase):
+    def test_oci_source_names_this_repository(self) -> None:
+        source = 'org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains"'
+        for path, text in generate.render_all(generate.manifest()).items():
+            if path.name == "Dockerfile":
+                self.assertIn(source, text, str(path))
+        for base in generate.BASES:
+            self.assertIn(source, (_REPO / base / "Dockerfile").read_text())
+
     def test_generated_files_are_current(self) -> None:
         """A Dockerfile or wrapper that differs from its rendering is stale."""
         rendered = generate.render_all(generate.manifest())

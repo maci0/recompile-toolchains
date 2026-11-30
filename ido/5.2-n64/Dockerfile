@@ -7,7 +7,7 @@ FROM ${BASE_IMAGE}
 
 USER root
 
-LABEL org.opencontainers.image.source="https://github.com/maci0/rebrew" \
+LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolchains" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="rebrew IDO 5.2 (N64, qemu-irix)" \
       org.opencontainers.image.description="IDO 5.2 (SGI MIPS, N64, IRIX binaries under qemu-irix) toolchain image"

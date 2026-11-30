@@ -2,11 +2,13 @@
 
 ## [Unreleased]
 
+## [1.19.4] - 2026-11-30
+
 - Smoke each selected compiler with valid and malformed source, and let release builds check their existing local images before publishing.
 
-- Return the real IRIX child wait status in IDO 4.1 so a failed compiler stage cannot produce a successful compile result.
+- IDO 4.1 now returns the real IRIX child exit status. A source rejected by the compiler could previously return success with a spurious object.
 
-- Make the Borland C++ 3.1 decomp.me install readable and traversable by the runtime user so the wrapper can stage the compiler.
+- The Borland C++ 3.1 decomp.me compiler tree is now readable and traversable by the runtime user. Previously, even valid source returned a compile rejection because the wrapper could not stage the compiler.
 
 - Refresh the migration check for the new image source label and the staged IDO wrapper's preserved exit status.
 

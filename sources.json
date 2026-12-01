@@ -2757,6 +2757,10 @@
           "into": "/opt/ee-gcc-2.9-991111b-r4"
         },
         {
+          "op": "chmod",
+          "cmd": "chmod -R a+rX /opt/ee-gcc-2.9-991111b-r4"
+        },
+        {
           "op": "rm",
           "cmd": "rm /tmp/compiler.tar.gz"
         },

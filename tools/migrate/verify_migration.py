@@ -180,6 +180,7 @@ QUALIFIED_REPAIRS: dict[str, str] = {
     "agbcc-old-gba": "74f028cd719034d83608501562ef96163213bafb9fbc3b57e4ce0ec49367eefa",
     "agbccpp": "bd9ba1351e3334233802ddfa71dcffec9fa5b895e75c91a270188f0de5a19c1b",
     "borland-3.1-decompme": "1755086e1301301b03f9d245b080fd6bfec9001cc8b6c0cfa2ca3391b9ff6d19",
+    "ee-gcc-2.9-991111b-r4": "23e8069524e0daae189a1a3c6c5e047e5a97f3146485eaebb1887402c267314c",
     "gcc-2.8.1-pm": "f7d4c1539c74ab2d48142cdcafd73f6f941bb2e82009f2a2549e09bc8e0f7b36",
     "ido-4.1": "051dfd67b68aa298412d4d3b8e9b203bedd5f5d4d9bfcc36db3ac35e274c8b8b",
     "saturn-cygnus-2.7-96Q3": "c14ae23f7ad425da513967b29fbad4567f5b0e81e499a77bce62c2ce9ec14e56",

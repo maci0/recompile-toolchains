@@ -2483,7 +2483,8 @@
           "/opt/ee-gcc-2.9-990721/bin/ee-"
         ]
       }
-    }
+    },
+    "withdrawn": "its cc1 prints the error for a missing include or an `#error` line and still exits 0, so the driver assembles an object from source that did not preprocess; the image is not built or offered as ee-gcc-2.9-990721 until the wrapper fails such a compile"
   },
   "ee-gcc-2.9-991111": {
     "family": "ee-gcc",

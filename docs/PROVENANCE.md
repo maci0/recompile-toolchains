@@ -136,6 +136,10 @@ also read:
   an object. It now preprocesses to a file and stops when cpp fails.
   Smoke compiles an #error and a missing-include fixture for every C
   profile; the IDO 5.3 and 7.1 profiles only warn on #error and get the include.
+- EE-GCC 2.9-990721 is withdrawn. Its own cc1, run directly on a
+  missing include, printed the error and exited 0; the driver also
+  exited 0 and assembled an object. The same holds for #error. The
+  wrapper passes the status through, so the loss is in the vendor cc1.
 - The EE-GCC 2.9-991111b-r4 archive installs its assembler, linker
   and libraries as root:root 0750 and 0640, so the image user could
   not run the assembler and every valid compile failed. The recipe

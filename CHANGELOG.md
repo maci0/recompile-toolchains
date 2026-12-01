@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- EE-GCC 2.9-990721 is withdrawn: its cc1 prints the error for a missing include or an `#error` line and still exits 0, so a compile returned an object for source that did not preprocess.
+
 - The EE-GCC 2.9-991111b-r4 compiler tree is readable and traversable by the runtime user. Its archive installs the assembler as root:root 0750, so every valid compile previously failed with a permission error.
 
 - D2-recompile8-055. The SN64 GCC 2.8.1 SNEW C++ wrapper stops when the preprocessor fails. An `#error` line or a missing include previously exited 0 with an object. Smoke now also requires every C profile to reject both preprocessor failures without an artifact (the IDO 5.3 and 7.1 profiles, measured to warn on `#error` and compile as the originals do, only the missing include), and its default set adds AGBCC for the wrappers that run `cpp -P` as their first stage.

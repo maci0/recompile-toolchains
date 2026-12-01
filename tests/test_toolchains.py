@@ -131,8 +131,10 @@ class TestToolchainsArtifact(unittest.TestCase):
         data = json.loads(toolchains.ARTIFACT.read_text(encoding="utf-8"))
         rows = {row["id"]: row for row in data["toolchains"]}
         self.assertIn("targets Itanium", rows["msvc-9.0-sp1"]["withdrawn"])
+        self.assertIn("missing include", rows["ee-gcc-2.9-990721"]["withdrawn"])
         self.assertEqual(
-            {row["id"] for row in data["toolchains"] if "withdrawn" in row}, {"msvc-9.0-sp1"}
+            {row["id"] for row in data["toolchains"] if "withdrawn" in row},
+            {"msvc-9.0-sp1", "ee-gcc-2.9-990721"},
         )
 
     def test_aliases_resolve_to_one_profile(self) -> None:

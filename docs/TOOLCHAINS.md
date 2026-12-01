@@ -197,7 +197,7 @@ Emotion Engine GCC for PlayStation 2
 
 | Image tag | Platform | Entrypoint | Runtime | Aliases | Pinned source | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `rebrew/ee-gcc:2.9-990721-ps2` | ps2 | `ee-gcc` | native | `ee-gcc2.9-990721` | `ee-gcc2.9-990721.tar.xz` `ad2ea68afff2` @ `0884197d3e4a` | none |
+| `rebrew/ee-gcc:2.9-990721-ps2` | ps2 | `ee-gcc` | native | `ee-gcc2.9-990721` | `ee-gcc2.9-990721.tar.xz` `ad2ea68afff2` @ `0884197d3e4a` | **withdrawn, not built or offered**: its cc1 prints the error for a missing include or an `#error` line and still exits 0, so the driver assembles an object from source that did not preprocess; the image is not built or offered as ee-gcc-2.9-990721 until the wrapper fails such a compile |
 | `rebrew/ee-gcc:2.9-991111-01-dtls13010-ps2` | ps2 | `ee-gcc` | native | `ee-gcc2.9-991111-01-dtls13010` | `ee-gcc2.9-991111-01-dtls13010.tar.gz` `3ab52a7ea962` @ `0884197d3e4a` | none |
 | `rebrew/ee-gcc:2.9-991111-01-ps2` | ps2 | `ee-gcc` | native | `ee-gcc2.9-991111-01` | `ee-gcc2.9-991111-01.tar.xz` `ed684fd98f89` @ `0884197d3e4a` | none |
 | `rebrew/ee-gcc:2.9-991111-ps2` | ps2 | `ee-gcc` | native | `ee-gcc2.9-991111` | `ee-gcc2.9-991111.tar.xz` `99cb5db603cd` @ `0884197d3e4a` | none |

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The GCC 3.1 1041, GCC 3.2 RH8, GCC 4.0.1 5370 and MSVC 6.0 Win9x images no longer ship world-writable compiler trees, and the EE-GCC 2.9-991111b-r4 image no longer ships an empty world-writable `ee/bin/a.out`.
+
 - EE-GCC 2.9-990721 is withdrawn: its cc1 prints the error for a missing include or an `#error` line and still exits 0, so a compile returned an object for source that did not preprocess.
 
 - The EE-GCC 2.9-991111b-r4 compiler tree is readable and traversable by the runtime user. Its archive installs the assembler as root:root 0750, so every valid compile previously failed with a permission error.

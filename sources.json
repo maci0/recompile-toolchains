@@ -2763,6 +2763,10 @@
         },
         {
           "op": "rm",
+          "cmd": "rm /opt/ee-gcc-2.9-991111b-r4/ee/bin/a.out"
+        },
+        {
+          "op": "rm",
           "cmd": "rm /tmp/compiler.tar.gz"
         },
         {
@@ -6924,6 +6928,10 @@
           "into": "/opt/gcc-3.1-1041"
         },
         {
+          "op": "chmod",
+          "cmd": "chmod -R go-w /opt/gcc-3.1-1041"
+        },
+        {
           "op": "rm",
           "cmd": "rm -rf /tmp/tools"
         },
@@ -6995,6 +7003,10 @@
           "compression": "gz",
           "from": "/tmp/rh8/rh8.tar.gz",
           "into": "/opt/rh8"
+        },
+        {
+          "op": "chmod",
+          "cmd": "chmod -R go-w /opt/rh8"
         },
         {
           "op": "rm",
@@ -7276,6 +7288,10 @@
           "compression": "gz",
           "from": "/tmp/tools/gcc-5370.tar.gz",
           "into": "/opt/gcc-4.0.1-5370"
+        },
+        {
+          "op": "chmod",
+          "cmd": "chmod -R go-w /opt/gcc-4.0.1-5370"
         },
         {
           "op": "rm",
@@ -10260,6 +10276,10 @@
           "compression": "gz",
           "from": "/tmp/msvc6.tar.gz",
           "into": "/opt/msvc6.0-win9x"
+        },
+        {
+          "op": "chmod",
+          "cmd": "chmod -R go-w /opt/msvc6.0-win9x"
         },
         {
           "op": "rm",

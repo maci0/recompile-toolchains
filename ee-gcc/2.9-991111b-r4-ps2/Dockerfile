@@ -19,6 +19,7 @@ RUN curl -fsSL --retry 3 --retry-all-errors -o /tmp/compiler.tar.gz \
 RUN mkdir -p /opt/ee-gcc-2.9-991111b-r4 \
     && tar xzf /tmp/compiler.tar.gz --no-same-owner -C /opt/ee-gcc-2.9-991111b-r4 \
     && chmod -R a+rX /opt/ee-gcc-2.9-991111b-r4 \
+    && rm /opt/ee-gcc-2.9-991111b-r4/ee/bin/a.out \
     && rm /tmp/compiler.tar.gz \
     && ls /opt/ee-gcc-2.9-991111b-r4/bin/ee-gcc.exe
 

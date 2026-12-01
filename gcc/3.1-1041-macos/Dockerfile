@@ -26,6 +26,7 @@ RUN curl -fsSL --retry 3 --retry-all-errors -o /opt/gcc-3.1-1041/convert_gas_syn
 
 RUN rm -rf /var/lib/apt/lists/* \
     && tar xzf /tmp/tools/gcc3-1041.tar.gz --no-same-owner -C /opt/gcc-3.1-1041 \
+    && chmod -R go-w /opt/gcc-3.1-1041 \
     && rm -rf /tmp/tools \
     && chmod +x /opt/gcc-3.1-1041/cc1 /opt/gcc-3.1-1041/convert_gas_syntax.py
 

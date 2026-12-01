@@ -26,6 +26,7 @@ RUN curl -fsSL --retry 3 --retry-all-errors -o /opt/gcc-4.0.1-5370/convert_gas_s
 
 RUN rm -rf /var/lib/apt/lists/* \
     && tar xzf /tmp/tools/gcc-5370.tar.gz --no-same-owner -C /opt/gcc-4.0.1-5370 \
+    && chmod -R go-w /opt/gcc-4.0.1-5370 \
     && rm -rf /tmp/tools \
     && chmod +x /opt/gcc-4.0.1-5370/powerpc-darwin-cross/bin/cc1 /opt/gcc-4.0.1-5370/convert_gas_syntax.py
 

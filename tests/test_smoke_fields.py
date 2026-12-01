@@ -64,7 +64,7 @@ class TestManifestField(unittest.TestCase):
 
 class TestSmoke(unittest.TestCase):
     def run_smoke(
-        self, profile: str, *, fault: str = "", built: bool = False
+        self, profile: str, *, fault: str = "", built: bool = False, passes: bool = False
     ) -> tuple[str, list[str]]:
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory)
@@ -138,21 +138,21 @@ done
                 timeout=_TIMEOUT_SECONDS,
             )
             output = result.stdout + result.stderr
-            self.assertEqual(result.returncode, int(bool(fault)), output)
+            self.assertEqual(result.returncode, int(bool(fault) and not passes), output)
             return output, log.read_text().splitlines() if log.exists() else []
 
     def test_smoke_runs_and_probes_the_tag_it_builds(self) -> None:
         _, calls = self.run_smoke("msvc-6.0-sp6")
         tag = "fixture/msvc:6.0-sp6-win32"
         self.assertTrue(any(f"-t {tag} " in call for call in calls), calls)
-        self.assertEqual(len([call for call in calls if call.startswith("run ")]), 6, calls)
+        self.assertEqual(len([call for call in calls if call.startswith("run ")]), 4, calls)
         for call in calls:
             if call.startswith("run "):
                 self.assertIn(f" {tag} ", call)
 
     def test_prebuilt_smoke_does_not_rebuild_or_pull(self) -> None:
         _, calls = self.run_smoke("ido-4.1", built=True)
-        self.assertEqual(len(calls), 4, calls)
+        self.assertEqual(len(calls), 2, calls)
         for call in calls:
             self.assertTrue(call.startswith("run "), call)
             self.assertIn("--pull=never", call)
@@ -169,12 +169,23 @@ done
             ("leaked", "invalid source exited 1"),
             ("unavailable", "invalid source exited 127"),
             ("extra", "expected exactly t.o"),
-            ("cpp-accepted", "failed #error preprocessing exited 0"),
-            ("cpp-leaked", "failed #error preprocessing exited 1, outputs ["),
         ):
             with self.subTest(fault=fault):
                 output, _ = self.run_smoke("ido-4.1", fault=fault, built=True)
                 self.assertIn(expected, output)
+
+    def test_pipeline_smoke_rejects_lost_preprocessor_status(self) -> None:
+        _, calls = self.run_smoke("gcc-2.8.1-sn", built=True)
+        self.assertEqual(len(calls), 4, calls)
+        for fault, expected in (
+            ("cpp-accepted", "failed #error preprocessing exited 0"),
+            ("cpp-leaked", "failed #error preprocessing exited 1, outputs ["),
+        ):
+            with self.subTest(fault=fault):
+                output, _ = self.run_smoke("gcc-2.8.1-sn", fault=fault, built=True)
+                self.assertIn(expected, output)
+        # A single compiler may only warn on #error; it is not given the fixtures.
+        self.run_smoke("ido-4.1", fault="cpp-accepted", built=True, passes=True)
 
     def test_explicit_dosemu_profile_requires_kvm(self) -> None:
         output, calls = self.run_smoke("psyq-3.3")

@@ -158,8 +158,9 @@ rebuilt; this is the check that sees it.  Run it before publishing.
 
 `make smoke` is the Docker-requiring counterpart: it builds one image per
 runtime class. A valid fixture must produce exactly its declared artifact.
-A malformed fixture must fail and leave no artifacts, and so must a valid C
-fixture after an `#error` line or a missing include. It is not part of
+A malformed fixture must fail and leave no artifacts, and for a multi-stage
+(`pipeline`) wrapper so must a valid C fixture after an `#error` line or a
+missing include. It is not part of
 `make test` because it needs network and, for the dosemu2 family, `/dev/kvm`
 (skipped with a line where it is missing).  On an engine whose default
 seccomp profile refuses 32-bit sockets (Docker 29.4.2), it runs the Wine cases

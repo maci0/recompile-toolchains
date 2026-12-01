@@ -1178,7 +1178,7 @@ def provenance(entries: dict[str, dict[str, object]]) -> str:
         "  status counted. An #error line or a missing include exited 0 with",
         "  an object. It now preprocesses to a file and stops when cpp fails.",
         "  Smoke compiles an #error and a missing-include fixture for every",
-        "  C profile and requires a rejection without an artifact.",
+        "  pipeline profile and requires a rejection without an artifact.",
         "- The EE-GCC 2.9-991111b-r4 archive installs its assembler, linker",
         "  and libraries as root:root 0750 and 0640, so the image user could",
         "  not run the assembler and every valid compile failed. The recipe",

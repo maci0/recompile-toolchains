@@ -4,7 +4,7 @@
 
 - The EE-GCC 2.9-991111b-r4 compiler tree is readable and traversable by the runtime user. Its archive installs the assembler as root:root 0750, so every valid compile previously failed with a permission error.
 
-- D2-recompile8-055. The SN64 GCC 2.8.1 SNEW C++ wrapper stops when the preprocessor fails. An `#error` line or a missing include previously exited 0 with an object. Smoke now also requires every C profile to reject both preprocessor failures without an artifact, and its default set adds AGBCC for the wrappers that run `cpp -P` as their first stage.
+- D2-recompile8-055. The SN64 GCC 2.8.1 SNEW C++ wrapper stops when the preprocessor fails. An `#error` line or a missing include previously exited 0 with an object. Smoke now also requires every multi-stage (`pipeline`) profile to reject both preprocessor failures without an artifact, and its default set adds AGBCC for the wrappers that run `cpp -P` as their first stage.
 
 - Smoke the installed MSVC watchdog with a hung compiler and require exit 124 with no artifact. Rebuild the shared wrapper into the MSVC 6.0 SP5 image so timeout status reaches Recompile.
 

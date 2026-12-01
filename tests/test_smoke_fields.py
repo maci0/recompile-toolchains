@@ -91,6 +91,13 @@ while [ "$#" -gt 0 ]; do
                     esac
                     exit 124 ;;
             esac
+            if grep -q '^#' "$mount/t.c"; then
+                case "$SMOKE_FAULT" in
+                    cpp-accepted) printf 'fixture\n' > "$mount/$artifact"; exit 0 ;;
+                    cpp-leaked) touch "$mount/$artifact" ;;
+                esac
+                exit 1
+            fi
             if grep -Fq '(x + )' "$mount/t.c"; then
                 case "$SMOKE_FAULT" in
                     accepted) exit 0 ;;
@@ -138,14 +145,14 @@ done
         _, calls = self.run_smoke("msvc-6.0-sp6")
         tag = "fixture/msvc:6.0-sp6-win32"
         self.assertTrue(any(f"-t {tag} " in call for call in calls), calls)
-        self.assertEqual(len([call for call in calls if call.startswith("run ")]), 4, calls)
+        self.assertEqual(len([call for call in calls if call.startswith("run ")]), 6, calls)
         for call in calls:
             if call.startswith("run "):
                 self.assertIn(f" {tag} ", call)
 
     def test_prebuilt_smoke_does_not_rebuild_or_pull(self) -> None:
         _, calls = self.run_smoke("ido-4.1", built=True)
-        self.assertEqual(len(calls), 2, calls)
+        self.assertEqual(len(calls), 4, calls)
         for call in calls:
             self.assertTrue(call.startswith("run "), call)
             self.assertIn("--pull=never", call)
@@ -162,6 +169,8 @@ done
             ("leaked", "invalid source exited 1"),
             ("unavailable", "invalid source exited 127"),
             ("extra", "expected exactly t.o"),
+            ("cpp-accepted", "failed #error preprocessing exited 0"),
+            ("cpp-leaked", "failed #error preprocessing exited 1, outputs ["),
         ):
             with self.subTest(fault=fault):
                 output, _ = self.run_smoke("ido-4.1", fault=fault, built=True)
@@ -171,7 +180,7 @@ done
         output, calls = self.run_smoke("psyq-3.3")
         if Path("/dev/kvm").exists():
             runs = [call for call in calls if call.startswith("run ")]
-            self.assertEqual(len(runs), 2, calls)
+            self.assertEqual(len(runs), 4, calls)
             for run in runs:
                 self.assertIn(" --device /dev/kvm ", run)
         else:

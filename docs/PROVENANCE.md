@@ -130,6 +130,12 @@ also read:
   killed the Wine runner. The shared wrapper now preserves 124.
   Smoke checks the installed watchdog in the SP5 and SP6 images
   with a delayed runner and an empty output directory.
+- The SN64 GCC 2.8.1 SNEW C++ wrapper piped the host cpp into
+  cc1pln64 under dash, which has no pipefail, so only cc1pln64's
+  status counted. An #error line or a missing include exited 0 with
+  an object. It now preprocesses to a file and stops when cpp fails.
+  Smoke compiles an #error and a missing-include fixture for every
+  C profile and requires a rejection without an artifact.
 
 ## Community id mappings
 

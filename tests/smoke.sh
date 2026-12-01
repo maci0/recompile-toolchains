@@ -183,6 +183,34 @@ run_case() {
         fail=$((fail + 1))
         return 0
     fi
+    # Valid C after a failing directive: only the preprocessor rejects it, which
+    # a wrapper piping cpp into the compiler cannot see without its status.
+    for preprocess in error include; do
+        [ "$source" != t.dpr ] || break
+        case "$preprocess" in
+            error) directive='#error smoke preprocessing failure' ;;
+            *) directive='#include "rebrew-smoke-absent.h"' ;;
+        esac
+        pre="$fixture/cpp-$preprocess"
+        mkdir -m 777 "$pre"
+        printf '%s\n' "$directive" 'int f(int x) { return x + 1; }' > "$pre/$source"
+        chmod 644 "$pre/$source"
+        # shellcheck disable=SC2086  # args are a deliberately word-split list
+        if docker run --rm --pull=never --network=none "$@" -v "$pre":/work -w /work "$tag" \
+            $args >"$log" 2>&1; then
+            status=0
+        else
+            status=$?
+        fi
+        outputs="$(artifacts "$pre")"
+        if [ "$status" -eq 0 ] || [ "$status" -ge 124 ] || [ -n "$outputs" ]; then
+            printf 'FAIL %s: failed #%s preprocessing exited %s, outputs [%s]\n' \
+                "$profile" "$preprocess" "$status" "$outputs" >&2
+            tail -20 "$log" >&2
+            fail=$((fail + 1))
+            return 0
+        fi
+    done
     case "$profile" in
         msvc-6.0-sp5|msvc-6.0-sp6)
             hung="$fixture/hung"
@@ -375,6 +403,7 @@ saturn-cygnus-2.7-96Q3-native|-c t.c -o t.o|t.o|Renesas SH
 shc-5.0r32-sh2|-c t.c -o t.o|t.o|Renesas SH
 gcc-2.7.2-psx-maspsx-4ffa8b5|-c t.c -o t.o|t.o|MIPS
 psyq-3.3-daze-0.3.0|-c t.c -o t.o|t.o|MIPS
+agbcc|-c t.c -o t.o|t.o|ARM
 CASES
 fi
 

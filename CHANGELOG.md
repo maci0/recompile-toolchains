@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- D2-recompile8-055. The SN64 GCC 2.8.1 SNEW C++ wrapper stops when the preprocessor fails. An `#error` line or a missing include previously exited 0 with an object. Smoke now also requires every C profile to reject both preprocessor failures without an artifact, and its default set adds AGBCC for the wrappers that run `cpp -P` as their first stage.
+
 - Smoke the installed MSVC watchdog with a hung compiler and require exit 124 with no artifact. Rebuild the shared wrapper into the MSVC 6.0 SP5 image so timeout status reaches Recompile.
 
 - The DOS Saturn Cygnus wrapper now stops when preprocessing, compilation or assembly fails. It discards the host preprocessor's incompatible line-zero markers so valid source compiles without a spurious DOS compiler error.

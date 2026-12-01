@@ -158,7 +158,7 @@ QUALIFIED_REPAIRS: dict[str, str] = {
     "gcc-2.7.2-snew": "4d5ab93276ed559b08135dda867efcd0796a066cd22b20079fbce2ad30f55b42",
     "gcc-2.8.1-sn": "eabccc0ce316b232d0cc3d36987be278d1dc3063ccbafbd63e38ef97a31821d5",
     "gcc-2.8.1-sn-cxx": "7bfe6a352a1593d05d412e9282dd8ef1f35162c402bb74273743fa1ede3e093b",
-    "gcc-2.8.1-snew-cxx": "e687e4f258c6774de6e150bf094ccb204c07be7d2d609a890fe837da385566ac",
+    "gcc-2.8.1-snew-cxx": "d906ee13622bf087bbdc21e48c134a26ae8ddceb16a0fedf249f80b8a735b7db",
     "gcc-3.1-1041": "0a987106991af6d5678a6df0544ee6beca02574c881fac82f49f119ea29d3df2",
     "gcc-4.0.0-5026": "b5926d9db15e6ec3f210d99edb0b110e22a849a039dcc9cbde937437eea980e1",
     "gcc-4.0.1-5363": "f258dbac27cf610499f6a2caa949ec4dfdba8e592dbd9b3be63ad8969fba0b03",

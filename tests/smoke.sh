@@ -183,6 +183,35 @@ run_case() {
         fail=$((fail + 1))
         return 0
     fi
+    case "$profile" in
+        msvc-6.0-sp5|msvc-6.0-sp6)
+            hung="$fixture/hung"
+            mkdir -m 777 "$hung"
+            cp "$work/$source" "$hung/"
+            # Delay the loader while exercising the image's normal entrypoint and watchdog.
+            printf '%s\n' '#!/bin/sh' 'echo "smoke: compiler wait fixture" >&2' 'exec sleep 30' > "$fixture/wine"
+            chmod 755 "$fixture/wine"
+            # shellcheck disable=SC2086  # args are a deliberately word-split list
+            if docker run --rm --pull=never --network=none "$@" -e REBREW_RUNNER_TIMEOUT=1 \
+                -v "$hung":/work -v "$fixture/wine":/usr/local/bin/wine:ro -w /work "$tag" \
+                $args >"$log" 2>&1; then
+                status=0
+            else
+                status=$?
+            fi
+            outputs="$(artifacts "$hung")"
+            if [ "$status" -ne 124 ] || [ -n "$outputs" ] \
+                || ! grep -Fq 'smoke: compiler wait fixture' "$log" \
+                || ! grep -Fq 'REBREW_RUNNER_TIMEOUT' "$log"; then
+                printf 'FAIL %s: hung compiler exited %s, outputs [%s]\n' "$profile" "$status" "$outputs" >&2
+                tail -20 "$log" >&2
+                fail=$((fail + 1))
+                return 0
+            fi
+            echo "ok  $profile: hung compiler returned 124 without an artifact"
+            ;;
+        *) ;;
+    esac
     if [ "$profile" = "delphi-1.0" ]; then
         delphi_module_names "$tag"
         if [ "$names_failed" -ne 0 ]; then

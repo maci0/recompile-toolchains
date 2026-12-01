@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Smoke the installed MSVC watchdog with a hung compiler and require exit 124 with no artifact. Rebuild the shared wrapper into the MSVC 6.0 SP5 image so timeout status reaches Recompile.
+
 - The DOS Saturn Cygnus wrapper now stops when preprocessing, compilation or assembly fails. It discards the host preprocessor's incompatible line-zero markers so valid source compiles without a spurious DOS compiler error.
 
 - Stop the DOS PSY-Q 2.6.3 and 3.x wrappers when the compiler or assembler fails. A rejected source could previously return a converted object from partial assembly.

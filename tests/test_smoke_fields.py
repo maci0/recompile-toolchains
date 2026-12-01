@@ -82,6 +82,15 @@ while [ "$#" -gt 0 ]; do
                 *' /c t.c') artifact=t.obj ;;
                 *) artifact=t.o ;;
             esac
+            case "$mount" in
+                */hung)
+                    printf '%s\n' 'smoke: compiler wait fixture' 'REBREW_RUNNER_TIMEOUT' >&2
+                    case "$SMOKE_FAULT" in
+                        timeout-status) exit 1 ;;
+                        timeout-artifact) touch "$mount/$artifact" ;;
+                    esac
+                    exit 124 ;;
+            esac
             if grep -Fq '(x + )' "$mount/t.c"; then
                 case "$SMOKE_FAULT" in
                     accepted) exit 0 ;;
@@ -129,7 +138,7 @@ done
         _, calls = self.run_smoke("msvc-6.0-sp6")
         tag = "fixture/msvc:6.0-sp6-win32"
         self.assertTrue(any(f"-t {tag} " in call for call in calls), calls)
-        self.assertEqual(len([call for call in calls if call.startswith("run ")]), 3, calls)
+        self.assertEqual(len([call for call in calls if call.startswith("run ")]), 4, calls)
         for call in calls:
             if call.startswith("run "):
                 self.assertIn(f" {tag} ", call)
@@ -140,6 +149,12 @@ done
         for call in calls:
             self.assertTrue(call.startswith("run "), call)
             self.assertIn("--pull=never", call)
+
+    def test_smoke_rejects_incorrect_watchdog_status_or_output(self) -> None:
+        for fault, status in (("timeout-status", 1), ("timeout-artifact", 124)):
+            with self.subTest(fault=fault):
+                output, _ = self.run_smoke("msvc-6.0-sp6", fault=fault, built=True)
+                self.assertIn(f"msvc-6.0-sp6: hung compiler exited {status}", output)
 
     def test_smoke_rejects_incorrect_exit_or_output(self) -> None:
         for fault, expected in (

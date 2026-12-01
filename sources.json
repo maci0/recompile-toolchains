@@ -10480,6 +10480,7 @@
       "runner": "wine",
       "wrapper": {
         "shape": "passthrough",
+        "stop_after_fatal": true,
         "validate_source": true,
         "argv": []
       }
@@ -10595,6 +10596,7 @@
       "runner": "wine",
       "wrapper": {
         "shape": "passthrough",
+        "stop_after_fatal": true,
         "validate_source": true,
         "argv": []
       }
@@ -10669,6 +10671,7 @@
       "runner": "wine",
       "wrapper": {
         "shape": "passthrough",
+        "stop_after_fatal": true,
         "validate_source": true,
         "argv": [],
         "env": [
@@ -10737,6 +10740,7 @@
       "runner": "wine",
       "wrapper": {
         "shape": "passthrough",
+        "stop_after_fatal": true,
         "validate_source": true,
         "argv": []
       }

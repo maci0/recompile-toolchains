@@ -42,7 +42,7 @@ The recipe schema, per profile under `"recipe"`:
                 /opt/<root> — or absolute
                 when the wrapper reaches a shared prefix (`/opt/cross/bin/gcc`)
     wrapper     {"shape": "passthrough"|"normalising", "validate_source": bool,
-                 "set_e": bool,
+                 "set_e": bool, "stop_after_fatal": bool (wine: rebrew_run_fatal),
                  "env": [{"name": ..., "value": ..., "style": "prefix"|"export"}],
                  ...shape parameters}
                 (their Dockerfile and wrapper are left alone)
@@ -367,6 +367,9 @@ def _wrapper_passthrough(profile: str, entry: dict[str, object], wrapper: dict[s
     rec = recipe(entry)
     runner = _text(rec, "runner")
     helper = {"wibo": "rebrew_run", "wine": "rebrew_run", "exec": "rebrew_exec"}[runner]
+    if wrapper.get("stop_after_fatal"):
+        _require(runner == "wine", f"{profile}: stop_after_fatal needs wine, not {runner}")
+        helper = "rebrew_run_fatal"
     binary = _text(rec, "binary")
     _require(binary, f"{profile}: passthrough wrapper needs a binary")
     argv = " ".join(str(a) for a in _list(wrapper.get("argv")))

@@ -150,6 +150,14 @@ also read:
   GCC 4.0.1 5370 and MSVC 6.0 Win9x, and an empty 0666 ee/bin/a.out
   in EE-GCC 2.9-991111b-r4. Those recipes now drop group and other
   write after extraction, and the r4 recipe removes the a.out.
+- MSVC 7.1, 8.0, 8.0 SP1 and 8.0 portable cl.exe print a fatal error
+  under Wine and then segfault (exit 139) or spin until the watchdog.
+  Their wrappers run cl through rebrew_run_fatal: after a fatal error
+  line the compiler gets 5 s, then the watchdog's timeout is sent TERM,
+  and a stop or a crash answers cl's fatal status 2. On the exact
+  production images: #error and the missing include answer 2 within
+  9 s, valid C still compiles, and a stand-in spinning runner stops
+  with 2 in 7 s.
 
 ## Community id mappings
 

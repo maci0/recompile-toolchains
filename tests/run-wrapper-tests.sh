@@ -341,6 +341,54 @@ done
 if SOURCE_DATE_EPOCH=1 REBREW_RUNNER=wibo sh -c '. '"$WC"'; rebrew_run test.exe' >/dev/null 2>&1; then
   check "clock rejects static wibo clock" 1 0
 fi
+# rebrew_run_fatal: MSVC 7.1 and 8.0 print a fatal error under Wine, then
+# segfault or spin. The wrapper answers the compiler's own fatal status, 2.
+FBIN="$TMP/fatal-bin"
+mkdir -p "$FBIN"
+cat > "$FBIN/wine" <<'EOF'
+#!/bin/sh
+echo $$ > "$STUB_PIDFILE"
+case "$STUB_MODE" in fatal-*) echo "t.c(1) : fatal error C1189: #error :  stub" ;; esac
+case "$STUB_MODE" in
+  fatal-crash|crash) kill -SEGV $$ ;;
+  fatal-spin|spin) exec sleep 30 ;;
+  fatal-exit) exit 2 ;;
+  *) echo compiled ;;
+esac
+EOF
+chmod +x "$FBIN/wine"
+STUB_PIDFILE="$TMP/wine.pid"
+export STUB_PIDFILE
+fatal_run() { # <mode> [env...]; sets st, out, secs
+  mode=$1
+  shift
+  : > "$STUB_LOG"
+  t0=$(date +%s)
+  out=$(env "$@" STUB_MODE="$mode" PATH="$FBIN:$PATH" \
+    sh -c '. '"$WC"'; rebrew_run_fatal /opt/x/cl.exe /c t.c' 2>/dev/null)
+  st=$?
+  secs=$(($(date +%s) - t0))
+}
+fatal_run fatal-crash
+check "fatal error then crash answers 2" "status=2 out=[t.c(1) : fatal error C1189: #error :  stub]" \
+  "status=$st out=[$out]"
+fatal_run fatal-spin
+fast=yes
+[ "$secs" -le 12 ] || fast="no ($secs s)"
+gone=yes
+stub_pid=$(cat "$STUB_PIDFILE")
+! kill -0 "$stub_pid" 2>/dev/null || gone=no
+check "fatal error then spin is stopped and answers 2" "status=2 fast=yes gone=yes" \
+  "status=$st fast=$fast gone=$gone"
+fatal_run fatal-exit
+check "an ordinary fatal exit passes through" "2" "$st"
+fatal_run crash
+check "a crash without a fatal error passes through" "139" "$st"
+fatal_run ok
+check "a clean compile passes output and status" "status=0 out=[compiled]" "status=$st out=[$out]"
+fatal_run spin REBREW_RUNNER_TIMEOUT=1
+check "the watchdog still answers 124" "124" "$st"
+
 if [ "$fail" -eq 0 ]; then
   echo "ALL-PASS"
 else

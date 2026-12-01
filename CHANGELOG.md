@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- D2-recompile8-057. MSVC 7.1, 8.0, 8.0 SP1 and 8.0 portable answer a compile that ends in a fatal error (`#error`, a missing include) with the compiler's status 2 within seconds. Under Wine their `cl.exe` previously segfaulted afterwards (exit 139) or spun until the 600 s watchdog.
+
 ## [1.19.5] - 2026-12-01
 
 - 1.19.4 was tagged at `30b5e078` and its images were not published: its `smoke` workflow failed on the tagged commit (CI run 46517005222).

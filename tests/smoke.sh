@@ -50,6 +50,9 @@ unconfined=0
 skipped=0
 # Set by wine_probe: "" until probed, then "ok" or "refused".
 wine_engine=""
+# Wine start-up plus the wrapper's 5 s grace and its TERM; a spin left to the
+# 600 s watchdog fails this bound.
+FATAL_STOP_LIMIT_SECS=30
 
 # wine_probe <tag> — once per run, whether the engine lets the 32-bit
 # wineserver in <tag> create its socket.  A healthy server waits for clients
@@ -244,6 +247,39 @@ run_case() {
                 return 0
             fi
             echo "ok  $profile: hung compiler returned 124 without an artifact"
+            ;;
+        *) ;;
+    esac
+    case "$profile" in
+        msvc-7.1|msvc-8.0|msvc-8.0-portable|msvc-8.0-sp1)
+            # These cl.exe builds can spin under Wine after a fatal error.
+            # A stand-in runner that prints one and spins must answer 2 fast.
+            spin="$fixture/fatal-spin"
+            mkdir -m 777 "$spin"
+            cp "$work/$source" "$spin/"
+            printf '%s\n' '#!/bin/sh' \
+                'echo "t.c(1) : fatal error C1189: #error :  smoke fatal fixture"' \
+                'exec sleep 60' > "$fixture/fatal-wine"
+            chmod 755 "$fixture/fatal-wine"
+            started=$(date +%s)
+            # shellcheck disable=SC2086  # args are a deliberately word-split list
+            if docker run --rm --pull=never --network=none "$@" \
+                -v "$spin":/work -v "$fixture/fatal-wine":/usr/local/bin/wine:ro -w /work "$tag" \
+                $args >"$log" 2>&1; then
+                status=0
+            else
+                status=$?
+            fi
+            elapsed=$(($(date +%s) - started))
+            outputs="$(artifacts "$spin")"
+            if [ "$status" -ne 2 ] || [ -n "$outputs" ] || [ "$elapsed" -gt "$FATAL_STOP_LIMIT_SECS" ]; then
+                printf 'FAIL %s: compiler spinning after a fatal error exited %s after %ss, outputs [%s]\n' \
+                    "$profile" "$status" "$elapsed" "$outputs" >&2
+                tail -20 "$log" >&2
+                fail=$((fail + 1))
+                return 0
+            fi
+            echo "ok  $profile: compiler spinning after a fatal error stopped with 2 in ${elapsed}s"
             ;;
         *) ;;
     esac

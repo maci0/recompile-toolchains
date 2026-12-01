@@ -152,6 +152,64 @@ rebrew_run() {
     rebrew_exec "$_runner" "$@"
 }
 
+# Seconds a compiler that has printed a fatal error gets to exit by itself.
+REBREW_FATAL_GRACE_SECS=5
+
+# rebrew_term_children <pid> — sends TERM to each direct child of <pid>,
+# found by exact parent PID in /proc.
+rebrew_term_children() {
+    for _proc in /proc/[0-9]*; do
+        _ppid=$(sed -n 's/^PPid:[[:space:]]*//p' "$_proc/status" 2>/dev/null) || continue
+        if [ "$_ppid" = "$1" ]; then
+            kill -TERM "${_proc#/proc/}" 2>/dev/null || :
+        fi
+    done
+}
+
+# rebrew_run_fatal <exe> [args...] — rebrew_run for a compiler that, under
+# Wine, can segfault or spin after printing a fatal error (MSVC 7.1 and 8.0
+# cl.exe after C1189 or C1034).  Once its output holds a "fatal error C" line
+# it gets REBREW_FATAL_GRACE_SECS to exit, then the watchdog's `timeout` is sent
+# TERM, which it forwards to the compiler (KILL follows 10 s later).  A stop,
+# or a death by signal, after a fatal error answers cl's own fatal status, 2;
+# every other status, the watchdog's 124 included, passes through.  The
+# output is replayed when the compiler ends, stdout and stderr each to its
+# own stream.
+rebrew_run_fatal() {
+    _fatal_dir=$(mktemp -d) || rebrew_die "cannot create a temporary directory"
+    # SC2310: the run helper exits by design, so it runs in a subshell.
+    # shellcheck disable=SC2310
+    ( rebrew_run "$@" ) > "$_fatal_dir/out" 2> "$_fatal_dir/err" &
+    _fatal_job=$!
+    _fatal_since=""
+    _fatal_stopped=""
+    while kill -0 "$_fatal_job" 2>/dev/null; do
+        _fatal_now=$(rebrew_now_secs)
+        if [ -z "$_fatal_since" ]; then
+            if grep -q 'fatal error C[0-9]' "$_fatal_dir/out" "$_fatal_dir/err"; then
+                _fatal_since=$_fatal_now
+            fi
+        elif [ $((_fatal_now - _fatal_since)) -ge "$REBREW_FATAL_GRACE_SECS" ]; then
+            rebrew_term_children "$_fatal_job"
+            _fatal_stopped=yes
+            break
+        fi
+        sleep 1
+    done
+    set +e
+    wait "$_fatal_job"
+    _fatal_status=$?
+    set -e
+    cat "$_fatal_dir/out"
+    cat "$_fatal_dir/err" >&2
+    if grep -q 'fatal error C[0-9]' "$_fatal_dir/out" "$_fatal_dir/err" \
+        && { [ -n "$_fatal_stopped" ] || [ "$_fatal_status" -ge 128 ]; }; then
+        _fatal_status=2
+    fi
+    rm -rf "$_fatal_dir"
+    exit "$_fatal_status"
+}
+
 # rebrew_dosbox_run <sandbox> <autoexec-line> — writes a headless DOSBox
 # config that mounts the sandbox as C:, runs the autoexec line, and exits.
 # The run's output is kept in <sandbox>/dosbox.log and its exit status in

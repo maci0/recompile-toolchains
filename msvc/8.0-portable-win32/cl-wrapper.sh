@@ -8,4 +8,4 @@
 rebrew_pick_source "$@"
 export INCLUDE="Z:\\opt\\msvc8.0-portable\\include"
 export LIB="Z:\\opt\\msvc8.0-portable\\lib"
-rebrew_run /opt/msvc8.0-portable/bin/cl.exe "$@"
+rebrew_run_fatal /opt/msvc8.0-portable/bin/cl.exe "$@"

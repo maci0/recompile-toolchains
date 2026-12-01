@@ -90,6 +90,9 @@ while [ "$#" -gt 0 ]; do
                         timeout-artifact) touch "$mount/$artifact" ;;
                     esac
                     exit 124 ;;
+                */fatal-spin)
+                    [ "$SMOKE_FAULT" = fatal-status ] && exit 124
+                    exit 2 ;;
             esac
             if grep -q '^#' "$mount/t.c"; then
                 case "$SMOKE_FAULT" in
@@ -161,6 +164,12 @@ done
         for call in calls:
             self.assertTrue(call.startswith("run "), call)
             self.assertIn("--pull=never", call)
+
+    def test_smoke_requires_a_fast_2_after_a_fatal_error_spin(self) -> None:
+        output, _ = self.run_smoke("msvc-8.0", built=True)
+        self.assertIn("compiler spinning after a fatal error stopped with 2", output)
+        output, _ = self.run_smoke("msvc-8.0", fault="fatal-status", built=True)
+        self.assertIn("msvc-8.0: compiler spinning after a fatal error exited 124", output)
 
     def test_smoke_rejects_incorrect_watchdog_status_or_output(self) -> None:
         for fault, status in (("timeout-status", 1), ("timeout-artifact", 124)):

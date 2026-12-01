@@ -94,7 +94,6 @@ run_case() {
         return 0
     fi
     runner="$(sh tests/manifest_field.sh "$profile" runner)"
-    arg_style="$(sh tests/manifest_field.sh "$profile" arg_style)"
     if [ "$runner" = dosemu2 ]; then
         if [ ! -e /dev/kvm ]; then
             echo "-- skipping $profile: no /dev/kvm on this host"
@@ -186,10 +185,15 @@ run_case() {
     fi
     # Valid C after a failing directive: only the preprocessor rejects it, which
     # a multi-stage wrapper piping cpp into the compiler cannot see without its
-    # status.  Pipelines only: a single compiler may warn on #error (IDO 7.1's
-    # cfe does), and that is the compiler's behavior, not a lost status.
+    # status.  Compilers measured to warn on #error and compile, as the original
+    # does, keep only the missing-include check (docs/REJECTION-SMOKE-1.19.5.md).
     for preprocess in error include; do
-        [ "$arg_style" = pipeline ] || break
+        [ "$source" != t.dpr ] || break
+        case "$preprocess:$profile" in
+            error:ido-5.3|error:ido-5.3-irix|error:ido-5.3-linux|error:ido-7.1|error:ido-7.1-linux)
+                continue ;;  # cfe: Warning 605
+            *) ;;
+        esac
         case "$preprocess" in
             error) directive='#error smoke preprocessing failure' ;;
             *) directive='#include "rebrew-smoke-absent.h"' ;;

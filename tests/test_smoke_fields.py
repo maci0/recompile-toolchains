@@ -94,6 +94,11 @@ while [ "$#" -gt 0 ]; do
             if grep -q '^#' "$mount/t.c"; then
                 case "$SMOKE_FAULT" in
                     cpp-accepted) printf 'fixture\n' > "$mount/$artifact"; exit 0 ;;
+                    error-accepted)
+                        if grep -q '^#error' "$mount/t.c"; then
+                            printf 'fixture\n' > "$mount/$artifact"
+                            exit 0
+                        fi ;;
                     cpp-leaked) touch "$mount/$artifact" ;;
                 esac
                 exit 1
@@ -145,14 +150,14 @@ done
         _, calls = self.run_smoke("msvc-6.0-sp6")
         tag = "fixture/msvc:6.0-sp6-win32"
         self.assertTrue(any(f"-t {tag} " in call for call in calls), calls)
-        self.assertEqual(len([call for call in calls if call.startswith("run ")]), 4, calls)
+        self.assertEqual(len([call for call in calls if call.startswith("run ")]), 6, calls)
         for call in calls:
             if call.startswith("run "):
                 self.assertIn(f" {tag} ", call)
 
     def test_prebuilt_smoke_does_not_rebuild_or_pull(self) -> None:
         _, calls = self.run_smoke("ido-4.1", built=True)
-        self.assertEqual(len(calls), 2, calls)
+        self.assertEqual(len(calls), 4, calls)
         for call in calls:
             self.assertTrue(call.startswith("run "), call)
             self.assertIn("--pull=never", call)
@@ -174,18 +179,22 @@ done
                 output, _ = self.run_smoke("ido-4.1", fault=fault, built=True)
                 self.assertIn(expected, output)
 
-    def test_pipeline_smoke_rejects_lost_preprocessor_status(self) -> None:
-        _, calls = self.run_smoke("gcc-2.8.1-sn", built=True)
-        self.assertEqual(len(calls), 4, calls)
-        for fault, expected in (
-            ("cpp-accepted", "failed #error preprocessing exited 0"),
-            ("cpp-leaked", "failed #error preprocessing exited 1, outputs ["),
-        ):
-            with self.subTest(fault=fault):
-                output, _ = self.run_smoke("gcc-2.8.1-sn", fault=fault, built=True)
-                self.assertIn(expected, output)
-        # A single compiler may only warn on #error; it is not given the fixtures.
-        self.run_smoke("ido-4.1", fault="cpp-accepted", built=True, passes=True)
+    def test_smoke_rejects_lost_preprocessor_status(self) -> None:
+        for profile in ("gcc-2.8.1-sn", "ido-4.1"):
+            for fault, expected in (
+                ("cpp-accepted", "failed #error preprocessing exited 0"),
+                ("cpp-leaked", "failed #error preprocessing exited 1, outputs ["),
+                ("error-accepted", "failed #error preprocessing exited 0"),
+            ):
+                with self.subTest(profile=profile, fault=fault):
+                    output, _ = self.run_smoke(profile, fault=fault, built=True)
+                    self.assertIn(expected, output)
+
+    def test_listed_compiler_that_warns_on_error_still_needs_the_include(self) -> None:
+        _, calls = self.run_smoke("ido-7.1", fault="error-accepted", built=True, passes=True)
+        self.assertEqual(len(calls), 3, calls)
+        output, _ = self.run_smoke("ido-7.1", fault="cpp-accepted", built=True)
+        self.assertIn("failed #include preprocessing exited 0", output)
 
     def test_explicit_dosemu_profile_requires_kvm(self) -> None:
         output, calls = self.run_smoke("psyq-3.3")

@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [1.19.5] - 2026-12-01
+
+- 1.19.4 was tagged at `30b5e078` and its images were not published: its `smoke` workflow failed on the tagged commit (CI run 46517005222).
+
+- The release audit's catalogue table records 188 of the 333 offered profiles passing rejection smoke. Five fail or cannot run and ship known and failing (GBDK 4.5.0, IDO 5.3 C++, IDO 5.2, IDO 6.0 and MIPSpro 7.4.4), two have no image, and 138 have no result yet. Its production table records all 51 runtime images passing by exact image ID. On the 188 passing images, the IDO 5.3 and 7.1 profiles warn on `#error` and compile, and MSVC 7.1 and 8.0 crash or hang after a fatal preprocessor error without writing an artifact. See [rejection smoke coverage](docs/REJECTION-SMOKE-1.19.5.md).
+
 - The GCC 3.1 1041, GCC 3.2 RH8, GCC 4.0.1 5370 and MSVC 6.0 Win9x images no longer ship world-writable compiler trees, and the EE-GCC 2.9-991111b-r4 image no longer ships an empty world-writable `ee/bin/a.out`.
 
 - EE-GCC 2.9-990721 is withdrawn: its cc1 prints the error for a missing include or an `#error` line and still exits 0, so a compile returned an object for source that did not preprocess.

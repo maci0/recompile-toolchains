@@ -190,7 +190,9 @@ run_case() {
     # Valid C after a failing directive: only the preprocessor rejects it, which
     # a multi-stage wrapper piping cpp into the compiler cannot see without its
     # status.  Compilers measured to warn on #error and compile, as the original
-    # does, keep only the missing-include check (docs/REJECTION-SMOKE-1.19.5.md).
+    # does, keep only the missing-include check: IDO 5.3 and 7.1 measured in
+    # docs/REJECTION-SMOKE-1.19.5.md, IDO 5.2, 6.0 and MIPSpro 7.4.4 in
+    # docs/REJECTION-SMOKE-1.19.6.md.
     for preprocess in error include; do
         [ "$source" != t.dpr ] || break
         case "$preprocess:$profile" in

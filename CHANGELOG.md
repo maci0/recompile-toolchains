@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Smoke's `#error` exemption names where each IDO profile's Warning 605 was measured: IDO 5.3 and 7.1 in the 1.19.5 coverage notes, IDO 5.2, 6.0 and MIPSpro 7.4.4 in the 1.19.6 notes.
+
 - IDO 5.3 C++ refuses, with 2, a compile (`-c`) of a source its driver ignores. The driver compiles `.C`, `.cc`, `.c`, `.cxx` and `.c++`, and for any other suffix (`.cpp`, `.CC`, `.cp`, `.i`, `.ii` measured) exits 0 with no object, valid source or not. The message names the accepted suffixes. A call without `-c` runs unchanged.
 
 - Open Watcom 2.0 (2026-10-01 snapshot) Win32 is declared `variant_of` its Win16 profile in `toolchains.json`, as the 2026-09-01 pair already is: both images unpack one snapshot and differ in the compiler they run (`wcc386`, `wcc`). `make images` previously failed the pair as `SAME-COMPILER`.

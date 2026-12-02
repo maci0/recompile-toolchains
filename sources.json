@@ -7936,7 +7936,7 @@
       "ido5.3-cxx"
     ],
     "notes": [
-      "entered through the vendor C++ driver (`usr/lib/CC`): `.C`/`.cc` only, `.cpp` is silently ignored"
+      "entered through the vendor C++ driver (`usr/lib/CC`), which compiles `.C`, `.cc`, `.c`, `.cxx` and `.c++` and exits 0 with no object for any other suffix; the wrapper refuses those compiles with 2"
     ],
     "recipe": {
       "base": "base",
@@ -7993,6 +7993,7 @@
       "wrapper": {
         "shape": "passthrough",
         "validate_source": false,
+        "source_suffixes": ["C", "cc", "c", "cxx", "c++"],
         "argv": [
           "-silent",
           "-L",

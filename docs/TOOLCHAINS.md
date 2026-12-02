@@ -327,7 +327,7 @@ SGI IDO MIPS compilers for N64 (recompiled and IRIX originals)
 | --- | --- | --- | --- | --- | --- | --- |
 | `rebrew/ido:4.1-n64` | n64 | `cc` | native | `ido4.1` | `ido4.1.tar.gz` `16008087602f` @ `0884197d3e4a` | none |
 | `rebrew/ido:5.2-n64` | n64 | `cc` | native | `ido5.2` | `ido5.2.tar.xz` `870cd946d31d` @ `d577d1654ca4` | none |
-| `rebrew/ido:5.3-cxx-n64` | n64 | `cc` | native | `ido5.3_c++`, `ido5.3_c++_irix`, `ido5.3-cxx` | `ido5.3_c-.tar.xz` `851426c63ffb` @ `d577d1654ca4` | entered through the vendor C++ driver (`usr/lib/CC`): `.C`/`.cc` only, `.cpp` is silently ignored |
+| `rebrew/ido:5.3-cxx-n64` | n64 | `cc` | native | `ido5.3_c++`, `ido5.3_c++_irix`, `ido5.3-cxx` | `ido5.3_c-.tar.xz` `851426c63ffb` @ `d577d1654ca4` | entered through the vendor C++ driver (`usr/lib/CC`), which compiles `.C`, `.cc`, `.c`, `.cxx` and `.c++` and exits 0 with no object for any other suffix; the wrapper refuses those compiles with 2 |
 | `rebrew/ido:5.3-irix-n64` | n64 | `cc` | native | `ido5.3_irix`, `ido5.3_asm_irix`, `ssb_ido5.3` | `ssb_ido5.3.tar` `a8a5bfa1713c` @ `d577d1654ca4` | none |
 | `rebrew/ido:5.3-linux` | linux | `cc` | native | `ido5.3_linux` | `ido-5.3-recomp-linux.tar.gz` `ab5c741561f8` @ `9c242adc890b` | none |
 | `rebrew/ido:5.3-n64` | n64 | `cc` | native | `ido5.3` | `ido-5.3-recomp-linux.tar.gz` `ab5c741561f8` @ `9c242adc890b` | none |

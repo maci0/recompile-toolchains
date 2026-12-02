@@ -236,7 +236,7 @@ Wrapper shapes:
 
 | `wrapper.shape` | What the generator writes |
 | --- | --- |
-| `passthrough` | `rebrew_exec` / `rebrew_run <binary> "$@"`, plus `rebrew_pick_source` when `validate_source` is set and the wrapper-scoped `env` |
+| `passthrough` | `rebrew_exec` / `rebrew_run <binary> "$@"`, plus `rebrew_pick_source` when `validate_source` is set, the wrapper-scoped `env`, and with `source_suffixes` a refusal (exit 2) of a `-c` compile whose source has another suffix, for a driver that silently ignores it |
 | `normalising` | the `-o`/`-c` argv rewriting the compilers need that name their own output object |
 | `staged_object` | for a native compiler that writes side files beside its object (SDCC, GBDK's `lcc`): a `-c` call compiles into a scratch directory and publishes only the `obj_ext` object, atomically; a call without `-c` runs unchanged |
 | `daze` | the DOS PSY-Q or Saturn stages under pinned Daze with the explicit Unicorn backend, isolated scratch files, stage watchdogs and atomic ELF output publication |

@@ -43,6 +43,7 @@ The recipe schema, per profile under `"recipe"`:
                 when the wrapper reaches a shared prefix (`/opt/cross/bin/gcc`)
     wrapper     {"shape": "passthrough"|"normalising", "validate_source": bool,
                  "set_e": bool, "stop_after_fatal": bool (wine: rebrew_run_fatal),
+                 "source_suffixes": [...] (a -c compile of another suffix exits 2),
                  "env": [{"name": ..., "value": ..., "style": "prefix"|"export"}],
                  ...shape parameters}
                 (their Dockerfile and wrapper are left alone)
@@ -381,6 +382,9 @@ def _wrapper_passthrough(profile: str, entry: dict[str, object], wrapper: dict[s
         lines.append("set -e")
     if wrapper.get("validate_source"):
         lines.append('rebrew_pick_source "$@"')
+    suffixes = [str(s) for s in _list(wrapper.get("source_suffixes"))]
+    if suffixes:
+        lines += _source_suffix_check(profile, suffixes)
 
     # Wrapper-scoped environment, in the style the image already uses: an
     # `export`ed assignment (visible to everything the wrapper runs) or a
@@ -411,6 +415,38 @@ def _wrapper_passthrough(profile: str, entry: dict[str, object], wrapper: dict[s
             lines.append(f"{item} \\")
     lines.append(f'{call} "$@"')
     return "\n".join(lines) + "\n"
+
+
+def _source_suffix_check(profile: str, suffixes: list[str]) -> list[str]:
+    """Refuse, with 2, a compile (`-c`) of a file whose suffix the driver silently ignores.
+
+    The file operands of a compile are its sources; the `-o` value is not one.
+    """
+    names = [f".{s}" for s in suffixes]
+    accepted = ", ".join(names[:-1]) + f" and {names[-1]}" if len(names) > 1 else names[0]
+    patterns = "|".join(f"*{name}" for name in names)
+    return [
+        "_compile=no",
+        'for _a in "$@"; do',
+        '    [ "$_a" != -c ] || _compile=yes',
+        "done",
+        "_output=no",
+        'for _a in "$@"; do',
+        '    if [ "$_output" = yes ]; then _output=no; continue; fi',
+        '    case "$_a" in',
+        "        -o) _output=yes; continue ;;",
+        f"        -*|{patterns}) continue ;;",
+        "        *) ;;",
+        "    esac",
+        '    if [ "$_compile" = yes ] && [ -f "$_a" ]; then',
+        (
+            f'        echo "rebrew: $_a: {profile} accepts {accepted} sources;'
+            ' its driver ignores any other suffix" >&2'
+        ),
+        "        exit 2",
+        "    fi",
+        "done",
+    ]
 
 
 # Strip preprocessor operands before looking for the source. A forced include

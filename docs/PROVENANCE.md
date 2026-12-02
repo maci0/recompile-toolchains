@@ -179,6 +179,10 @@ also read:
   ELF object for valid source. IDO 5.2, 6.0 and MIPSpro 7.4.4 warn
   on #error (cfe Warning 605) and compile, as IDO 5.3 and 7.1 do;
   smoke checks only the missing include for them.
+- The IDO 5.3 C++ driver compiles .C, .cc, .c, .cxx and .c++ sources
+  and exits 0 with no object for any other suffix (.cpp, .CC, .cp, .i
+  and .ii measured on the image), valid or malformed. Its wrapper
+  refuses such a -c compile with 2 and names the accepted suffixes.
 
 ## Community id mappings
 

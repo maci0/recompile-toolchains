@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- IDO 5.3 C++ refuses, with 2, a compile (`-c`) of a source its driver ignores. The driver compiles `.C`, `.cc`, `.c`, `.cxx` and `.c++`, and for any other suffix (`.cpp`, `.CC`, `.cp`, `.i`, `.ii` measured) exits 0 with no object, valid source or not. The message names the accepted suffixes. A call without `-c` runs unchanged.
+
 - Open Watcom 2.0 (2026-10-01 snapshot) Win32 is declared `variant_of` its Win16 profile in `toolchains.json`, as the 2026-09-01 pair already is: both images unpack one snapshot and differ in the compiler they run (`wcc386`, `wcc`). `make images` previously failed the pair as `SAME-COMPILER`.
 
 - `make images` compiles the Watcom images with `-fo=t.obj -zq t.c`, their own dialect, as smoke does. It called them with `-c t.c -o t.o`, which writes no object, so it never read a Watcom object's target. The nine Watcom images checked with the new invocation (10.0a, 10.0a C++, 10.5, 10.5 C++, 10.5a, 10.6, 11.0, 2.0-20261001 Win16 and Win32) agree with their rows.

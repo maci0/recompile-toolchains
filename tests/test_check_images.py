@@ -347,6 +347,13 @@ class TestObjectTargets(unittest.TestCase):
         self.assertIn("no-object     msvc-9.0                       /c t.c wrote no object", out)
         self.assertIn("not checked 1 (no-object 1, unidentified 0)", out)
 
+    def test_watcom_is_compiled_with_its_own_dialect(self) -> None:
+        # wcc386 and wpp386 name their object with -fo=, not -o.
+        code, out = self._run({}, ["watcom-10.5", "watcom-10.5-cxx"])
+        self.assertEqual(code, 0, out)
+        self.assertIn("no-object     watcom-10.5                    -fo=t.obj -zq t.c wrote", out)
+        self.assertIn("no-object     watcom-10.5-cxx                -fo=t.obj -zq t.c wrote", out)
+
     def test_an_unreadable_object_is_counted_as_not_checked(self) -> None:
         # ACK writes its own object format, which names no machine.
         ack = bytes.fromhex("0202000000000400000005000d000000")

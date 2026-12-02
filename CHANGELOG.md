@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `make images` compiles the Watcom images with `-fo=t.obj -zq t.c`, their own dialect, as smoke does. It called them with `-c t.c -o t.o`, which writes no object, so it never read a Watcom object's target. The nine Watcom images checked with the new invocation (10.0a, 10.0a C++, 10.5, 10.5 C++, 10.5a, 10.6, 11.0, 2.0-20261001 Win16 and Win32) agree with their rows.
+
 - SDCC 4.6.0 Z80, STM8 and 8051 are declared `variant_of` SDCC 4.6.0 SM83 in `toolchains.json`: the four ports run one `sdcc` from one archive with their own `-m` flag. `make images` previously failed them as `SAME-COMPILER`. The catalogue's variant note now reads "a different front end or target flag".
 
 ## [1.19.6] - 2026-12-02

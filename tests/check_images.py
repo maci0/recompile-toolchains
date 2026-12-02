@@ -131,7 +131,12 @@ _TEST_SOURCES = {
 }
 #: Argument dialect -> the default invocation (tests/smoke.sh's for a profile
 #: without a case of its own).
-_INVOCATIONS = {"msvc": ["/c", "t.c"], "borland": ["-c", "t.c"], "dos": ["t.c"]}
+_INVOCATIONS = {
+    "msvc": ["/c", "t.c"],
+    "borland": ["-c", "t.c"],
+    "dos": ["t.c"],
+    "watcom": ["-fo=t.obj", "-zq", "t.c"],
+}
 _DEFAULT_INVOCATION = ["-c", "t.c", "-o", "t.o"]
 #: ELF e_machine -> the row arches it can be; the ELF class is the code width
 #: unless _ELF_FIXED_WIDTH names the arch.  ELF SH names no core.

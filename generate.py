@@ -334,6 +334,8 @@ def render_wrapper(profile: str, entry: dict[str, object]) -> str:
         return _wrapper_daze(entry, wrapper)
     if shape == "object_mode":
         return _wrapper_object_mode(profile, entry, wrapper)
+    if shape == "staged_object":
+        return _wrapper_staged_object(profile, entry, wrapper)
     if shape == "psyq_native":
         return _wrapper_psyq_native(entry, wrapper)
     if shape == "sn64_pe":
@@ -729,6 +731,58 @@ mv -fT -- "$target" "$out"
         )
     body = body.replace("__FALLBACK__", "\n".join("    " + line for line in fallback))
     return "\n".join(head) + body.replace("__STAGES__", stages)
+
+
+def _wrapper_staged_object(
+    profile: str, entry: dict[str, object], wrapper: dict[str, object]
+) -> str:
+    """Compile into a scratch directory and publish only the object.
+
+    SDCC and GBDK's lcc write `.asm`, `.lst` and `.sym` beside the `-o` object.
+    The scratch object carries `obj_ext`: SDCC's STM8 port writes `.rel` whatever
+    `-o` names.  A call without `-c` (a link) runs unchanged.
+    """
+    _require(_text(recipe(entry), "runner") == "exec", f"{profile}: staged_object needs exec")
+    extension = _text(entry, "obj_ext")
+    _require(extension.startswith("."), f"{profile}: staged_object needs obj_ext")
+    argv = " ".join(str(a) for a in _list(wrapper.get("argv")))
+    call = f"rebrew_exec {binary_path(entry)}" + (f" {argv}" if argv else "")
+    head = _head(entry, "Entrypoint", wrapper, interpreter="bash")
+    body = r"""compile=no
+for arg in "$@"; do
+    [ "$arg" != -c ] || compile=yes
+done
+if [ "$compile" = no ]; then
+    __CALL__ "$@"
+fi
+set -euo pipefail
+out=""
+args=()
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        -o)
+            [ "$#" -ge 2 ] && [ -n "$2" ] || rebrew_die "-o requires an output file"
+            out="$2"; shift 2 ;;
+        *) args+=("$1"); shift ;;
+    esac
+done
+rebrew_pick_source "${args[@]}"
+[ -n "$out" ] || out="$STEM__EXT__"
+src=$(realpath -- "$SRC")
+out=$(realpath -m -- "$out")
+[ "$src" != "$out" ] || rebrew_die "source and output must be different files"
+work=$(mktemp -d) || rebrew_die "cannot create a temporary directory"
+target=""
+trap 'rm -rf -- "$work"; [ -z "$target" ] || rm -f -- "$target"' EXIT
+object="$work/object__EXT__"
+( __CALL__ "${args[@]}" -o "$object" )
+[ -s "$object" ] || rebrew_die "compiler produced no object"
+target=$(mktemp "${out}.tmp.XXXXXX")
+cp --preserve=mode -- "$object" "$target"
+mv -fT -- "$target" "$out"
+"""
+    body = body.replace("__CALL__", call).replace("__EXT__", extension)
+    return "\n".join(head) + body
 
 
 def _wrapper_daze(entry: dict[str, object], wrapper: dict[str, object]) -> str:

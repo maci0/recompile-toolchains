@@ -156,6 +156,90 @@ class TestObjectMode(unittest.TestCase):
                     self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
                     self.assertEqual(list(output_directory.iterdir()), [])
 
+    def test_staged_object_leaves_only_the_object(self) -> None:
+        # SDCC and GBDK's lcc write .asm, .lst and .sym beside the -o object, and
+        # SDCC's STM8 port writes the object as .rel whatever -o's extension is.
+        compiler_script = (
+            '#!/bin/sh\nprintf "%s\\n" "$@" > "$CC_LOG"\nout=""\n'
+            'while [ "$#" -gt 0 ]; do\n'
+            '  if [ "$1" = -o ]; then out="$2"; shift; fi\n'
+            "  shift\ndone\n"
+            '[ -n "$out" ] || out=linked.ihx\n'
+            'for side in asm lst sym; do printf "%s\\n" "$side" > "${out%.*}.$side"; done\n'
+            '[ "${CC_FAIL:-0}" = 0 ] || exit 1\n'
+            'printf "object\\n" > "${out%.*}$OBJ_EXT"\n'
+        )
+        for profile, extension, argv in (
+            ("sdcc-4.6.0-z80", ".rel", ["-mz80"]),
+            ("gbdk-4.5.0-sm83", ".o", []),
+        ):
+            with self.subTest(profile=profile):
+                self._check_staged(compiler_script, profile, extension, argv)
+
+    def _check_staged(
+        self, compiler_script: str, profile: str, extension: str, argv: list[str]
+    ) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            tools = Path(directory) / "tools"
+            work = Path(directory) / "work"
+            tools.mkdir()
+            work.mkdir()
+            compiler = tools / "compiler"
+            compiler.write_text(compiler_script)
+            compiler.chmod(0o755)
+            entry = copy.deepcopy(generate.manifest()[profile])
+            generate.recipe(entry)["binary"] = str(compiler)
+            body = generate.render_wrapper(profile, entry).replace(
+                "/usr/local/lib/rebrew/wrapper-common.sh",
+                str(generate.REPO / "base/wrapper-common.sh"),
+            )
+            wrapper = tools / "cc"
+            wrapper.write_text(body)
+            wrapper.chmod(0o755)
+            (work / "t.c").write_text("int f(int x) { return x + 1; }\n")
+            log = tools / "args"
+
+            def run(*args: str, fail: bool = False) -> subprocess.CompletedProcess[str]:
+                return subprocess.run(  # noqa: S603 (generated wrapper, stub compiler)
+                    [str(wrapper), *args],
+                    cwd=work,
+                    env=dict(
+                        os.environ, CC_LOG=str(log), CC_FAIL=str(int(fail)), OBJ_EXT=extension
+                    ),
+                    capture_output=True,
+                    text=True,
+                    timeout=10,
+                    check=False,
+                )
+
+            def names() -> list[str]:
+                return sorted(path.name for path in work.iterdir())
+
+            compiled = run("-c", "t.c", "-o", "t.obj")
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            self.assertEqual(names(), ["t.c", "t.obj"])
+            self.assertEqual((work / "t.obj").read_text(), "object\n")
+            (work / "t.obj").unlink()
+            defaulted = run("-c", "t.c")
+            self.assertEqual(defaulted.returncode, 0, defaulted.stderr)
+            self.assertEqual(names(), sorted(["t.c", "t" + extension]))
+            (work / ("t" + extension)).write_text("previous\n")
+            failed = run("-c", "t.c", "-o", "t" + extension, fail=True)
+            self.assertEqual(failed.returncode, 1, failed.stderr)
+            self.assertEqual(names(), sorted(["t.c", "t" + extension]))
+            self.assertEqual((work / ("t" + extension)).read_text(), "previous\n")
+            self.assertNotEqual(run("-c", "t.c", "-o", "t.c").returncode, 0)
+            self.assertEqual((work / "t.c").read_text(), "int f(int x) { return x + 1; }\n")
+            (work / "objects").mkdir()
+            self.assertNotEqual(run("-c", "t.c", "-o", "objects").returncode, 0)
+            self.assertEqual(list((work / "objects").iterdir()), [])
+            (work / "objects").rmdir()
+            self.assertNotEqual(run("-c", "t.c", "-o").returncode, 0)
+            self.assertEqual(names(), sorted(["t.c", "t" + extension]))
+            linked = run("t.c", "--out-fmt-ihx")
+            self.assertEqual(linked.returncode, 0, linked.stderr)
+            self.assertEqual(log.read_text().splitlines(), [*argv, "t.c", "--out-fmt-ihx"])
+
     def test_daze_refuses_directory_outputs(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory)

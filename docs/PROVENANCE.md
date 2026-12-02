@@ -164,6 +164,13 @@ also read:
   'File not found'. Both 10.0a recipes make the tree readable and
   traversable by every user. Smoke then gives one OMF object for
   valid C and C++ and rejects the malformed and preprocessor cases.
+- SDCC 4.6.0 (8051, SM83, STM8, Z80) and GBDK 4.5.0's lcc write
+  .asm, .lst and .sym beside the -o object, so a valid compile left
+  four files where callers expect one. Their wrappers now compile
+  with -c into a scratch directory and publish only the object
+  under the -o name (the STM8 port writes .rel whatever -o names);
+  a call without -c (a link) runs unchanged. Smoke then finds
+  exactly the object for valid C.
 
 ## Community id mappings
 

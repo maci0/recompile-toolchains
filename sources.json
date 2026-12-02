@@ -25593,8 +25593,7 @@
       "binary": "bin/lcc",
       "runner": "exec",
       "wrapper": {
-        "shape": "passthrough",
-        "validate_source": false,
+        "shape": "staged_object",
         "argv": []
       }
     }
@@ -25717,8 +25716,7 @@
       "binary": "bin/sdcc",
       "runner": "exec",
       "wrapper": {
-        "shape": "passthrough",
-        "validate_source": false,
+        "shape": "staged_object",
         "argv": [
           "-msm83"
         ]
@@ -25778,8 +25776,7 @@
       "binary": "bin/sdcc",
       "runner": "exec",
       "wrapper": {
-        "shape": "passthrough",
-        "validate_source": false,
+        "shape": "staged_object",
         "argv": [
           "-mz80"
         ]
@@ -25839,8 +25836,7 @@
       "binary": "bin/sdcc",
       "runner": "exec",
       "wrapper": {
-        "shape": "passthrough",
-        "validate_source": false,
+        "shape": "staged_object",
         "argv": [
           "-mstm8"
         ]
@@ -25900,8 +25896,7 @@
       "binary": "bin/sdcc",
       "runner": "exec",
       "wrapper": {
-        "shape": "passthrough",
-        "validate_source": false,
+        "shape": "staged_object",
         "argv": [
           "-mmcs51"
         ]

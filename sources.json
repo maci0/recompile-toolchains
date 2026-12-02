@@ -26936,6 +26936,7 @@
     "url": "https://github.com/open-watcom/open-watcom-v2/releases/download/2026-10-01-Build/ow-snapshot.tar.xz",
     "sha256": "e6aa1b1e40ac8bbf97658d2c70fff8a4242d6ca4a1c60806f2baa5317083d4fe",
     "commit": "",
+    "variant_of": "watcom-2.0-20261001-win16",
     "recipe": {
       "base": "base",
       "apt": [],

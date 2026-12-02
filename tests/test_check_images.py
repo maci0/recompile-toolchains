@@ -559,6 +559,16 @@ class TestDistinctCompilers(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertNotIn("SAME-COMPILER", out)
 
+    def test_the_dated_open_watcom_targets_share_one_compiler_as_variants(self) -> None:
+        # One Open Watcom snapshot; wcc for Win16 and wcc386 for Win32, as watcom-2.0-win16/-win32.
+        tree = _tree({"wcc": b"16", "wcc386": b"32"})
+        profiles = ["watcom-2.0-20261001-win16", "watcom-2.0-20261001-win32"]
+        code, out = self._run(
+            {f"rebrew/watcom:{p.removeprefix('watcom-')}": tree for p in profiles}, profiles
+        )
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("SAME-COMPILER", out)
+
     def test_a_repinned_secondary_download_fails(self) -> None:
         # gcc-2.7.2-snew fetches its compiler and modern-asn64.py; the history
         # checks only the compiler's sum.

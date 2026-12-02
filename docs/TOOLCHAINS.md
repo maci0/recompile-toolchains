@@ -705,7 +705,7 @@ Open Watcom C/C++ (32- and 16-bit)
 | `rebrew/watcom:11.0-cxx-win32` | win32 | `wpp386` | wine, wibo via `REBREW_RUNNER=wibo` | `wpp11.0` | `wcc11.0.tar.gz` `6ecbf03ad4d7` | the same build as `watcom-11.0`, with a different front end or target flag |
 | `rebrew/watcom:11.0-win32` | win32 | `wcc386` | wine, wibo via `REBREW_RUNNER=wibo` | `wcc11.0` | `wcc11.0.tar.gz` `6ecbf03ad4d7` | none |
 | `rebrew/watcom:2.0-20261001-win16` | win16 | `wcc` | native | none | `ow-snapshot.tar.xz` `e6aa1b1e40ac` | Dated 2026-10-01 snapshot; September profile kept separately |
-| `rebrew/watcom:2.0-20261001-win32` | win32 | `wcc386` | native | none | `ow-snapshot.tar.xz` `e6aa1b1e40ac` | Dated 2026-10-01 snapshot; September profile kept separately |
+| `rebrew/watcom:2.0-20261001-win32` | win32 | `wcc386` | native | none | `ow-snapshot.tar.xz` `e6aa1b1e40ac` | the same build as `watcom-2.0-20261001-win16`, with a different front end or target flag; Dated 2026-10-01 snapshot; September profile kept separately |
 | `rebrew/watcom:2.0-win16` | win16 | `wcc` | native | none | `ow-snapshot.tar.xz` `bac354f3c75f` | none |
 | `rebrew/watcom:2.0-win32` | win32 | `wcc386` | native | none | `ow-snapshot.tar.xz` `bac354f3c75f` | the same build as `watcom-2.0-win16`, with a different front end or target flag |
 

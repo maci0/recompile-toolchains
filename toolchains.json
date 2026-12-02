@@ -9149,7 +9149,8 @@
         "tool_root": null
       },
       "arch": "x86",
-      "bits": 32
+      "bits": 32,
+      "variant_of": "watcom-2.0-20261001-win16"
     },
     {
       "id": "watcom-2.0-win16",

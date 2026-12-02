@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.19.6] - 2026-12-02
+
+- The release audit's catalogue table records 329 of the 333 offered profiles passing rejection smoke, 10 of them fixed in this release on images rebuilt at their fix commits. IDO 5.3 C++ ships known and failing: its driver ignores a `.cpp` source and exits 0 with no artifact; `.cc` compiles. Three have no image (GCC 16.2.0, Retro68 and ia16-gcc). See [rejection smoke coverage](docs/REJECTION-SMOKE-1.19.6.md).
+
 - IDO 5.2, IDO 5.3 C++, IDO 6.0 and MIPSpro 7.4.4 compile again. Their archives install directories such as `usr/` and `usr/lib/` as root 0700, so the image user could not run `qemu-irix` (exit 126) or, for IDO 5.3 C++, reach the driver (exit 1 with no message). Smoke compiles IDO 5.3 C++ from a `.cc` source, the suffix its driver accepts. IDO 5.2, IDO 6.0 and MIPSpro 7.4.4 warn on `#error` (cfe Warning 605) and compile, as IDO 5.3 and 7.1 do, so smoke checks only the missing include for them.
 
 - SDCC 4.6.0 (8051, SM83, STM8, Z80) and GBDK 4.5.0 leave only the object. Their compilers write `.asm`, `.lst` and `.sym` beside the `-o` object; a `-c` compile now runs in a scratch directory and publishes the object alone under the `-o` name (SDCC's STM8 port previously wrote `t.rel` for `-o t.o`), and a failed compile leaves an existing object untouched. A call without `-c` runs unchanged.

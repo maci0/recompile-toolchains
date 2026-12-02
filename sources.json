@@ -7827,6 +7827,10 @@
           "into": "/opt/ido-5.2"
         },
         {
+          "op": "chmod",
+          "cmd": "chmod -R a+rX /opt/ido-5.2"
+        },
+        {
           "op": "rm",
           "cmd": "rm /tmp/ido.tar.xz"
         },
@@ -7961,6 +7965,10 @@
           "compression": "xz",
           "from": "/tmp/ido.tar.xz",
           "into": "/opt/ido-5.3-c++"
+        },
+        {
+          "op": "chmod",
+          "cmd": "chmod -R a+rX /opt/ido-5.3-c++"
         },
         {
           "op": "rm",
@@ -8140,6 +8148,10 @@
           "compression": "xz",
           "from": "/tmp/ido.tar.xz",
           "into": "/opt/ido-6.0"
+        },
+        {
+          "op": "chmod",
+          "cmd": "chmod -R a+rX /opt/ido-6.0"
         },
         {
           "op": "rm",
@@ -8339,6 +8351,10 @@
           "compression": "xz",
           "from": "/tmp/ido.tar.xz",
           "into": "/opt/ido-mipspro-744"
+        },
+        {
+          "op": "chmod",
+          "cmd": "chmod -R a+rX /opt/ido-mipspro-744"
         },
         {
           "op": "rm",

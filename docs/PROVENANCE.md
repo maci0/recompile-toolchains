@@ -171,6 +171,14 @@ also read:
   under the -o name (the STM8 port writes .rel whatever -o names);
   a call without -c (a link) runs unchanged. Smoke then finds
   exactly the object for valid C.
+- The IDO 5.2, IDO 5.3 C++, IDO 6.0 and MIPSpro 7.4.4 archives
+  install directories such as usr/ and usr/lib/ as root 0700, so the
+  image user could not run qemu-irix (exit 126) or, for IDO 5.3 C++,
+  reach the driver (exit 1, no message). The recipes make each tree
+  readable and traversable by every user. Smoke then gives one MIPS
+  ELF object for valid source. IDO 5.2, 6.0 and MIPSpro 7.4.4 warn
+  on #error (cfe Warning 605) and compile, as IDO 5.3 and 7.1 do;
+  smoke checks only the missing include for them.
 
 ## Community id mappings
 

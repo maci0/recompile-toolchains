@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- IDO 5.2, IDO 5.3 C++, IDO 6.0 and MIPSpro 7.4.4 compile again. Their archives install directories such as `usr/` and `usr/lib/` as root 0700, so the image user could not run `qemu-irix` (exit 126) or, for IDO 5.3 C++, reach the driver (exit 1 with no message). Smoke compiles IDO 5.3 C++ from a `.cc` source, the suffix its driver accepts. IDO 5.2, IDO 6.0 and MIPSpro 7.4.4 warn on `#error` (cfe Warning 605) and compile, as IDO 5.3 and 7.1 do, so smoke checks only the missing include for them.
+
 - SDCC 4.6.0 (8051, SM83, STM8, Z80) and GBDK 4.5.0 leave only the object. Their compilers write `.asm`, `.lst` and `.sym` beside the `-o` object; a `-c` compile now runs in a scratch directory and publishes the object alone under the `-o` name (SDCC's STM8 port previously wrote `t.rel` for `-o t.o`), and a failed compile leaves an existing object untouched. A call without `-c` runs unchanged.
 
 - Watcom C/C++ 10.0a (C and C++ images) compile again. The archive installs every file as root 0400, so Wine could not open `wcc386.exe` or `wpp386.exe` as the image user and every compile failed with "File not found". Smoke can now drive the Watcom images (`-fo=t.obj -zq`).

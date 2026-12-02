@@ -124,6 +124,7 @@ run_case() {
         *)
             case "$args" in
                 *t.cpp*) source=t.cpp ;;
+                *t.cc*) source=t.cc ;;
                 *) source=t.c ;;
             esac
             printf 'int f(int x) { return x + 1; }\n' > "$work/$source"
@@ -193,7 +194,8 @@ run_case() {
     for preprocess in error include; do
         [ "$source" != t.dpr ] || break
         case "$preprocess:$profile" in
-            error:ido-5.3|error:ido-5.3-irix|error:ido-5.3-linux|error:ido-7.1|error:ido-7.1-linux)
+            error:ido-5.2|error:ido-5.3|error:ido-5.3-irix|error:ido-5.3-linux|error:ido-6.0 \
+                |error:ido-7.1|error:ido-7.1-linux|error:ido-mipspro-744)
                 continue ;;  # cfe: Warning 605
             *) ;;
         esac
@@ -405,6 +407,8 @@ if [ "$#" -gt 0 ]; then
                 run_case "$profile" '-c t.c -o t.o' t.o 'Renesas SH' ;;
             gcc-16.2.0|clang-23.1.4)
                 run_case "$profile" '-c t.c -o t.o' t.o 'x86-64' ;;
+            # Its vendor driver compiles .C and .cc only (sources.json notes).
+            ido-5.3-cxx) run_case "$profile" '-c t.cc -o t.o' t.o 'MIPS' ;;
             gcc-*-cxx|ido-*-cxx) run_case "$profile" '-c t.cpp -o t.o' t.o '' ;;
             watcom-*-cxx) run_case "$profile" '-fo=t.obj -zq t.cpp' t.obj '' ;;
             *)

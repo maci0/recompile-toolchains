@@ -406,6 +406,7 @@ if [ "$#" -gt 0 ]; then
             gcc-16.2.0|clang-23.1.4)
                 run_case "$profile" '-c t.c -o t.o' t.o 'x86-64' ;;
             gcc-*-cxx|ido-*-cxx) run_case "$profile" '-c t.cpp -o t.o' t.o '' ;;
+            watcom-*-cxx) run_case "$profile" '-fo=t.obj -zq t.cpp' t.obj '' ;;
             *)
                 # The image's argument dialect decides the invocation: `cl`
                 # ignores `-o` and writes t.obj, so a POSIX call reads as
@@ -414,6 +415,7 @@ if [ "$#" -gt 0 ]; then
                     msvc) run_case "$profile" '/c t.c' t.obj 'COFF' ;;
                     borland) run_case "$profile" '-c t.c' t.obj '' ;;
                     dos) run_case "$profile" 't.c' t.obj '' ;;
+                    watcom) run_case "$profile" '-fo=t.obj -zq t.c' t.obj '' ;;
                     *) run_case "$profile" '-c t.c -o t.o' t.o '' ;;
                 esac
                 ;;

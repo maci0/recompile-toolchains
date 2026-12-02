@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Watcom C/C++ 10.0a (C and C++ images) compile again. The archive installs every file as root 0400, so Wine could not open `wcc386.exe` or `wpp386.exe` as the image user and every compile failed with "File not found". Smoke can now drive the Watcom images (`-fo=t.obj -zq`).
+
 - D2-recompile8-057. MSVC 7.1, 8.0, 8.0 SP1 and 8.0 portable answer a compile that ends in a fatal error (`#error`, a missing include) with the compiler's status 2 within seconds. Under Wine their `cl.exe` previously segfaulted afterwards (exit 139) or spun until the 600 s watchdog.
 
 ## [1.19.5] - 2026-12-01

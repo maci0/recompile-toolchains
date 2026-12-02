@@ -20226,6 +20226,10 @@
           "into": "/opt/watcom-10.0a"
         },
         {
+          "op": "chmod",
+          "cmd": "chmod -R a+rX /opt/watcom-10.0a"
+        },
+        {
           "op": "rm",
           "cmd": "rm -rf /tmp/watcom"
         },
@@ -20303,6 +20307,10 @@
           "compression": "gz",
           "from": "/tmp/watcom/watcom.tar.gz",
           "into": "/opt/watcom-10.0a-cxx"
+        },
+        {
+          "op": "chmod",
+          "cmd": "chmod -R a+rX /opt/watcom-10.0a-cxx"
         },
         {
           "op": "rm",

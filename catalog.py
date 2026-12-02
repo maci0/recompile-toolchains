@@ -973,7 +973,7 @@ def _notes(entry: dict[str, object]) -> str:
         notes.append(f"**withdrawn, not built or offered**: {withdrawn}")
     base = _text(entry, "variant_of")
     if base:
-        notes.append(f"the same build as `{base}`, with a different front end")
+        notes.append(f"the same build as `{base}`, with a different front end or target flag")
     same = _text(entry, "same_compiler_as")
     if same:
         notes.append(f"the same compiler binaries as `{same}`: identical objects")

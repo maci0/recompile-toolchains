@@ -25749,6 +25749,7 @@
     "url": "https://downloads.sourceforge.net/project/sdcc/sdcc-linux-amd64/4.6.0/sdcc-4.6.0-amd64-unknown-linux2.5.tar.bz2",
     "sha256": "f6b929c62ed3082a26087885e0f1f9bf41878602ef1f57e40b11b4a01bf4f366",
     "commit": "",
+    "variant_of": "sdcc-4.6.0-sm83",
     "notes": [],
     "recipe": {
       "base": "base",
@@ -25809,6 +25810,7 @@
     "url": "https://downloads.sourceforge.net/project/sdcc/sdcc-linux-amd64/4.6.0/sdcc-4.6.0-amd64-unknown-linux2.5.tar.bz2",
     "sha256": "f6b929c62ed3082a26087885e0f1f9bf41878602ef1f57e40b11b4a01bf4f366",
     "commit": "",
+    "variant_of": "sdcc-4.6.0-sm83",
     "notes": [],
     "recipe": {
       "base": "base",
@@ -25869,6 +25871,7 @@
     "url": "https://downloads.sourceforge.net/project/sdcc/sdcc-linux-amd64/4.6.0/sdcc-4.6.0-amd64-unknown-linux2.5.tar.bz2",
     "sha256": "f6b929c62ed3082a26087885e0f1f9bf41878602ef1f57e40b11b4a01bf4f366",
     "commit": "",
+    "variant_of": "sdcc-4.6.0-sm83",
     "notes": [],
     "recipe": {
       "base": "base",

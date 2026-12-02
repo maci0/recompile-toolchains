@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- SDCC 4.6.0 Z80, STM8 and 8051 are declared `variant_of` SDCC 4.6.0 SM83 in `toolchains.json`: the four ports run one `sdcc` from one archive with their own `-m` flag. `make images` previously failed them as `SAME-COMPILER`. The catalogue's variant note now reads "a different front end or target flag".
+
 ## [1.19.6] - 2026-12-02
 
 - The release audit's catalogue table records 329 of the 333 offered profiles passing rejection smoke, 10 of them fixed in this release on images rebuilt at their fix commits. IDO 5.3 C++ ships known and failing: its driver ignores a `.cpp` source and exits 0 with no artifact; `.cc` compiles. Three have no image (GCC 16.2.0, Retro68 and ia16-gcc). See [rejection smoke coverage](docs/REJECTION-SMOKE-1.19.6.md).

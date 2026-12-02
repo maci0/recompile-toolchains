@@ -542,6 +542,16 @@ class TestDistinctCompilers(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertNotIn("SAME-COMPILER", out)
 
+    def test_the_sdcc_ports_share_one_compiler_as_variants(self) -> None:
+        # One SDCC 4.6.0 archive; each port image runs the same sdcc with its own -m flag.
+        tree = _tree({"sdcc": b"sdcc 4.6.0", "sdcpp": b"cpp"})
+        ports = ["sdcc-4.6.0-8051", "sdcc-4.6.0-sm83", "sdcc-4.6.0-stm8", "sdcc-4.6.0-z80"]
+        code, out = self._run(
+            {f"rebrew/sdcc:{port.removeprefix('sdcc-')}": tree for port in ports}, ports
+        )
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("SAME-COMPILER", out)
+
     def test_a_repinned_secondary_download_fails(self) -> None:
         # gcc-2.7.2-snew fetches its compiler and modern-asn64.py; the history
         # checks only the compiler's sum.

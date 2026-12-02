@@ -8368,7 +8368,8 @@
         "tool_root": null
       },
       "arch": "mcs51",
-      "bits": 8
+      "bits": 8,
+      "variant_of": "sdcc-4.6.0-sm83"
     },
     {
       "id": "sdcc-4.6.0-sm83",
@@ -8420,7 +8421,8 @@
         "tool_root": null
       },
       "arch": "stm8",
-      "bits": 8
+      "bits": 8,
+      "variant_of": "sdcc-4.6.0-sm83"
     },
     {
       "id": "sdcc-4.6.0-z80",
@@ -8446,7 +8448,8 @@
         "tool_root": null
       },
       "arch": "z80",
-      "bits": 8
+      "bits": 8,
+      "variant_of": "sdcc-4.6.0-sm83"
     },
     {
       "id": "shc-5.0r10",

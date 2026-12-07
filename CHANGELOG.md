@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add Borland C++ 5.0 for Win32 from the pinned 5.0 R1 CD.
+
 - Smoke's `#error` exemption names where each IDO profile's Warning 605 was measured: IDO 5.3 and 7.1 in the 1.19.5 coverage notes, IDO 5.2, 6.0 and MIPSpro 7.4.4 in the 1.19.6 notes.
 
 - IDO 5.3 C++ refuses, with 2, a compile (`-c`) of a source its driver ignores. The driver compiles `.C`, `.cc`, `.c`, `.cxx` and `.c++`, and for any other suffix (`.cpp`, `.CC`, `.cp`, `.i`, `.ii` measured) exits 0 with no object, valid source or not. The message names the accepted suffixes. A call without `-c` runs unchanged.

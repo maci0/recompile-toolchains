@@ -3,7 +3,7 @@
 
 # Toolchain catalog
 
-335 toolchains, each a recipe for one self-contained image.  This file
+336 toolchains, each a recipe for one self-contained image.  This file
 is generated from `sources.json` and the toolchain Dockerfiles; see
 [ADDING-TOOLCHAIN.md](ADDING-TOOLCHAIN.md) to add another, and the
 [README](../README.md) for how to run the images.
@@ -56,7 +56,7 @@ the notes column flags the toolchains whose output needs a second step.
 | wii | 10 |
 | wiiu | 1 |
 | win16 | 10 |
-| win32 | 49 |
+| win32 | 50 |
 | x360 | 2 |
 | z80 | 2 |
 
@@ -126,6 +126,7 @@ Borland Turbo C/C++ (DOS and Win32)
 | `rebrew/borland:2.0-win16` | win16 | `tcc` | DOSBox | none | `tc20` `1abebda4eab0` @ `64b5ef09a7c1` | none |
 | `rebrew/borland:3.1-decompme-win16` | win16 | `bcc` | DOSBox | `bcc3.1` | `bcc3.1.tar.gz` `1fad5133fbe0` @ `0884197d3e4a` | none |
 | `rebrew/borland:3.1-win16` | win16 | `tcc` | DOSBox | none | `tc31` `691f508f4cb5` @ `ba6af878392b` | none |
+| `rebrew/borland:5.0-win32` | win32 | `bcc` | wine, wibo via `REBREW_RUNNER=wibo` | none | `bcd50r1.iso` `f73d9ab93ecd` | Borland C++ Development Suite 5.0 R1 CD. Use Wine: the Wibo smoke compile segfaulted. https://github.com/archaic-toolchains/borland50 |
 | `rebrew/borland:5.5-win32` | win32 | `bcc` | wine, wibo via `REBREW_RUNNER=wibo` | none | `borlandc55` `647c93fb2513` @ `fcdcaf5bc41f` | none |
 | `rebrew/borland:5.6-win32` | win32 | `bcc` | wine, wibo via `REBREW_RUNNER=wibo` | none | `borland-cpp-ide-09bcecc81184.tar.gz` `8e5a93db9933` @ `09bcecc81184` | unpacked from `tar-subset` |
 

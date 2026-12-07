@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": "recompile-toolchains sources.json",
-  "count": 335,
+  "count": 336,
   "toolchains": [
     {
       "id": "ack-6.2-7afa32a-linux386",
@@ -690,6 +690,32 @@
       },
       "arch": "x86_16",
       "bits": 16
+    },
+    {
+      "id": "borland-5.0",
+      "family": "borland",
+      "version": "5.0",
+      "platform": "win32",
+      "runtime": "wine",
+      "entrypoint": "bcc",
+      "image_entrypoint": "/usr/local/bin/bcc",
+      "image": {
+        "tag": "rebrew/borland:5.0-win32"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://archive.org/download/bcd50r1/bcd50r1.iso",
+        "sha256": "f73d9ab93ecdeeb5a1c53e4a60c932cea7ec53f99e1f975ef60eac576a0045dc",
+        "commit": null
+      },
+      "consumer": {
+        "flags_style": "posix",
+        "arg_style": "borland",
+        "obj_ext": ".obj",
+        "tool_root": "/opt/bcc50/BIN"
+      },
+      "arch": "x86",
+      "bits": 32
     },
     {
       "id": "borland-5.5",

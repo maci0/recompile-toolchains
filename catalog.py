@@ -253,6 +253,10 @@ SOURCES: dict[str, tuple[str, str]] = {
         ),
         "mixed: GPL emulator, proprietary IRIX binaries",
     ),
+    "archive.org/download/bcd50r1": (
+        "Borland C++ Development Suite 5.0 R1 CD, preserved by the Internet Archive",
+        "proprietary",
+    ),
     "github.com/archaic-toolchains/borland-cpp-ide": (
         (
             "our copy of `earthsiege2/borland-cpp-ide` at commit 09bcecc8: an archive of abandoned "

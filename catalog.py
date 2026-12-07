@@ -257,6 +257,10 @@ SOURCES: dict[str, tuple[str, str]] = {
         "DOS compiler installations preserved by davidly/dos_compilers",
         "mixed: proprietary compilers and repository scripts",
     ),
+    "archive.org/download/bcd50r1": (
+        "Borland C++ Development Suite 5.0 R1 CD, preserved by the Internet Archive",
+        "proprietary",
+    ),
     "github.com/archaic-toolchains/borland-cpp-ide": (
         (
             "our copy of `earthsiege2/borland-cpp-ide` at commit 09bcecc8: an archive of abandoned "

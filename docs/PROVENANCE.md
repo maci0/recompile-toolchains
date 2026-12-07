@@ -28,7 +28,7 @@ listed here, so a new upstream cannot arrive undocumented.
 | --- | --- | --- | --- |
 | `github.com/archaic-toolchains/decompme-compilers` | our copy of decomp.me's compiler release assets (`decompme/compilers`: the vendor MWCCARM/ARMCC/MWCPS2/MWCCCPSP/SHC/PSY-Q/IRIX tools (proprietary) plus the Apache-2.0/GPL Android NDK repacks and psyq-obj-parser) | proprietary | 133 |
 | `github.com/mkst/daze` | Daze 0.3.0 DOS runtime; release includes dependency notices and source references | MIT source; GPL-2.0 release binaries with Unicorn and other dependencies | 5 |
-| `github.com/decompals` | decompals rebuilds: `ido-static-recomp` (IDO for Linux), `old-gcc` (PS1/N64 GCC), `mips-gcc-2.7.2`, `mips-binutils-2.6` | GPL (rebuilds of GPL toolchains) | 53 |
+| `github.com/decompals` | decompals rebuilds: `ido-static-recomp` (IDO for Linux), `old-gcc` (PS1/N64 GCC), `mips-gcc-2.7.2`, `mips-binutils-2.6` | GPL (rebuilds of GPL toolchains) | 55 |
 | `github.com/archaic-toolchains/decompdev-compilers` | our copies of the dated files.decomp.dev compiler bundles (the GameCube/Wii MWCC, ProDG and Xbox 360 MSVC trees), which that host rotates | proprietary | 37 |
 | `github.com/archaic-msvc` | our own preservation repos for the archived 32-bit Microsoft VC++ trees (`msvc1000` … `msvc900`, every service pack) | proprietary | 23 |
 | `codeload.github.com/mkst/maspsx` | Commit-pinned Modern ASPSX compatibility layer for PS1 GCC assembly | MIT | 22 |
@@ -37,6 +37,7 @@ listed here, so a new upstream cannot arrive undocumented.
 | `github.com/archaic-toolchains` | our own preservation repos: reconstructed 16-bit MSVC / Turbo C / Delphi trees, the MSVC 4.0 and service-pack repos, Borland C++ 5.5, and the original QuickC 2.50 floppy media | proprietary | 14 |
 | `github.com/archaic-toolchains/psyq` | our copies of `mkst/esa` `psyq-binaries` (the PSY-Q SDK releases: CCPSX/CC1PSX/ASPSX) and of `FoxdieTeam/psyq_sdk` at commit 91719fa5 (the PSY-Q 4.5 headers and libraries) | proprietary | 12 |
 | `github.com/archaic-toolchains/watcom1x` | our copy of `OmniBlade/decomp.me` release `wcc10.5`: the DOS-era Watcom C/C++ 10.5/10.5a/10.6/11.0 trees | proprietary | 8 |
+| `github.com/davidly/dos_compilers` | DOS compiler installations preserved by davidly/dos_compilers | mixed: proprietary compilers and repository scripts | 8 |
 | `github.com/archaic-toolchains/sn64` | our copy of the `marijnvdwerf/sn64` release assets (the 2.8.1 cc1n64 / cc1pln64 / asn64) | proprietary | 3 |
 | `github.com/archaic-toolchains/irix-ido` | our copy of `LLONSIT/qemu-irix-helpers` at commit d577d165: the original IRIX IDO / MIPSpro trees, each with the static qemu-irix user-mode emulator | mixed: GPL emulator, proprietary IRIX binaries | 5 |
 | `downloads.sourceforge.net/project/sdcc` | SDCC versioned native Linux release | GPL-2.0-or-later compiler; runtime exception and component terms | 4 |
@@ -209,6 +210,9 @@ version matches, the row says so rather than pretending to be a match.
 | `msvc7.0` | `msvc/7.0-win32` | covered from our own repos | we ship the RTM tree as `msvc-7.0` (`archaic-msvc/msvc700`, 13.00.9466) and SP1 as `msvc-7.0-sp1`; `msvc-7.0-rtm` pins the same tarball byte-for-byte as its own `7.0-rtm-win32` image.  Note: this profile used to point at the *7.1* tree (13.10.3077), the same compiler as `msvc-7.1` |
 | `msvc8.0p` | `msvc/8.0-portable-win32` | verified alias (distinct build) | the portable repack decomp.me serves for this id: same banner (14.00.50727.42) as `msvc-8.0` but patched binaries (`cl.exe` `6e7de73a82ac` vs `3cbf4306526c`).  The repack's other commit (`msvc8.0`, d6c4aa20) *is* byte-identical to ours and is not shipped twice |
 | `ido5.3_c++_irix` | `ido/5.3-cxx-n64` | verified alias | decomp.me declares this as `base_compiler=IDO53_CXX`, so it is the same `ido5.3_c++.tar.xz` tree behind the same `usr/lib/CC` driver under qemu-irix; only the platform label differs from `ido5.3_c++` |
+| `ido5.3_cfront` | `ido/5.3-cxx-n64` | verified alias | same CC, cfront and QEMU SHA-256 hashes; a C++ probe emitted identical MIPS objects |
+| `ido5.3_cfront_irix` | `ido/5.3-cxx-n64` | verified alias | decomp.me uses the same IDO53_CFRONT package on IRIX |
+| `ido6.2_irix` | `ido/6.2-n64` | verified alias | decomp.me sets base_compiler=IDO62 and uses the same v1.5 IDO 6.2 package |
 | `ido6.0_irix` | `ido/6.0-n64` | verified alias | `base_compiler=IDO60`: same `ido6.0.tar.xz` tree, same `usr/lib/driver` under qemu-irix |
 | `ido7.1_irix` | `ido/7.1-n64` | verified alias | `base_compiler=IDO71`: the same `ido-7.1-recomp-linux.tar.gz` recomp tree and the same `cc` driver |
 | `ido7.1_c++` | `ido/7.1-cxx-n64` | verified alias | the same `ido-7.1-recomp-linux.tar.gz` tree, entered through `NCC` (drags in `acpp` + `edgcpfe`); it is a separate image because the `cc` entrypoint of `ido-7.1` rejects C++ sources outright |

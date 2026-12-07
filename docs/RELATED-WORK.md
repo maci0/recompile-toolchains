@@ -563,3 +563,30 @@ reviewed changes with no unexpected differences. Rebrew's full integration
 suite passes **13,142 tests**, with 32 environment-dependent skips. The
 original qualification results and image identities above remain a dated
 receipt; the JSON's `release_integration` section records these later checks.
+
+## DOS and decomp.me inventory check (2026-12-08)
+
+The [DOS compiler archive](https://github.com/davidly/dos_compilers/tree/8742e639c09da93f002437246f2a30a29948a930)
+supplies eight compile-only DOSBox profiles for [issue #1](https://github.com/maci0/recompile-toolchains/issues/1):
+Turbo C 1.0, Turbo C++ 1.0, Microsoft C 3.0, 4.0 and 5.0, and QuickC 1.0,
+2.0 and 2.51. Microsoft C 3.0 and 4.0 accept K&R function definitions.
+The Microsoft C 6.0ax tree reports "This program cannot be run in DOS mode"
+under DOSBox. The remaining archive entries still need individual recipes and
+tests. Its benchmark scripts commonly link programs and delete their objects,
+so they cannot serve as compile-only entrypoints.
+
+The live decomp.me compiler API returned HTTP 403. The check used the pinned
+[application definitions](https://github.com/decompme/decomp.me/blob/dcc71c1be6171ec5e97418e9d711db9f0c650507/cromper/cromper/compilers.py),
+[Linux installation list](https://github.com/decompme/decomp.me/blob/dcc71c1be6171ec5e97418e9d711db9f0c650507/cromper/compilers/compilers.linux.yaml)
+and [package catalogue](https://github.com/decompme/compilers/blob/a1a1b58d692c1495b9a2b23ec6fb19793bb0bb86/values.yaml).
+The application lists 246 entries with 245 distinct IDs. The Linux list has
+220 distinct installed IDs, and the package catalogue has 232 distinct IDs.
+
+- `ido5.3_cfront` and `ido5.3_cfront_irix` map to `ido-5.3-cxx`. The
+  compiler driver, cfront and QEMU binaries have matching SHA-256 hashes.
+  Both trees emitted byte-identical MIPS objects for the same C++ function.
+- `ido5.3_mipspro6.2` uses the v1.4 IDO 5.3 driver with the separate v1.4
+  MIPSpro 6.2 EDG front end.
+- `ido6.2_irix` uses the v1.5 static recompile package `ido6.2`.
+- The four previously documented IDO Pascal and IRIX4 IDs remain outside
+  the catalogue. See [the provenance gaps](PROVENANCE.md).

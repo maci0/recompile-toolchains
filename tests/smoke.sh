@@ -127,8 +127,16 @@ run_case() {
                 *t.cc*) source=t.cc ;;
                 *) source=t.c ;;
             esac
-            printf 'int f(int x) { return x + 1; }\n' > "$work/$source"
-            printf 'int f(int x) { return (x + ); }\n' > "$reject/$source"
+            case "$profile" in
+                msc-3.0|msc-4.0)
+                    printf 'int f(x) int x; { return x + 1; }\n' > "$work/$source"
+                    printf 'int f(x) int x; { return (x + ); }\n' > "$reject/$source"
+                    ;;
+                *)
+                    printf 'int f(int x) { return x + 1; }\n' > "$work/$source"
+                    printf 'int f(int x) { return (x + ); }\n' > "$reject/$source"
+                    ;;
+            esac
             ;;
     esac
     chmod 644 "$work/$source" "$reject/$source"
@@ -192,11 +200,12 @@ run_case() {
     # status.  Compilers measured to warn on #error and compile, as the original
     # does, keep only the missing-include check: IDO 5.3 and 7.1 measured in
     # docs/REJECTION-SMOKE-1.19.5.md, IDO 5.2, 6.0 and MIPSpro 7.4.4 in
-    # docs/REJECTION-SMOKE-1.19.6.md.
+    # docs/REJECTION-SMOKE-1.19.6.md; IDO 6.2 v1.5 emitted Warning 605
+    # and an object in the same probe.
     for preprocess in error include; do
         [ "$source" != t.dpr ] || break
         case "$preprocess:$profile" in
-            error:ido-5.2|error:ido-5.3|error:ido-5.3-irix|error:ido-5.3-linux|error:ido-6.0 \
+            error:ido-5.2|error:ido-5.3|error:ido-5.3-irix|error:ido-5.3-linux|error:ido-6.0|error:ido-6.2 \
                 |error:ido-7.1|error:ido-7.1-linux|error:ido-mipspro-744)
                 continue ;;  # cfe: Warning 605
             *) ;;
@@ -207,7 +216,7 @@ run_case() {
         esac
         pre="$fixture/cpp-$preprocess"
         mkdir -m 777 "$pre"
-        printf '%s\n' "$directive" 'int f(int x) { return x + 1; }' > "$pre/$source"
+        { printf '%s\n' "$directive"; cat "$work/$source"; } > "$pre/$source"
         chmod 644 "$pre/$source"
         # shellcheck disable=SC2086  # args are a deliberately word-split list
         if docker run --rm --pull=never --network=none "$@" -v "$pre":/work -w /work "$tag" \
@@ -435,6 +444,8 @@ else
     done <<'CASES'
 ido-7.1|-c t.c -o t.o|t.o|MIPS
 ido-4.1|-c t.c -o t.o|t.o|MIPS
+ido-6.2|-c t.c -o t.o|t.o|MIPS
+msc-3.0|t.c|t.obj|relocatable
 msvc-6.0-sp6|/c t.c|t.obj|COFF
 icc-5.0.1-010525z|-c t.c -o t.obj|t.obj|COFF
 borland-5.6|-c t.c|t.obj|relocatable

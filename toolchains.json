@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": "recompile-toolchains sources.json",
-  "count": 335,
+  "count": 345,
   "toolchains": [
     {
       "id": "ack-6.2-7afa32a-linux386",
@@ -584,6 +584,32 @@
       "bits": 32
     },
     {
+      "id": "borland-1.0",
+      "family": "borland",
+      "version": "1.0",
+      "platform": "msdos",
+      "runtime": "dosbox",
+      "entrypoint": "tcc",
+      "image_entrypoint": "/usr/local/bin/tcc",
+      "image": {
+        "tag": "rebrew/borland:1.0-msdos"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
+        "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
+        "commit": "8742e639c09da93f002437246f2a30a29948a930"
+      },
+      "consumer": {
+        "flags_style": "posix",
+        "arg_style": "dos",
+        "obj_ext": ".obj",
+        "tool_root": null
+      },
+      "arch": "x86_16",
+      "bits": 16
+    },
+    {
       "id": "borland-2.0",
       "family": "borland",
       "version": "2.0",
@@ -742,6 +768,32 @@
       },
       "arch": "x86",
       "bits": 32
+    },
+    {
+      "id": "borland-tcpp-1.0",
+      "family": "borland",
+      "version": "1.0",
+      "platform": "msdos",
+      "runtime": "dosbox",
+      "entrypoint": "tcc",
+      "image_entrypoint": "/usr/local/bin/tcc",
+      "image": {
+        "tag": "rebrew/borland:tcpp-1.0-msdos"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
+        "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
+        "commit": "8742e639c09da93f002437246f2a30a29948a930"
+      },
+      "consumer": {
+        "flags_style": "posix",
+        "arg_style": "dos",
+        "obj_ext": ".obj",
+        "tool_root": null
+      },
+      "arch": "x86_16",
+      "bits": 16
     },
     {
       "id": "cc65-2.19-c64",
@@ -3565,7 +3617,9 @@
       "aliases": [
         "ido5.3_c++",
         "ido5.3_c++_irix",
-        "ido5.3-cxx"
+        "ido5.3-cxx",
+        "ido5.3_cfront",
+        "ido5.3_cfront_irix"
       ],
       "source": {
         "url": "https://github.com/archaic-toolchains/irix-ido/releases/download/2026-11-10/ido5.3_c-.tar.xz",
@@ -3640,6 +3694,34 @@
       "bits": 32
     },
     {
+      "id": "ido-5.3-mipspro6.2-cxx",
+      "family": "ido",
+      "version": "5.3",
+      "platform": "n64",
+      "runtime": "exec",
+      "entrypoint": "cc",
+      "image_entrypoint": "/usr/local/bin/cc",
+      "image": {
+        "tag": "rebrew/ido:5.3-mipspro6.2-cxx-n64"
+      },
+      "aliases": [
+        "ido5.3_mipspro6.2"
+      ],
+      "source": {
+        "url": "https://github.com/decompals/ido-static-recomp/releases/download/v1.4/ido-5.3-recomp-linux.tar.gz",
+        "sha256": "177080feb12af5f37f0ddb066ca4443fb7708ba94c30c9346f01b35321c5292b",
+        "commit": "84a988462d0636afeabcb035e2741b68e91be1fb"
+      },
+      "consumer": {
+        "flags_style": "posix",
+        "arg_style": "posix",
+        "obj_ext": ".o",
+        "tool_root": null
+      },
+      "arch": "mips",
+      "bits": 32
+    },
+    {
       "id": "ido-6.0",
       "family": "ido",
       "version": "6.0",
@@ -3658,6 +3740,35 @@
         "url": "https://github.com/archaic-toolchains/irix-ido/releases/download/2026-11-10/ido6.0.tar.xz",
         "sha256": "c56d4be020bdaf76310ceec455ebc0d443fb7a46c740491f74898b04f6a60356",
         "commit": "d577d1654ca4b57585af59849cb067c0148874d7"
+      },
+      "consumer": {
+        "flags_style": "posix",
+        "arg_style": "posix",
+        "obj_ext": ".o",
+        "tool_root": null
+      },
+      "arch": "mips",
+      "bits": 32
+    },
+    {
+      "id": "ido-6.2",
+      "family": "ido",
+      "version": "6.2",
+      "platform": "n64",
+      "runtime": "exec",
+      "entrypoint": "cc",
+      "image_entrypoint": "/usr/local/bin/cc",
+      "image": {
+        "tag": "rebrew/ido:6.2-n64"
+      },
+      "aliases": [
+        "ido6.2",
+        "ido6.2_irix"
+      ],
+      "source": {
+        "url": "https://github.com/decompals/ido-static-recomp/releases/download/v1.5/ido-6.2-recomp-linux.tar.gz",
+        "sha256": "fe26b784bc49baf88b636834c1fe0ba361096c7c213fd90ca9030f9f206d4aad",
+        "commit": "e413af17ebc40fae540b80e3fbdb89e41bbc66f0"
       },
       "consumer": {
         "flags_style": "posix",
@@ -3968,6 +4079,84 @@
       },
       "arch": "m68k",
       "bits": 32
+    },
+    {
+      "id": "msc-3.0",
+      "family": "msc",
+      "version": "3.0",
+      "platform": "msdos",
+      "runtime": "dosbox",
+      "entrypoint": "msc",
+      "image_entrypoint": "/usr/local/bin/msc",
+      "image": {
+        "tag": "rebrew/msc:3.0-msdos"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
+        "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
+        "commit": "8742e639c09da93f002437246f2a30a29948a930"
+      },
+      "consumer": {
+        "flags_style": "msvc",
+        "arg_style": "dos",
+        "obj_ext": ".obj",
+        "tool_root": null
+      },
+      "arch": "x86_16",
+      "bits": 16
+    },
+    {
+      "id": "msc-4.0",
+      "family": "msc",
+      "version": "4.0",
+      "platform": "msdos",
+      "runtime": "dosbox",
+      "entrypoint": "msc",
+      "image_entrypoint": "/usr/local/bin/msc",
+      "image": {
+        "tag": "rebrew/msc:4.0-msdos"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
+        "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
+        "commit": "8742e639c09da93f002437246f2a30a29948a930"
+      },
+      "consumer": {
+        "flags_style": "msvc",
+        "arg_style": "dos",
+        "obj_ext": ".obj",
+        "tool_root": null
+      },
+      "arch": "x86_16",
+      "bits": 16
+    },
+    {
+      "id": "msc-5.0",
+      "family": "msc",
+      "version": "5.0",
+      "platform": "msdos",
+      "runtime": "dosbox",
+      "entrypoint": "msc",
+      "image_entrypoint": "/usr/local/bin/msc",
+      "image": {
+        "tag": "rebrew/msc:5.0-msdos"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
+        "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
+        "commit": "8742e639c09da93f002437246f2a30a29948a930"
+      },
+      "consumer": {
+        "flags_style": "msvc",
+        "arg_style": "dos",
+        "obj_ext": ".obj",
+        "tool_root": null
+      },
+      "arch": "x86_16",
+      "bits": 16
     },
     {
       "id": "msc-5.1",
@@ -8184,6 +8373,58 @@
       "bits": 32
     },
     {
+      "id": "quickc-1.0",
+      "family": "quickc",
+      "version": "1.0",
+      "platform": "msdos",
+      "runtime": "dosbox",
+      "entrypoint": "quickc",
+      "image_entrypoint": "/usr/local/bin/quickc",
+      "image": {
+        "tag": "rebrew/quickc:1.0-msdos"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
+        "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
+        "commit": "8742e639c09da93f002437246f2a30a29948a930"
+      },
+      "consumer": {
+        "flags_style": "msvc",
+        "arg_style": "dos",
+        "obj_ext": ".obj",
+        "tool_root": null
+      },
+      "arch": "x86_16",
+      "bits": 16
+    },
+    {
+      "id": "quickc-2.0",
+      "family": "quickc",
+      "version": "2.0",
+      "platform": "msdos",
+      "runtime": "dosbox",
+      "entrypoint": "quickc",
+      "image_entrypoint": "/usr/local/bin/quickc",
+      "image": {
+        "tag": "rebrew/quickc:2.0-msdos"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
+        "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
+        "commit": "8742e639c09da93f002437246f2a30a29948a930"
+      },
+      "consumer": {
+        "flags_style": "msvc",
+        "arg_style": "dos",
+        "obj_ext": ".obj",
+        "tool_root": null
+      },
+      "arch": "x86_16",
+      "bits": 16
+    },
+    {
       "id": "quickc-2.50",
       "family": "quickc",
       "version": "2.50",
@@ -8199,6 +8440,32 @@
         "url": "https://github.com/archaic-toolchains/quickc250/releases/download/2.50/quickc-2.50-5.25-360k.7z",
         "sha256": "922305575ba425158a7db1a49eceecd00481dc5a092db02eda3582d68447198a",
         "commit": "0884197d3e4a27ee0e274f17ca5b03d8bee94d0a"
+      },
+      "consumer": {
+        "flags_style": "msvc",
+        "arg_style": "dos",
+        "obj_ext": ".obj",
+        "tool_root": null
+      },
+      "arch": "x86_16",
+      "bits": 16
+    },
+    {
+      "id": "quickc-2.51",
+      "family": "quickc",
+      "version": "2.51",
+      "platform": "msdos",
+      "runtime": "dosbox",
+      "entrypoint": "quickc",
+      "image_entrypoint": "/usr/local/bin/quickc",
+      "image": {
+        "tag": "rebrew/quickc:2.51-msdos"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
+        "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
+        "commit": "8742e639c09da93f002437246f2a30a29948a930"
       },
       "consumer": {
         "flags_style": "msvc",

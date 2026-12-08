@@ -98,7 +98,7 @@ FAMILIES = {
     "iop-gcc": "I/O processor GCC for PlayStation 2",
     "mingw": "MinGW-w64 GCC cross compilers (i686 PE, wine)",
     "ndk": "Android NDK cross toolchains (i686-linux-android)",
-    "msc": "Microsoft C 5.1 (16-bit DOS)",
+    "msc": "Microsoft C (16-bit DOS)",
     "msvc": "Microsoft Visual C/C++ 1.0-12.0",
     "msvc-ppc": "Microsoft Visual C++ for Xbox 360 (PowerPC)",
     "mwcc": "CodeWarrior PowerPC compilers (GameCube / Wii)",
@@ -252,6 +252,10 @@ SOURCES: dict[str, tuple[str, str]] = {
             "MIPSpro trees, each with the static qemu-irix user-mode emulator"
         ),
         "mixed: GPL emulator, proprietary IRIX binaries",
+    ),
+    "github.com/davidly/dos_compilers": (
+        "DOS compiler installations preserved by davidly/dos_compilers",
+        "mixed: proprietary compilers and repository scripts",
     ),
     "archive.org/download/bcd50r1": (
         "Borland C++ Development Suite 5.0 R1 CD, preserved by the Internet Archive",
@@ -561,6 +565,24 @@ EQUIVALENCES: tuple[tuple[str, str, str, str], ...] = (
             "`ido5.3_c++.tar.xz` tree behind the same `usr/lib/CC` driver under "
             "qemu-irix; only the platform label differs from `ido5.3_c++`"
         ),
+    ),
+    (
+        "ido5.3_cfront",
+        "ido-5.3-cxx",
+        "verified alias",
+        "same CC, cfront and QEMU SHA-256 hashes; a C++ probe emitted identical MIPS objects",
+    ),
+    (
+        "ido5.3_cfront_irix",
+        "ido-5.3-cxx",
+        "verified alias",
+        "decomp.me uses the same IDO53_CFRONT package on IRIX",
+    ),
+    (
+        "ido6.2_irix",
+        "ido-6.2",
+        "verified alias",
+        "decomp.me sets base_compiler=IDO62 and uses the same v1.5 IDO 6.2 package",
     ),
     (
         "ido6.0_irix",

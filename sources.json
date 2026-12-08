@@ -1368,6 +1368,130 @@
       }
     }
   },
+  "borland-1.0": {
+    "family": "borland",
+    "host_dir": "borland/1.0-msdos",
+    "flags_style": "posix",
+    "arg_style": "dos",
+    "obj_ext": ".obj",
+    "bits": 16,
+    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
+    "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
+    "commit": "8742e639c09da93f002437246f2a30a29948a930",
+    "recipe": {
+      "base": "base",
+      "apt": [],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/dos-compilers.tar.gz"
+        }
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/borland-1.0"
+          ]
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/dos-compilers.tar.gz",
+          "into": "/opt/borland-1.0",
+          "strip": 2,
+          "members": [
+            "'dos_compilers-8742e639c09da93f002437246f2a30a29948a930/Borland Turbo C v1'"
+          ]
+        },
+        {
+          "op": "rm",
+          "cmd": "rm /tmp/dos-compilers.tar.gz"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/borland-1.0/TCC.EXE"
+        }
+      ],
+      "env": {},
+      "root": "borland-1.0",
+      "title": "rebrew Turbo C 1.0 (16-bit, DOSBox)",
+      "description": "Turbo C 1.0 16-bit DOS compiler image",
+      "entrypoint": "tcc",
+      "binary": "TCC.EXE",
+      "runner": "dosbox",
+      "wrapper": {
+        "shape": "dosbox_compile",
+        "dir": "/opt/borland-1.0",
+        "tool": "tcc",
+        "command": "set INCLUDE=C:\\\\.\nset PATH=C:\\\\BIN;C:\\\\\nC:\\\\TCC.EXE -IC:\\\\. -c -oSRC.OBJ $FLAGS SRC.C > C:\\\\compile.txt",
+        "log": "compile.txt",
+        "file": "tcc-wrapper.sh"
+      }
+    }
+  },
+  "borland-tcpp-1.0": {
+    "family": "borland",
+    "host_dir": "borland/tcpp-1.0-msdos",
+    "flags_style": "posix",
+    "arg_style": "dos",
+    "obj_ext": ".obj",
+    "bits": 16,
+    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
+    "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
+    "commit": "8742e639c09da93f002437246f2a30a29948a930",
+    "recipe": {
+      "base": "base",
+      "apt": [],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/dos-compilers.tar.gz"
+        }
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/borland-tcpp-1.0"
+          ]
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/dos-compilers.tar.gz",
+          "into": "/opt/borland-tcpp-1.0",
+          "strip": 2,
+          "members": [
+            "'dos_compilers-8742e639c09da93f002437246f2a30a29948a930/Borland Turbo C++ v1'"
+          ]
+        },
+        {
+          "op": "rm",
+          "cmd": "rm /tmp/dos-compilers.tar.gz"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/borland-tcpp-1.0/BIN/TCC.EXE"
+        }
+      ],
+      "env": {},
+      "root": "borland-tcpp-1.0",
+      "title": "rebrew Turbo C++ 1.0 (16-bit, DOSBox)",
+      "description": "Turbo C++ 1.0 16-bit DOS compiler image",
+      "entrypoint": "tcc",
+      "binary": "BIN/TCC.EXE",
+      "runner": "dosbox",
+      "wrapper": {
+        "shape": "dosbox_compile",
+        "dir": "/opt/borland-tcpp-1.0",
+        "tool": "tcc",
+        "command": "set INCLUDE=C:\\\\INCLUDE\nset PATH=C:\\\\BIN;C:\\\\\nC:\\\\BIN\\\\TCC.EXE -IC:\\\\INCLUDE -c -oSRC.OBJ $FLAGS SRC.C > C:\\\\compile.txt",
+        "log": "compile.txt",
+        "file": "tcc-wrapper.sh"
+      }
+    }
+  },
   "borland-2.0": {
     "family": "borland",
     "host_dir": "borland/2.0-win16",
@@ -7991,6 +8115,79 @@
       }
     }
   },
+  "ido-5.3-mipspro6.2-cxx": {
+    "family": "ido",
+    "host_dir": "ido/5.3-mipspro6.2-cxx-n64",
+    "flags_style": "posix",
+    "arg_style": "posix",
+    "obj_ext": ".o",
+    "url": "https://github.com/decompals/ido-static-recomp/releases/download/v1.4/ido-5.3-recomp-linux.tar.gz",
+    "sha256": "177080feb12af5f37f0ddb066ca4443fb7708ba94c30c9346f01b35321c5292b",
+    "commit": "84a988462d0636afeabcb035e2741b68e91be1fb",
+    "aliases": [
+      "ido5.3_mipspro6.2"
+    ],
+    "recipe": {
+      "base": "base",
+      "apt": [],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/ido53.tar.gz"
+        },
+        {
+          "pin": "extra0",
+          "as": "/tmp/ido62-front-end.tar.gz"
+        }
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/ido/5.3-mipspro6.2"
+          ]
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/ido53.tar.gz",
+          "into": "/opt/ido/5.3-mipspro6.2"
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/ido62-front-end.tar.gz",
+          "into": "/opt/ido/5.3-mipspro6.2"
+        },
+        {
+          "op": "rm",
+          "cmd": "rm /tmp/ido53.tar.gz /tmp/ido62-front-end.tar.gz"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/ido/5.3-mipspro6.2/NCC /opt/ido/5.3-mipspro6.2/edgcpfe"
+        }
+      ],
+      "env": {},
+      "root": "ido/5.3-mipspro6.2",
+      "title": "rebrew IDO 5.3 with MIPSpro 6.2 C++ (N64)",
+      "description": "IDO 5.3 static recompile with the MIPSpro 6.2 EDG C++ front end",
+      "entrypoint": "cc",
+      "binary": "NCC",
+      "runner": "exec",
+      "wrapper": {
+        "shape": "passthrough",
+        "validate_source": true,
+        "argv": []
+      }
+    },
+    "extra_pins": [
+      {
+        "url": "https://github.com/decompals/ido-static-recomp/releases/download/v1.4/ido-6.2-recomp-linux.tar.gz",
+        "sha256": "132110ecda20af0ff198f8a87eba2d966bea34ec5ed24c52b2c260a47d3bb88c"
+      }
+    ]
+  },
   "ido-5.3-cxx": {
     "family": "ido",
     "host_dir": "ido/5.3-cxx-n64",
@@ -8004,7 +8201,9 @@
     "aliases": [
       "ido5.3_c++",
       "ido5.3_c++_irix",
-      "ido5.3-cxx"
+      "ido5.3-cxx",
+      "ido5.3_cfront",
+      "ido5.3_cfront_irix"
     ],
     "notes": [
       "entered through the vendor C++ driver (`usr/lib/CC`), which compiles `.C`, `.cc`, `.c`, `.cxx` and `.c++` and exits 0 with no object for any other suffix; the wrapper refuses those compiles with 2"
@@ -8255,6 +8454,64 @@
           "-I",
           "/opt/ido-6.0/usr/include"
         ]
+      }
+    }
+  },
+  "ido-6.2": {
+    "family": "ido",
+    "host_dir": "ido/6.2-n64",
+    "flags_style": "posix",
+    "arg_style": "posix",
+    "obj_ext": ".o",
+    "url": "https://github.com/decompals/ido-static-recomp/releases/download/v1.5/ido-6.2-recomp-linux.tar.gz",
+    "sha256": "fe26b784bc49baf88b636834c1fe0ba361096c7c213fd90ca9030f9f206d4aad",
+    "commit": "e413af17ebc40fae540b80e3fbdb89e41bbc66f0",
+    "aliases": [
+      "ido6.2",
+      "ido6.2_irix"
+    ],
+    "recipe": {
+      "base": "base",
+      "apt": [],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/ido62.tar.gz"
+        }
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/ido/6.2"
+          ]
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/ido62.tar.gz",
+          "into": "/opt/ido/6.2"
+        },
+        {
+          "op": "rm",
+          "cmd": "rm /tmp/ido62.tar.gz"
+        },
+        {
+          "op": "chmod",
+          "cmd": "chmod +x /opt/ido/6.2/cc"
+        }
+      ],
+      "env": {},
+      "root": "ido/6.2",
+      "title": "rebrew IDO 6.2 (MIPS, N64)",
+      "description": "IDO 6.2 reimplementation (MIPS big-endian) toolchain image",
+      "entrypoint": "cc",
+      "binary": "cc",
+      "runner": "exec",
+      "wrapper": {
+        "shape": "passthrough",
+        "validate_source": true,
+        "argv": []
       }
     }
   },
@@ -8724,6 +8981,192 @@
     "notes": [
       "unpacked from `7z-strip1`"
     ]
+  },
+  "msc-3.0": {
+    "family": "msc",
+    "host_dir": "msc/3.0-msdos",
+    "flags_style": "msvc",
+    "arg_style": "dos",
+    "obj_ext": ".obj",
+    "bits": 16,
+    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
+    "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
+    "commit": "8742e639c09da93f002437246f2a30a29948a930",
+    "recipe": {
+      "base": "base",
+      "apt": [],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/dos-compilers.tar.gz"
+        }
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/msc-3.0"
+          ]
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/dos-compilers.tar.gz",
+          "into": "/opt/msc-3.0",
+          "strip": 2,
+          "members": [
+            "'dos_compilers-8742e639c09da93f002437246f2a30a29948a930/Microsoft C v3'"
+          ]
+        },
+        {
+          "op": "rm",
+          "cmd": "rm /tmp/dos-compilers.tar.gz"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/msc-3.0/CL.EXE"
+        }
+      ],
+      "env": {},
+      "root": "msc-3.0",
+      "title": "rebrew Microsoft C 3.0 (16-bit, DOSBox)",
+      "description": "Microsoft C 3.0 16-bit DOS compiler image",
+      "entrypoint": "msc",
+      "binary": "CL.EXE",
+      "runner": "dosbox",
+      "wrapper": {
+        "shape": "dosbox_compile",
+        "dir": "/opt/msc-3.0",
+        "tool": "msc",
+        "command": "set INCLUDE=C:\\\\INC\nset PATH=C:\\\\BIN;C:\\\\\nC:\\\\CL.EXE /c $FLAGS SRC.C > C:\\\\compile.txt",
+        "log": "compile.txt",
+        "file": "msc-wrapper.sh"
+      }
+    }
+  },
+  "msc-4.0": {
+    "family": "msc",
+    "host_dir": "msc/4.0-msdos",
+    "flags_style": "msvc",
+    "arg_style": "dos",
+    "obj_ext": ".obj",
+    "bits": 16,
+    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
+    "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
+    "commit": "8742e639c09da93f002437246f2a30a29948a930",
+    "recipe": {
+      "base": "base",
+      "apt": [],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/dos-compilers.tar.gz"
+        }
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/msc-4.0"
+          ]
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/dos-compilers.tar.gz",
+          "into": "/opt/msc-4.0",
+          "strip": 2,
+          "members": [
+            "'dos_compilers-8742e639c09da93f002437246f2a30a29948a930/Microsoft C v4'"
+          ]
+        },
+        {
+          "op": "rm",
+          "cmd": "rm /tmp/dos-compilers.tar.gz"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/msc-4.0/CL.EXE"
+        }
+      ],
+      "env": {},
+      "root": "msc-4.0",
+      "title": "rebrew Microsoft C 4.0 (16-bit, DOSBox)",
+      "description": "Microsoft C 4.0 16-bit DOS compiler image",
+      "entrypoint": "msc",
+      "binary": "CL.EXE",
+      "runner": "dosbox",
+      "wrapper": {
+        "shape": "dosbox_compile",
+        "dir": "/opt/msc-4.0",
+        "tool": "msc",
+        "command": "set INCLUDE=C:\\\\INC\nset PATH=C:\\\\BIN;C:\\\\\nC:\\\\CL.EXE /c $FLAGS SRC.C > C:\\\\compile.txt",
+        "log": "compile.txt",
+        "file": "msc-wrapper.sh"
+      }
+    }
+  },
+  "msc-5.0": {
+    "family": "msc",
+    "host_dir": "msc/5.0-msdos",
+    "flags_style": "msvc",
+    "arg_style": "dos",
+    "obj_ext": ".obj",
+    "bits": 16,
+    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
+    "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
+    "commit": "8742e639c09da93f002437246f2a30a29948a930",
+    "recipe": {
+      "base": "base",
+      "apt": [],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/dos-compilers.tar.gz"
+        }
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/msc-5.0"
+          ]
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/dos-compilers.tar.gz",
+          "into": "/opt/msc-5.0",
+          "strip": 2,
+          "members": [
+            "'dos_compilers-8742e639c09da93f002437246f2a30a29948a930/Microsoft C v5'"
+          ]
+        },
+        {
+          "op": "rm",
+          "cmd": "rm /tmp/dos-compilers.tar.gz"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/msc-5.0/CL.EXE"
+        }
+      ],
+      "env": {},
+      "root": "msc-5.0",
+      "title": "rebrew Microsoft C 5.0 (16-bit, DOSBox)",
+      "description": "Microsoft C 5.0 16-bit DOS compiler image",
+      "entrypoint": "msc",
+      "binary": "CL.EXE",
+      "runner": "dosbox",
+      "wrapper": {
+        "shape": "dosbox_compile",
+        "dir": "/opt/msc-5.0",
+        "tool": "msc",
+        "command": "set INCLUDE=C:\\\\INC\nset PATH=C:\\\\BIN;C:\\\\\nC:\\\\CL.EXE /c $FLAGS SRC.C > C:\\\\compile.txt",
+        "log": "compile.txt",
+        "file": "msc-wrapper.sh"
+      }
+    }
   },
   "msc-5.1": {
     "family": "msc",
@@ -26493,6 +26936,192 @@
         "sha256": "2534535e1eaca0a0bb360998528f0c8ba4c2e57189cf7bc56cd9e88c721aa507"
       }
     ]
+  },
+  "quickc-1.0": {
+    "family": "quickc",
+    "host_dir": "quickc/1.0-msdos",
+    "flags_style": "msvc",
+    "arg_style": "dos",
+    "obj_ext": ".obj",
+    "bits": 16,
+    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
+    "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
+    "commit": "8742e639c09da93f002437246f2a30a29948a930",
+    "recipe": {
+      "base": "base",
+      "apt": [],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/dos-compilers.tar.gz"
+        }
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/quickc-1.0"
+          ]
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/dos-compilers.tar.gz",
+          "into": "/opt/quickc-1.0",
+          "strip": 2,
+          "members": [
+            "'dos_compilers-8742e639c09da93f002437246f2a30a29948a930/Microsoft QuickC v1'"
+          ]
+        },
+        {
+          "op": "rm",
+          "cmd": "rm /tmp/dos-compilers.tar.gz"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/quickc-1.0/BIN/QCL.EXE"
+        }
+      ],
+      "env": {},
+      "root": "quickc-1.0",
+      "title": "rebrew Microsoft QuickC 1.0 (16-bit, DOSBox)",
+      "description": "Microsoft QuickC 1.0 16-bit DOS compiler image",
+      "entrypoint": "quickc",
+      "binary": "BIN/QCL.EXE",
+      "runner": "dosbox",
+      "wrapper": {
+        "shape": "dosbox_compile",
+        "dir": "/opt/quickc-1.0",
+        "tool": "quickc",
+        "command": "set INCLUDE=C:\\\\INCLUDE\nset PATH=C:\\\\BIN;C:\\\\\nC:\\\\BIN\\\\QCL.EXE /c $FLAGS SRC.C > C:\\\\compile.txt",
+        "log": "compile.txt",
+        "file": "quickc-wrapper.sh"
+      }
+    }
+  },
+  "quickc-2.0": {
+    "family": "quickc",
+    "host_dir": "quickc/2.0-msdos",
+    "flags_style": "msvc",
+    "arg_style": "dos",
+    "obj_ext": ".obj",
+    "bits": 16,
+    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
+    "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
+    "commit": "8742e639c09da93f002437246f2a30a29948a930",
+    "recipe": {
+      "base": "base",
+      "apt": [],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/dos-compilers.tar.gz"
+        }
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/quickc-2.0"
+          ]
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/dos-compilers.tar.gz",
+          "into": "/opt/quickc-2.0",
+          "strip": 2,
+          "members": [
+            "'dos_compilers-8742e639c09da93f002437246f2a30a29948a930/Microsoft QuickC v2'"
+          ]
+        },
+        {
+          "op": "rm",
+          "cmd": "rm /tmp/dos-compilers.tar.gz"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/quickc-2.0/QCL.EXE"
+        }
+      ],
+      "env": {},
+      "root": "quickc-2.0",
+      "title": "rebrew Microsoft QuickC 2.0 (16-bit, DOSBox)",
+      "description": "Microsoft QuickC 2.0 16-bit DOS compiler image",
+      "entrypoint": "quickc",
+      "binary": "QCL.EXE",
+      "runner": "dosbox",
+      "wrapper": {
+        "shape": "dosbox_compile",
+        "dir": "/opt/quickc-2.0",
+        "tool": "quickc",
+        "command": "set INCLUDE=C:\\\\INCLUDE\nset PATH=C:\\\\BIN;C:\\\\\nC:\\\\QCL.EXE /c $FLAGS SRC.C > C:\\\\compile.txt",
+        "log": "compile.txt",
+        "file": "quickc-wrapper.sh"
+      }
+    }
+  },
+  "quickc-2.51": {
+    "family": "quickc",
+    "host_dir": "quickc/2.51-msdos",
+    "flags_style": "msvc",
+    "arg_style": "dos",
+    "obj_ext": ".obj",
+    "bits": 16,
+    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
+    "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
+    "commit": "8742e639c09da93f002437246f2a30a29948a930",
+    "recipe": {
+      "base": "base",
+      "apt": [],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/dos-compilers.tar.gz"
+        }
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/quickc-2.51"
+          ]
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/dos-compilers.tar.gz",
+          "into": "/opt/quickc-2.51",
+          "strip": 2,
+          "members": [
+            "'dos_compilers-8742e639c09da93f002437246f2a30a29948a930/Microsoft QuickC v251'"
+          ]
+        },
+        {
+          "op": "rm",
+          "cmd": "rm /tmp/dos-compilers.tar.gz"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/quickc-2.51/BIN/QCL.EXE"
+        }
+      ],
+      "env": {},
+      "root": "quickc-2.51",
+      "title": "rebrew Microsoft QuickC 2.51 (16-bit, DOSBox)",
+      "description": "Microsoft QuickC 2.51 16-bit DOS compiler image",
+      "entrypoint": "quickc",
+      "binary": "BIN/QCL.EXE",
+      "runner": "dosbox",
+      "wrapper": {
+        "shape": "dosbox_compile",
+        "dir": "/opt/quickc-2.51",
+        "tool": "quickc",
+        "command": "set INCLUDE=C:\\\\INCLUDE\nset PATH=C:\\\\BIN;C:\\\\\nC:\\\\BIN\\\\QCL.EXE /c $FLAGS SRC.C > C:\\\\compile.txt",
+        "log": "compile.txt",
+        "file": "quickc-wrapper.sh"
+      }
+    }
   },
   "quickc-2.50": {
     "family": "quickc",

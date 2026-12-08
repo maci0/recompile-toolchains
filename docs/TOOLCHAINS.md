@@ -3,7 +3,7 @@
 
 # Toolchain catalog
 
-336 toolchains, each a recipe for one self-contained image.  This file
+346 toolchains, each a recipe for one self-contained image.  This file
 is generated from `sources.json` and the toolchain Dockerfiles; see
 [ADDING-TOOLCHAIN.md](ADDING-TOOLCHAIN.md) to add another, and the
 [README](../README.md) for how to run the images.
@@ -42,8 +42,8 @@ the notes column flags the toolchains whose output needs a second step.
 | linux-x64 | 6 |
 | linux386 | 1 |
 | macos | 5 |
-| msdos | 5 |
-| n64 | 23 |
+| msdos | 13 |
+| n64 | 25 |
 | nds | 24 |
 | nes | 1 |
 | ps1 | 58 |
@@ -122,6 +122,7 @@ Borland Turbo C/C++ (DOS and Win32)
 
 | Image tag | Platform | Entrypoint | Runtime | Aliases | Pinned source | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
+| `rebrew/borland:1.0-msdos` | msdos | `tcc` | DOSBox | none | `dos_compilers` `76b27da2be16` @ `8742e639c09d` | none |
 | `rebrew/borland:2.0-decompme-win16` | win16 | `bcc` | DOSBox | `bcc2.0` | `bcc2.0.tar.gz` `6a8bb50e1d39` @ `0884197d3e4a` | none |
 | `rebrew/borland:2.0-win16` | win16 | `tcc` | DOSBox | none | `tc20` `1abebda4eab0` @ `64b5ef09a7c1` | none |
 | `rebrew/borland:3.1-decompme-win16` | win16 | `bcc` | DOSBox | `bcc3.1` | `bcc3.1.tar.gz` `1fad5133fbe0` @ `0884197d3e4a` | none |
@@ -129,6 +130,7 @@ Borland Turbo C/C++ (DOS and Win32)
 | `rebrew/borland:5.0-win32` | win32 | `bcc` | wine, wibo via `REBREW_RUNNER=wibo` | none | `bcd50r1.iso` `f73d9ab93ecd` | Borland C++ Development Suite 5.0 R1 CD. Use Wine: the Wibo smoke compile segfaulted. https://github.com/archaic-toolchains/borland50 |
 | `rebrew/borland:5.5-win32` | win32 | `bcc` | wine, wibo via `REBREW_RUNNER=wibo` | none | `borlandc55` `647c93fb2513` @ `fcdcaf5bc41f` | none |
 | `rebrew/borland:5.6-win32` | win32 | `bcc` | wine, wibo via `REBREW_RUNNER=wibo` | none | `borland-cpp-ide-09bcecc81184.tar.gz` `8e5a93db9933` @ `09bcecc81184` | unpacked from `tar-subset` |
+| `rebrew/borland:tcpp-1.0-msdos` | msdos | `tcc` | DOSBox | none | `dos_compilers` `76b27da2be16` @ `8742e639c09d` | none |
 
 ## cc65
 
@@ -328,11 +330,13 @@ SGI IDO MIPS compilers for N64 (recompiled and IRIX originals)
 | --- | --- | --- | --- | --- | --- | --- |
 | `rebrew/ido:4.1-n64` | n64 | `cc` | native | `ido4.1` | `ido4.1.tar.gz` `16008087602f` @ `0884197d3e4a` | none |
 | `rebrew/ido:5.2-n64` | n64 | `cc` | native | `ido5.2` | `ido5.2.tar.xz` `870cd946d31d` @ `d577d1654ca4` | none |
-| `rebrew/ido:5.3-cxx-n64` | n64 | `cc` | native | `ido5.3_c++`, `ido5.3_c++_irix`, `ido5.3-cxx` | `ido5.3_c-.tar.xz` `851426c63ffb` @ `d577d1654ca4` | entered through the vendor C++ driver (`usr/lib/CC`), which compiles `.C`, `.cc`, `.c`, `.cxx` and `.c++` and exits 0 with no object for any other suffix; the wrapper refuses those compiles with 2 |
+| `rebrew/ido:5.3-cxx-n64` | n64 | `cc` | native | `ido5.3_c++`, `ido5.3_c++_irix`, `ido5.3-cxx`, `ido5.3_cfront`, `ido5.3_cfront_irix` | `ido5.3_c-.tar.xz` `851426c63ffb` @ `d577d1654ca4` | entered through the vendor C++ driver (`usr/lib/CC`), which compiles `.C`, `.cc`, `.c`, `.cxx` and `.c++` and exits 0 with no object for any other suffix; the wrapper refuses those compiles with 2 |
 | `rebrew/ido:5.3-irix-n64` | n64 | `cc` | native | `ido5.3_irix`, `ido5.3_asm_irix`, `ssb_ido5.3` | `ssb_ido5.3.tar` `a8a5bfa1713c` @ `d577d1654ca4` | none |
 | `rebrew/ido:5.3-linux` | linux | `cc` | native | `ido5.3_linux` | `ido-5.3-recomp-linux.tar.gz` `ab5c741561f8` @ `9c242adc890b` | none |
+| `rebrew/ido:5.3-mipspro6.2-cxx-n64` | n64 | `cc` | native | `ido5.3_mipspro6.2` | `ido-5.3-recomp-linux.tar.gz` `177080feb12a` @ `84a988462d06` | none |
 | `rebrew/ido:5.3-n64` | n64 | `cc` | native | `ido5.3` | `ido-5.3-recomp-linux.tar.gz` `ab5c741561f8` @ `9c242adc890b` | none |
 | `rebrew/ido:6.0-n64` | n64 | `cc` | native | `ido6.0`, `ido6.0_irix` | `ido6.0.tar.xz` `c56d4be020bd` @ `d577d1654ca4` | none |
+| `rebrew/ido:6.2-n64` | n64 | `cc` | native | `ido6.2`, `ido6.2_irix` | `ido-6.2-recomp-linux.tar.gz` `fe26b784bc49` @ `e413af17ebc4` | none |
 | `rebrew/ido:7.1-cxx-n64` | n64 | `cc` | native | `ido7.1_c++` | `ido-7.1-recomp-linux.tar.gz` `0d411696e178` @ `9c242adc890b` | the same build as `ido-7.1`, with a different front end or target flag; entered through the vendor C++ driver (`NCC`) |
 | `rebrew/ido:7.1-linux` | linux | `cc` | native | `ido7.1_linux` | `ido-7.1-recomp-linux.tar.gz` `0d411696e178` @ `9c242adc890b` | none |
 | `rebrew/ido:7.1-n64` | n64 | `cc` | native | `ido7.1`, `ido7.1_irix` | `ido-7.1-recomp-linux.tar.gz` `0d411696e178` @ `9c242adc890b` | none |
@@ -375,10 +379,13 @@ Atari MiNT ELF cross compilers
 
 ## msc
 
-Microsoft C 5.1 (16-bit DOS)
+Microsoft C (16-bit DOS)
 
 | Image tag | Platform | Entrypoint | Runtime | Aliases | Pinned source | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
+| `rebrew/msc:3.0-msdos` | msdos | `msc` | DOSBox | none | `dos_compilers` `76b27da2be16` @ `8742e639c09d` | none |
+| `rebrew/msc:4.0-msdos` | msdos | `msc` | DOSBox | none | `dos_compilers` `76b27da2be16` @ `8742e639c09d` | none |
+| `rebrew/msc:5.0-msdos` | msdos | `msc` | DOSBox | none | `dos_compilers` `76b27da2be16` @ `8742e639c09d` | none |
 | `rebrew/msc:5.1-msdos` | msdos | `mscl` | DOSBox | `msc5.1` | `msc-5.1.tar.gz` `97ca199c20ad` @ `0884197d3e4a` | none |
 | `rebrew/msc:6.0-msdos` | msdos | `msc60` | DOSBox | `msc600` | `msc600.tar.gz` `d918ee76b25f` @ `0884197d3e4a` | none |
 
@@ -630,7 +637,10 @@ Microsoft QuickC for DOS
 
 | Image tag | Platform | Entrypoint | Runtime | Aliases | Pinned source | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
+| `rebrew/quickc:1.0-msdos` | msdos | `quickc` | DOSBox | none | `dos_compilers` `76b27da2be16` @ `8742e639c09d` | none |
+| `rebrew/quickc:2.0-msdos` | msdos | `quickc` | DOSBox | none | `dos_compilers` `76b27da2be16` @ `8742e639c09d` | none |
 | `rebrew/quickc:2.50-msdos` | msdos | `quickc` | DOSBox | none | `quickc-2.50-5.25-360k.7z` `922305575ba4` @ `0884197d3e4a` | Original eight floppy images retained under /opt/quickc-media; QBasic SZDD compression expanded with pinned libmspack example frontend and distribution libmspack |
+| `rebrew/quickc:2.51-msdos` | msdos | `quickc` | DOSBox | none | `dos_compilers` `76b27da2be16` @ `8742e639c09d` | none |
 
 ## retro68
 

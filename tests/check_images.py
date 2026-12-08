@@ -129,6 +129,9 @@ _TEST_SOURCES = {
     ".c": "int f(int x){return x+1;}\n",
     ".dpr": "program Hello; begin WriteLn(42); end.\n",
 }
+#: Pre-ANSI compilers reject a prototype; tests/smoke.sh gives them this K&R form.
+_KR_PROFILES = frozenset({"msc-3.0", "msc-4.0"})
+_KR_SOURCE = "int f(x) int x; {return x+1;}\n"
 #: Argument dialect -> the default invocation (tests/smoke.sh's for a profile
 #: without a case of its own).
 _INVOCATIONS = {
@@ -419,6 +422,8 @@ class Entry:
     #: The invocation check 3 compiles with and the source file it writes.
     invocation: tuple[str, ...]
     source: str
+    #: The text check 3 writes to that source file.
+    text: str
     #: The row's `withdrawn` reason; "" when the entry is offered.
     withdrawn: str
 
@@ -464,6 +469,13 @@ def entries() -> dict[str, Entry]:
                 else _INVOCATIONS.get(str(entry.get("arg_style")), _DEFAULT_INVOCATION)
             ),
             source="t.dpr" if row["family"] == "delphi" else "t.c",
+            text=(
+                _TEST_SOURCES[".dpr"]
+                if row["family"] == "delphi"
+                else _KR_SOURCE
+                if profile in _KR_PROFILES
+                else _TEST_SOURCES[".c"]
+            ),
             withdrawn=str(row.get("withdrawn", "")),
         )
     return found
@@ -641,14 +653,14 @@ def _named(targets: frozenset[Target]) -> str:
     return " or ".join(f"{arch} {bits}" for arch, bits in sorted(targets))
 
 
-def engine_compile(tag: str, invocation: tuple[str, ...], source: str) -> bytes | None:
-    """The object *tag* writes for the test *source* under *invocation*, or None."""
+def engine_compile(tag: str, invocation: tuple[str, ...], source: str, text: str) -> bytes | None:
+    """The object *tag* writes for *text* saved as *source* under *invocation*, or None."""
     SCRATCH.mkdir(exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix="check-images-", dir=SCRATCH))
     try:
         # The images run as uid 1000: the mount must be writable by it.
         work.chmod(0o777)
-        (work / source).write_text(_TEST_SOURCES[Path(source).suffix], encoding="utf-8")
+        (work / source).write_text(text, encoding="utf-8")
         (work / source).chmod(0o644)
         host: Json = {"Binds": [f"{work}:/work"]}
         if Path("/dev/kvm").exists():
@@ -699,7 +711,7 @@ def object_targets(found: dict[str, Entry], present: list[str]) -> int:
     counts = {"agree": 0, "WRONG-TARGET": 0, "withdrawn": 0, "no-object": 0, "unidentified": 0}
     for profile in present:
         entry = found[profile]
-        data = engine_compile(entry.tag, entry.invocation, entry.source)
+        data = engine_compile(entry.tag, entry.invocation, entry.source, entry.text)
         if data is None:
             counts["no-object"] += 1
             print(f"no-object     {profile:30s} {' '.join(entry.invocation)} wrote no object")

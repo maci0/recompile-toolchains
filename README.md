@@ -261,7 +261,7 @@ if a tool misbehaves, fall back to wine).  The native images (Watcom, GCC,
 Clang, IDO) exec their compiler directly.  The 16-bit DOSBox toolchains
 always use DOSBox and ignore `REBREW_RUNNER`.
 
-Both runners and the headless DOSBox runs are wrapped in a watchdog so a hung
+PE loaders and headless DOSBox runs use a watchdog so a hung
 compile fails loudly instead of blocking forever (the native Watcom entrypoint
 is capped by the same knob):
 `REBREW_RUNNER_TIMEOUT` / `REBREW_DOSBOX_TIMEOUT` cap a run in seconds
@@ -286,6 +286,26 @@ The images built from decomp.me's own packaging (`mwccarm`, `mwccpsp`) set
 `REBREW_RUNNER=wibo` as their default: their bundled LMGR license manager
 resolves under wibo and fails under wine with a FLEXlm error.  `-e
 REBREW_RUNNER=wine` still forces wine.
+
+### Zine loader
+
+Build the optional layer over the PE toolchain image you use. This example
+adds Zine to MSVC 6.0 under a separate tag.
+
+```sh
+docker build -f base/zine.Dockerfile \
+  --build-arg TOOLCHAIN_IMAGE=rebrew/msvc:6.0-win32 \
+  -t rebrew/msvc:6.0-zine-win32 .
+docker run --rm --network=none --pull=never --env REBREW_RUNNER=zine \
+  -v "$PWD":/work -w /work rebrew/msvc:6.0-zine-win32 /c f.c
+```
+
+Point the local profile or remote deployment at the resulting image.
+The layer builds the pinned Zine 0.10.0 x86 executable with Zig 0.17.1.
+MSVC 6.0 CL, LIB, and ordinary executable and DLL links were verified.
+`/VERSION` and DLL export links fail with this Zine version.
+Zine uses its guest clock for
+`SOURCE_DATE_EPOCH` in `0..2147483647`.
 
 ## Docs
 

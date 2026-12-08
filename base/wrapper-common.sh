@@ -134,16 +134,25 @@ rebrew_exec() {
     exit "$_status"
 }
 
-# rebrew_run <exe> [args...] — runs a Windows PE binary through the runtime
-# selected by $REBREW_RUNNER: "wine" (default; full Wine, most compatible) or
-# "wibo" (the minimal decompals PE loader — much faster for plain console
-# tools like cl.exe/bcc32.exe, but only implements a subset of Win32).
-# The selected loader executes under the shared watchdog (rebrew_exec).
+# rebrew_run <exe> [args...] runs a PE tool under the selected loader and watchdog.
 rebrew_run() {
     case "${REBREW_RUNNER:-wine}" in
         wine) _runner=wine ;;
         wibo) _runner=wibo ;;
-        *) rebrew_die "unknown REBREW_RUNNER '${REBREW_RUNNER}' (wine|wibo)" ;;
+        zine)
+            if [ "${SOURCE_DATE_EPOCH+x}" = x ]; then
+                rebrew_clock_epoch="${SOURCE_DATE_EPOCH}"
+                case "$rebrew_clock_epoch" in
+                    ''|*[!0-9]*) rebrew_die "invalid SOURCE_DATE_EPOCH for zine" ;;
+                    *) ;;
+                esac
+                [ "$rebrew_clock_epoch" -le 2147483647 ] 2>/dev/null ||
+                    rebrew_die "invalid SOURCE_DATE_EPOCH for zine"
+                export ZINE_VIRTUAL_CLOCK_NS="${rebrew_clock_epoch}000000000" ZINE_CLOCK_STEP_NS=0 TZ=UTC0
+            fi
+            rebrew_exec zine --quiet --no-gui -- "$@"
+            ;;
+        *) rebrew_die "unknown REBREW_RUNNER '${REBREW_RUNNER}' (wine|wibo|zine)" ;;
     esac
     if [ "${SOURCE_DATE_EPOCH+x}" = x ]; then
         [ "$_runner" = wine ] || rebrew_die "SOURCE_DATE_EPOCH clock requires the wine runner"

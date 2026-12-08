@@ -1,7 +1,7 @@
 #!/bin/sh
 # run-wrapper-tests.sh — behavioral harness for base/wrapper-common.sh.
 #
-# Pins the runner/watchdog contract with stub wine/wibo/dosbox binaries:
+# Pins the runner/watchdog contract with stub wine/wibo/zine/dosbox binaries:
 # runner dispatch, argv passthrough, exit-status passthrough, timeout-knob
 # validation, watchdog kill, source picking, flag assembly and the DOSBox
 # run contract.  Run via `make test` or directly; exits nonzero on any
@@ -28,6 +28,7 @@ EOF
 }
 mk_stub wine
 mk_stub wibo
+mk_stub zine
 
 STUB_LOG="$TMP/log"
 export STUB_LOG
@@ -59,6 +60,13 @@ st=$?
 log=$(cat "$STUB_LOG")
 check "wibo forwards argv" \
   "status=0 log=[wibo /opt/x/CL.EXE /c f.c]" "status=$st log=[$log]"
+
+: > "$STUB_LOG"
+out=$(PATH="$BIN:$PATH" REBREW_RUNNER=zine sh -c '. '"$WC"'; rebrew_run /opt/x/CL.EXE /c f.c')
+st=$?
+log=$(cat "$STUB_LOG")
+check "zine forwards argv in headless mode" \
+  "status=0 log=[zine --quiet --no-gui -- /opt/x/CL.EXE /c f.c]" "status=$st log=[$log]"
 
 # 3. unknown runner dies loudly without running anything
 out=$(PATH="$BIN:$PATH" REBREW_RUNNER=dosbox sh -c '. '"$WC"'; rebrew_run /bin/echo hi' 2>&1)
@@ -341,6 +349,27 @@ done
 if SOURCE_DATE_EPOCH=1 REBREW_RUNNER=wibo sh -c '. '"$WC"'; rebrew_run test.exe' >/dev/null 2>&1; then
   check "clock rejects static wibo clock" 1 0
 fi
+ZBIN="$TMP/zine-bin"
+mkdir -p "$ZBIN"
+cat > "$ZBIN/zine" <<'EOF'
+#!/bin/sh
+echo "$ZINE_VIRTUAL_CLOCK_NS $ZINE_CLOCK_STEP_NS $TZ" >> "$STUB_LOG"
+EOF
+chmod +x "$ZBIN/zine"
+: > "$STUB_LOG"
+SOURCE_DATE_EPOCH=2147483647 PATH="$ZBIN:$PATH" REBREW_RUNNER=zine \
+  sh -c '. '"$WC"'; rebrew_run test.exe' >/dev/null 2>&1
+st=$?
+log=$(cat "$STUB_LOG")
+check "zine pins its guest clock to SOURCE_DATE_EPOCH" \
+  "status=0 log=[2147483647000000000 0 UTC0]" "status=$st log=[$log]"
+for epoch in '' '-1' '1 2' '2147483648' '9223372036854775808'; do
+  : > "$STUB_LOG"
+  if SOURCE_DATE_EPOCH="$epoch" PATH="$ZBIN:$PATH" REBREW_RUNNER=zine \
+      sh -c '. '"$WC"'; rebrew_run test.exe' >/dev/null 2>&1 || [ -s "$STUB_LOG" ]; then
+    check "zine rejects invalid epoch [$epoch]" "refused, not run" "ran"
+  fi
+done
 # rebrew_run_fatal: MSVC 7.1 and 8.0 print a fatal error under Wine, then
 # segfault or spin. The wrapper answers the compiler's own fatal status, 2.
 FBIN="$TMP/fatal-bin"

@@ -4,6 +4,7 @@
 
 - Add Turbo C 1.0, Turbo C++ 1.0, Microsoft C 3.0 through 5.0, QuickC 1.0, 2.0 and 2.51 for DOS, the IDO 6.2 static recompile, and IDO 5.3 with the MIPSpro 6.2 C++ front end.
 - Add Borland C++ 5.0 for Win32 from the pinned 5.0 R1 CD.
+- Add an opt-in Zine 0.10.0 layer for PE toolchain images and run it with `REBREW_RUNNER=zine`.
 
 - Smoke's `#error` exemption names where each IDO profile's Warning 605 was measured: IDO 5.3 and 7.1 in the 1.19.5 coverage notes, IDO 5.2, 6.0 and MIPSpro 7.4.4 in the 1.19.6 notes.
 

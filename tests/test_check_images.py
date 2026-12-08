@@ -17,7 +17,7 @@ import tarfile
 import unittest
 import urllib.error
 import urllib.request
-from collections.abc import Iterator
+from collections.abc import Generator
 from pathlib import Path
 from typing import IO
 from unittest.mock import patch
@@ -90,7 +90,7 @@ def _engine(
     @contextlib.contextmanager
     def request(
         method: str, path: str, body: dict[str, object] | None = None
-    ) -> Iterator[tuple[int, IO[bytes]]]:
+    ) -> Generator[tuple[int, IO[bytes]]]:
         if method == "GET" and path.endswith("/history"):
             tag = path.removeprefix("/images/").removesuffix("/history")
             if tag not in histories:

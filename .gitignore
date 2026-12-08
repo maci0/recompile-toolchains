@@ -10,7 +10,7 @@ source/
 # Python bytecode from the test suite and the migration tooling.
 __pycache__/
 
-# Analyzer state from `make lint` (ruff, mypy) and uv environments.
+# Analyzer state from `make lint` (ruff, ty) and uv environments.
 .mypy_cache/
 .ruff_cache/
 .venv/

@@ -91,7 +91,7 @@ import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
-from collections.abc import Iterator
+from collections.abc import Generator
 from dataclasses import dataclass
 from pathlib import Path
 from typing import IO
@@ -304,7 +304,7 @@ def engine_socket() -> str:
 
 
 @contextlib.contextmanager
-def _engine(method: str, path: str, body: Json | None = None) -> Iterator[tuple[int, IO[bytes]]]:
+def _engine(method: str, path: str, body: Json | None = None) -> Generator[tuple[int, IO[bytes]]]:
     """One Engine API request: (status, body stream)."""
     connection = _UnixConnection(engine_socket())
     try:

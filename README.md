@@ -133,7 +133,7 @@ hash-verified packages or fail loudly on drift:
 - **ruff** (`pyproject.toml`) checks and formats the Python sources: every
   defect-oriented rule group that passes clean today is enabled, with any
   exclusion recorded and justified in the config (100-column hard cap).
-- **mypy** in `strict` mode, scoped to the whole tree: new Python files are
+- **ty**, scoped to the whole tree: new Python files are
   checked by default, dot-directories are skipped automatically.
 
 `make pins` is the network check: every pinned download URL must still

@@ -9,7 +9,7 @@ requires-python = ">=3.15"
 
 [tool.ruff]
 # Matches requires-python above (the only interpreters that can run this
-# tree); bump both together or pyupgrade/mypy reason about a dead dialect.
+# tree); bump both together or pyupgrade/ty reason about a dead dialect.
 target-version = "py315"
 line-length = 100
 
@@ -59,33 +59,18 @@ select = [
     # length fire on the Pak header parser; fixing those belongs to
     # code-review passes, not config; error-only PLE is enabled above),
     # T20 (T201 print is the module's intended CLI output), ANN/Q/G/LOG
-    # (redundant with mypy strict, the formatter, or absent logging), INP
+    # (redundant with ty, the formatter, or absent logging), INP
     # (tests are script-style by design; an __init__.py would be dead weight).
 ]
-
-[tool.mypy]
-strict = true
-# Matches requires-python above; bump both together (see [tool.ruff]).
-python_version = "3.15"
-# Not part of `strict`: flags dead code and impossible branches as errors.
-warn_unreachable = true
-# Not part of `strict`: bans explicit `Any` outright instead of merely
-# allowing it; the tree carries none (proven by run).
-disallow_any_explicit = true
-# Check every Python file in the tree by default; mypy skips dot-directories
-# during recursive discovery (.mypy_cache/.ruff_cache/.venv included), so new
-# modules cannot be added outside analysis unnoticed.
-files = ["."]
-
-# CI installs this group through the committed uv.lock
-# (`uv sync --group lint --locked`), so local runs and remote enforcement
-# get the same hash-verified artifact set, never just the same version pins.
 
 [dependency-groups]
 lint = [
     "ruff==0.17.6",
-    "mypy==2.4.1",
+    "ty==1.3.0",
     # Wraps the upstream ShellCheck 0.11.0 binary under the `shellcheck`
     # command; keeps the shell analyzer in the same pinned set.
     "shellcheck-py==0.11.0.1",
 ]
+
+[tool.ty.environment]
+python-version = "3.15"

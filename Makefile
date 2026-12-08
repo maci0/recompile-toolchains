@@ -18,7 +18,7 @@ lint:
 	shellcheck $(SHELL_SCRIPTS)
 	ruff check .
 	ruff format --check .
-	mypy
+	uv run --locked --group lint ty check
 
 test:
 	sh tests/run-wrapper-tests.sh

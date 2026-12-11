@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-11
+
 - Add Watcom C/C++ 10.5 for Win16 (`watcom-10.5-win16`) from the full 10.5 CD on WinWorld. Unlike the compiler-only `watcom-10.x` archives it ships WLINK, WLIB, WASM, WDISASM, the LIB286 runtime and the Windows import libraries, so it links NE executables. Runs under wibo: the CD's WLINK prints nothing under wine.
 - `make lint` passes under ShellCheck 0.12: `==` in bash tests, `cp -R`, `inherit_errexit` in build.sh, and smoke's NE header reads no longer pipe through `tr`.
 

@@ -20963,6 +20963,91 @@
       }
     }
   },
+  "watcom-10.5-win16": {
+    "family": "watcom",
+    "host_dir": "watcom/10.5-win16",
+    "flags_style": "posix",
+    "arg_style": "watcom",
+    "obj_ext": ".obj",
+    "bits": 16,
+    "url": "https://dl-alt1.winworldpc.com/Watcom%20CPP%2010.5%20(ISO).7z",
+    "sha256": "57a0d9ef63e51c9a9ee443664f54e46589019fc43b882997a290fef1076da677",
+    "commit": "",
+    "recipe": {
+      "base": "base",
+      "apt": [
+        "libarchive-tools"
+      ],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/watcom/w105.7z"
+        }
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/watcom-10.5-cd",
+            "/tmp/watcom"
+          ]
+        },
+        {
+          "op": "script",
+          "run": "bsdtar -xf /tmp/watcom/w105.7z -C /tmp/watcom --strip-components 1"
+        },
+        {
+          "op": "script",
+          "run": "bsdtar -xf /tmp/watcom/Watcom_C++_10.5.iso --no-same-owner -C /opt/watcom-10.5-cd BINNT BINW H LIB286"
+        },
+        {
+          "op": "rm",
+          "cmd": "rm -rf /tmp/watcom"
+        },
+        {
+          "op": "chmod",
+          "cmd": "chmod -R a+rX /opt/watcom-10.5-cd"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/watcom-10.5-cd/BINNT/WCC.EXE /opt/watcom-10.5-cd/BINW/WCC.EXE /opt/watcom-10.5-cd/LIB286/WIN/CLIBL.LIB /opt/watcom-10.5-cd/LIB286/WIN/WINDOWS.LIB"
+        }
+      ],
+      "env": {
+        "WATCOM": "Z:\\\\opt\\\\watcom-10.5-cd",
+        "INCLUDE": "Z:\\\\opt\\\\watcom-10.5-cd\\\\H;Z:\\\\opt\\\\watcom-10.5-cd\\\\H\\\\WIN",
+        "REBREW_RUNNER": "wibo"
+      },
+      "root": "watcom-10.5-cd",
+      "title": "rebrew Watcom C/C++ 10.5 CD (win16)",
+      "description": "Watcom C/C++ 10.5 CD (wcc, 16-bit, with LIB286 runtime and Windows import libraries, wibo) toolchain image",
+      "entrypoint": "wcc",
+      "binary": "BINNT/WCC.EXE",
+      "runner": "wibo",
+      "wrapper": {
+        "shape": "passthrough",
+        "validate_source": false,
+        "argv": [],
+        "notes": [
+          "wcc wrapper: Watcom C/C++ 10.5 16-bit compiler from the full CD.",
+          "",
+          "Invoke:  wcc [flags...] <source.c>",
+          "",
+          "BINNT/WCC.EXE loads BINW/WCC.EXE. The image also holds WLINK, WLIB, WASM",
+          "and WDISASM in BINNT and the LIB286 runtime and Windows import libraries,",
+          "which the compiler-only watcom-10.x archives lack. Runs under wibo: the CD's",
+          "WLINK prints nothing under wine. INCLUDE and WATCOM are Z: paths in the image",
+          "environment because Watcom rejects Unix '/' in them."
+        ],
+        "set_e": true,
+        "file": "wcc-wrapper.sh"
+      }
+    },
+    "notes": [
+      "Watcom C/C++ 10.5 CD from WinWorld (the 7z holds Watcom_C++_10.5.iso, sha256 e7d8275b71f05c782b69918365c770716bde8f56a08fcdc62fe23dc43d808b9b). Rebuilds holidaydecomp's holiuvbe.exe byte-identically with WLINK and CLIBL from this CD."
+    ],
+    "tool_root": "/opt/watcom-10.5-cd/BINNT"
+  },
   "watcom-10.5-cxx": {
     "family": "watcom",
     "host_dir": "watcom/10.5-cxx-win32",

@@ -3,7 +3,7 @@
 
 # Toolchain catalog
 
-346 toolchains, each a recipe for one self-contained image.  This file
+347 toolchains, each a recipe for one self-contained image.  This file
 is generated from `sources.json` and the toolchain Dockerfiles; see
 [ADDING-TOOLCHAIN.md](ADDING-TOOLCHAIN.md) to add another, and the
 [README](../README.md) for how to run the images.
@@ -55,7 +55,7 @@ the notes column flags the toolchains whose output needs a second step.
 | switch | 4 |
 | wii | 10 |
 | wiiu | 1 |
-| win16 | 10 |
+| win16 | 11 |
 | win32 | 50 |
 | x360 | 2 |
 | z80 | 2 |
@@ -708,6 +708,7 @@ Open Watcom C/C++ (32- and 16-bit)
 | `rebrew/watcom:10.0a-cxx-win32` | win32 | `wpp386` | wine, wibo via `REBREW_RUNNER=wibo` | `wpp10.0a` | `wcc10.0a.tar.gz` `920a9674d1b1` @ `0884197d3e4a` | the same build as `watcom-10.0a`, with a different front end or target flag |
 | `rebrew/watcom:10.0a-win32` | win32 | `wcc386` | wine, wibo via `REBREW_RUNNER=wibo` | `wcc10.0a` | `wcc10.0a.tar.gz` `920a9674d1b1` @ `0884197d3e4a` | none |
 | `rebrew/watcom:10.5-cxx-win32` | win32 | `wpp386` | wine, wibo via `REBREW_RUNNER=wibo` | `wpp10.5` | `wcc10.5.tar.gz` `70acc3b4b472` | the same build as `watcom-10.5`, with a different front end or target flag |
+| `rebrew/watcom:10.5-win16` | win16 | `wcc` | wibo (default), wine via `REBREW_RUNNER=wine` | none | `Watcom%20CPP%2010.5%20(ISO).7z` `57a0d9ef63e5` | Watcom C/C++ 10.5 CD from WinWorld (the 7z holds Watcom_C++_10.5.iso, sha256 e7d8275b71f05c782b69918365c770716bde8f56a08fcdc62fe23dc43d808b9b). Rebuilds holidaydecomp's holiuvbe.exe byte-identically with WLINK and CLIBL from this CD. |
 | `rebrew/watcom:10.5-win32` | win32 | `wcc386` | wine, wibo via `REBREW_RUNNER=wibo` | `wcc10.5` | `wcc10.5.tar.gz` `70acc3b4b472` | none |
 | `rebrew/watcom:10.5a-cxx-win32` | win32 | `wpp386` | wine, wibo via `REBREW_RUNNER=wibo` | `wpp10.5a` | `wcc10.5a.tar.gz` `fd82fd36594f` | the same build as `watcom-10.5a`, with a different front end or target flag |
 | `rebrew/watcom:10.5a-win32` | win32 | `wcc386` | wine, wibo via `REBREW_RUNNER=wibo` | `wcc10.5a` | `wcc10.5a.tar.gz` `fd82fd36594f` | none |

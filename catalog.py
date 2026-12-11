@@ -261,6 +261,10 @@ SOURCES: dict[str, tuple[str, str]] = {
         "Borland C++ Development Suite 5.0 R1 CD, preserved by the Internet Archive",
         "proprietary",
     ),
+    "dl-alt1.winworldpc.com": (
+        "WinWorld's abandonware mirror: the Watcom C/C++ 10.5 CD as a 7z of the ISO",
+        "proprietary",
+    ),
     "github.com/archaic-toolchains/borland-cpp-ide": (
         (
             "our copy of `earthsiege2/borland-cpp-ide` at commit 09bcecc8: an archive of abandoned "

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add Watcom C/C++ 10.5 for Win16 (`watcom-10.5-win16`) from the full 10.5 CD on WinWorld. Unlike the compiler-only `watcom-10.x` archives it ships WLINK, WLIB, WASM, WDISASM, the LIB286 runtime and the Windows import libraries, so it links NE executables. Runs under wibo: the CD's WLINK prints nothing under wine.
+
 ## [1.20.0] - 2026-12-08
 
 - Add Turbo C 1.0, Turbo C++ 1.0, Microsoft C 3.0 through 5.0, QuickC 1.0, 2.0 and 2.51 for DOS, the IDO 6.2 static recompile, and IDO 5.3 with the MIPSpro 6.2 C++ front end.

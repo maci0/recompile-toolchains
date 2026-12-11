@@ -70,6 +70,7 @@ listed here, so a new upstream cannot arrive undocumented.
 | `codeload.github.com/davidgiven/ack` | Commit-pinned Amsterdam Compiler Kit source | BSD and component terms retained | 1 |
 | `codeload.github.com/erique/vbcc_vasm_vlink` | Commit-pinned mirror retaining original VBCC/VASM/VLINK source and Amiga target archives | VBCC/VASM/VLINK component terms, including commercial-use and redistribution restrictions | 1 |
 | `codeload.github.com/kyz/libmspack` | Pinned SZDD/QBasic decompression frontend source | LGPL-2.1 and component terms | 1 |
+| `dl-alt1.winworldpc.com` | WinWorld's abandonware mirror: the Watcom C/C++ 10.5 CD as a 7z of the ISO | proprietary | 1 |
 | `gist.githubusercontent.com/masonc15` | Revision-pinned rof2elf.py fork with Saturn SH-2 0xff section padding support | No licence declared in the gist; fork of the existing Mc-muffin converter | 1 |
 | `github.com/AngheloAlf` | `AngheloAlf/egcs_1.1.2-4`: the N64 EGCS tree (mips-linux-gcc driver) | GPL | 1 |
 | `github.com/OmniBlade` | `OmniBlade/decomp.me` preservation releases: the DOS-era Watcom C/C++ 10.5/10.5a/10.6/11.0 trees (and the `msvcwin9x` repacks) | proprietary | 1 |

@@ -412,6 +412,11 @@ Notes on selected families follow. The generated
 - **16-bit MSVC 1.0/1.5/1.52**: reconstructed from the original Microsoft
   media; archive.org `en_vc152` / `en_vc152_202512`, WinWorld's VC 1.0
   3.5" floppy set (SZDD payloads decompressed).
+- **Turbo C 1.0, Turbo C++ 1.0, Microsoft C 3.0/4.0/5.0 and QuickC 1.0/2.0/2.51**:
+  eight DOSBox profiles added in 1.20.0 from the pinned
+  [davidly/dos_compilers tree](https://github.com/davidly/dos_compilers/tree/8742e639c09da93f002437246f2a30a29948a930).
+  Microsoft C 3.0 and 4.0 use K&R C for the compile smoke. The remaining
+  requests are tracked in [issue #1](https://github.com/maci0/recompile-toolchains/issues/1).
 - **Turbo C 2.0/3.1, Delphi 1.0**: archive.org `turboc20`, `turboc3.1_202112`,
   `delphi10` items.
 - **Borland C++ 5.5**: archive.org `BorlandC55` (official free tools).
@@ -516,8 +521,8 @@ The 16-bit toolchains ultimately derive from scans of the original media
 (archive.org items and WinWorld floppy sets noted under Sources &
 provenance; abandonware; obtaining or using them is at your own
 discretion).  The builds fetch the reconstructed trees from the
-community-run `archaic-msvc` / `archaic-toolchains` GitHub repos, pinned by
-sha256 in `sources.json`; see also the provenance notes in the
+community-run `archaic-msvc`, `archaic-toolchains` and `davidly/dos_compilers`
+GitHub repos, pinned by sha256 in `sources.json`; see also the provenance notes in the
 [rebrew TOOLCHAIN docs](https://github.com/maci0/rebrew/blob/main/docs/TOOLCHAIN.md).
 
 The Wine base includes pinned libfaketime 0.9.13 libraries for both ELF

@@ -55,7 +55,7 @@ rebrew_pick_source "${args[@]}"
 [ -n "$OUT" ] || OUT="$STEM.o"
 CC_FLAGS=()
 for arg in "${args[@]}"; do
-    [ "$arg" = "$SRC" ] || CC_FLAGS+=("$arg")
+    [ "$arg" == "$SRC" ] || CC_FLAGS+=("$arg")
 done
 
 # resolve the caller's paths before changing directory

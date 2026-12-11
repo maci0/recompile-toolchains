@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": "recompile-toolchains sources.json",
-  "count": 346,
+  "count": 347,
   "toolchains": [
     {
       "id": "ack-6.2-7afa32a-linux386",
@@ -9220,6 +9220,32 @@
       "arch": "x86",
       "bits": 32,
       "variant_of": "watcom-10.5"
+    },
+    {
+      "id": "watcom-10.5-win16",
+      "family": "watcom",
+      "version": "10.5",
+      "platform": "win16",
+      "runtime": "wibo",
+      "entrypoint": "wcc",
+      "image_entrypoint": "/usr/local/bin/wcc",
+      "image": {
+        "tag": "rebrew/watcom:10.5-win16"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://dl-alt1.winworldpc.com/Watcom%20CPP%2010.5%20(ISO).7z",
+        "sha256": "57a0d9ef63e51c9a9ee443664f54e46589019fc43b882997a290fef1076da677",
+        "commit": null
+      },
+      "consumer": {
+        "flags_style": "posix",
+        "arg_style": "watcom",
+        "obj_ext": ".obj",
+        "tool_root": "/opt/watcom-10.5-cd/BINNT"
+      },
+      "arch": "x86_16",
+      "bits": 16
     },
     {
       "id": "watcom-10.5a",

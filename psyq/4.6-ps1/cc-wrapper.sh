@@ -8,7 +8,7 @@ compile=no
 for arg in "$@"; do
     [ "$arg" != -c ] || compile=yes
 done
-if [ "$compile" = no ]; then
+if [ "$compile" == no ]; then
     printf '[ccpsx]\ncompiler_path=Z:/opt/psyq-4.6\nassembler_path=Z:/opt/psyq-4.6\n' > SN.INI
     SN_PATH=. rebrew_run /opt/psyq-4.6/CCPSX.EXE "$@"
 fi
@@ -33,7 +33,7 @@ rebrew_pick_source "${args[@]}"
 [ -n "$out" ] || out="$STEM.o"
 flags=()
 for arg in "${args[@]}"; do
-    [ "$arg" = "$SRC" ] || flags+=("$arg")
+    [ "$arg" == "$SRC" ] || flags+=("$arg")
 done
 src=$(realpath -- "$SRC")
 out=$(realpath -m -- "$out")

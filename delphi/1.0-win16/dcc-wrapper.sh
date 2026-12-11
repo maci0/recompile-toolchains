@@ -24,7 +24,7 @@ _flags=$FLAGS
 _sandbox=$(mktemp -d /tmp/dcc.XXXXXX) || rebrew_die "mktemp failed"
 trap 'rm -rf "$_sandbox"' EXIT
 
-cp -r /opt/delphi10/. "$_sandbox"/ || rebrew_die "cannot stage Delphi toolchain tree"
+cp -R /opt/delphi10/. "$_sandbox"/ || rebrew_die "cannot stage Delphi toolchain tree"
 
 # 8.3-safe basenames keep their name (see the module-name note above); only a
 # basename DOSBox would truncate falls back to SRC.DPR.
@@ -59,7 +59,7 @@ done
 if [ -d "$_source_dir/DELPHI/LIB" ]; then
     rm -rf "$_sandbox/DELPHI/LIB"
     mkdir -p "$_sandbox/DELPHI"
-    cp -r "$_source_dir/DELPHI/LIB" "$_sandbox/DELPHI/" || rebrew_die "cannot stage supplied units"
+    cp -R "$_source_dir/DELPHI/LIB" "$_sandbox/DELPHI/" || rebrew_die "cannot stage supplied units"
 fi
 
 # DCC reads DCC.CFG for the RTL/VCL unit paths.

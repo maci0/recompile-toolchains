@@ -21,7 +21,7 @@ rebrew_pick_source "${args[@]}"
 [ -n "$out" ] || out="$STEM.o"
 flags=()
 for arg in "${args[@]}"; do
-    [ "$arg" = "$SRC" ] || flags+=("$arg")
+    [ "$arg" == "$SRC" ] || flags+=("$arg")
 done
 src=$(realpath -- "$SRC")
 out=$(realpath -m -- "$out")

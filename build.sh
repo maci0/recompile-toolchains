@@ -18,6 +18,7 @@
 # six 16-bit toolchains (msvc-1.0, msvc-1.5, msvc-1.52, borland-2.0, borland-3.1, delphi-1.0)
 # from their archaic-toolchains repos.  No media tarballs are needed.
 set -euo pipefail
+shopt -s inherit_errexit  # command substitutions keep set -e (SC2311)
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 PREFIX="${PREFIX:-rebrew}"
@@ -44,7 +45,7 @@ require_positive_int "REBREW_BUILD_TIMEOUT must be a positive integer of seconds
 REVISION="$(git -C "$ROOT" rev-parse HEAD)"
 VERSION="$(git -C "$ROOT" describe --tags --match 'v[0-9]*' --always "$REVISION")"
 DIRTY="$(git -C "$ROOT" status --porcelain --untracked-files=all)"
-if [ "${REBREW_RELEASE_BUILD:-0}" = 1 ]; then
+if [ "${REBREW_RELEASE_BUILD:-0}" == 1 ]; then
   if [ -n "$DIRTY" ] ||
      ! VERSION="$(git -C "$ROOT" describe --tags --match 'v[0-9]*' --exact-match "$REVISION" 2>/dev/null)"; then
     echo "release image builds require a clean checkout at a version tag" >&2
@@ -160,7 +161,7 @@ while IFS=$'\t' read -r profile dir _url _sha aliases; do
       exit 2
     }
     for kv in $ALIAS_DIRS; do
-      if [ "${kv%%=*}" = "$alias" ] && [ "${kv#*=}" != "$dir" ]; then
+      if [ "${kv%%=*}" == "$alias" ] && [ "${kv#*=}" != "$dir" ]; then
         echo "sources.json: alias '$alias' maps to both '${kv#*=}' and" \
           "'$dir'" >&2
         exit 2
@@ -185,7 +186,7 @@ resolve_dir() {
   local last="${arg%/}" match="" count=0 d
   local matches=()
   for d in "$ROOT"/*/*/; do
-    [ "$(basename "$d")" = "$last" ] && [ -f "$d/Dockerfile" ] || continue
+    [ "$(basename "$d")" == "$last" ] && [ -f "$d/Dockerfile" ] || continue
     match="${d#"$ROOT"/}"
     match="${match%/}"  # glob yields a trailing slash — strip it
     count=$((count + 1))
@@ -203,14 +204,14 @@ resolve_dir() {
   [ "$count" -eq 1 ] && { echo "$match"; return; }
   # rebrew profile name (msvc-6.0, borland-5.5, watcom-2.0-win32, ...) -> dir
   for kv in $PROFILE_DIRS; do
-    if [ "${kv%%=*}" = "$arg" ]; then
+    if [ "${kv%%=*}" == "$arg" ]; then
       echo "${kv#*=}"
       return
     fi
   done
   # community/legacy alias (mwcc_233_163, ido7.1, agbccpp, ...) -> dir
   for kv in $ALIAS_DIRS; do
-    if [ "${kv%%=*}" = "$arg" ]; then
+    if [ "${kv%%=*}" == "$arg" ]; then
       echo "${kv#*=}"
       return
     fi

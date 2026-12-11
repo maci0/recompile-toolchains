@@ -366,9 +366,9 @@ run_case() {
 # (NE offset at 0x3C, resident-name table offset at NE+0x26, then a
 # length-prefixed name).
 ne_module_name() {
-    _ne=$(od -An -tu4 -j60 -N4 "$1" | tr -d ' ')
-    _rt=$(od -An -tu2 -j$((_ne + 38)) -N2 "$1" | tr -d ' ')
-    _len=$(od -An -tu1 -j$((_ne + _rt)) -N1 "$1" | tr -d ' ')
+    _ne=$(od -An -tu4 -j60 -N4 "$1"); _ne=$((_ne))
+    _rt=$(od -An -tu2 -j$((_ne + 38)) -N2 "$1"); _rt=$((_rt))
+    _len=$(od -An -tu1 -j$((_ne + _rt)) -N1 "$1"); _len=$((_len))
     dd if="$1" bs=1 skip=$((_ne + _rt + 1)) count="$_len" 2>/dev/null
 }
 

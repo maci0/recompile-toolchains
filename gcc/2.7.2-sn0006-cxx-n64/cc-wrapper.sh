@@ -44,7 +44,7 @@ rebrew_pick_source "${args[@]}"
 [ -n "$OUT" ] || OUT="$STEM.o"
 CC_FLAGS=()
 for arg in "${args[@]}"; do
-    [ "$arg" = "$SRC" ] || CC_FLAGS+=("$arg")
+    [ "$arg" == "$SRC" ] || CC_FLAGS+=("$arg")
 done
 case "$SRC" in /*) SRC_ABS="$SRC" ;; *) SRC_ABS="$(pwd)/$SRC" ;; esac
 case "$OUT" in /*) OUT_ABS="$OUT" ;; *) OUT_ABS="$(pwd)/$OUT" ;; esac

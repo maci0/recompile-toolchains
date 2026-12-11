@@ -8,7 +8,7 @@ compile=no
 for arg in "$@"; do
     [ "$arg" != -c ] || compile=yes
 done
-if [ "$compile" = no ]; then
+if [ "$compile" == no ]; then
     rebrew_exec /opt/gbdk/bin/lcc "$@"
 fi
 set -euo pipefail

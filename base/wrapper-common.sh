@@ -404,7 +404,7 @@ rebrew_dosbox_compile() {
     _sandbox=$(mktemp -d "/tmp/${_prefix}.XXXXXX") || rebrew_die "mktemp failed"
     trap 'rm -rf "$_sandbox"' EXIT
 
-    cp -r "$_tree/." "$_sandbox"/ || rebrew_die "cannot stage toolchain tree $_tree"
+    cp -R "$_tree/." "$_sandbox"/ || rebrew_die "cannot stage toolchain tree $_tree"
     cp "$SRC" "$_sandbox/SRC.C" || rebrew_die "cannot stage source $SRC"
 
     rebrew_dosbox_run "$_sandbox" "$_autoexec"

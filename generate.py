@@ -478,7 +478,7 @@ rebrew_pick_source "${args[@]}"
 [ -n "$OUT" ] || OUT="$STEM.o"
 CC_FLAGS=()
 for arg in "${args[@]}"; do
-    [ "$arg" = "$SRC" ] || CC_FLAGS+=("$arg")
+    [ "$arg" == "$SRC" ] || CC_FLAGS+=("$arg")
 done
 """
 
@@ -705,7 +705,7 @@ def _wrapper_object_mode(profile: str, entry: dict[str, object], wrapper: dict[s
 for arg in "$@"; do
     [ "$arg" != -c ] || compile=yes
 done
-if [ "$compile" = no ]; then
+if [ "$compile" == no ]; then
 __FALLBACK__
 fi
 set -euo pipefail
@@ -729,7 +729,7 @@ rebrew_pick_source "${args[@]}"
 [ -n "$out" ] || out="$STEM.o"
 flags=()
 for arg in "${args[@]}"; do
-    [ "$arg" = "$SRC" ] || flags+=("$arg")
+    [ "$arg" == "$SRC" ] || flags+=("$arg")
 done
 src=$(realpath -- "$SRC")
 out=$(realpath -m -- "$out")
@@ -788,7 +788,7 @@ def _wrapper_staged_object(
 for arg in "$@"; do
     [ "$arg" != -c ] || compile=yes
 done
-if [ "$compile" = no ]; then
+if [ "$compile" == no ]; then
     __CALL__ "$@"
 fi
 set -euo pipefail

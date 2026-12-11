@@ -8,7 +8,7 @@ compile=no
 for arg in "$@"; do
     [ "$arg" != -c ] || compile=yes
 done
-if [ "$compile" = no ]; then
+if [ "$compile" == no ]; then
     rebrew_exec /opt/agbcc-old_agbcc/bin/old_agbcc "$@"
 fi
 set -euo pipefail
@@ -32,7 +32,7 @@ rebrew_pick_source "${args[@]}"
 [ -n "$out" ] || out="$STEM.o"
 flags=()
 for arg in "${args[@]}"; do
-    [ "$arg" = "$SRC" ] || flags+=("$arg")
+    [ "$arg" == "$SRC" ] || flags+=("$arg")
 done
 src=$(realpath -- "$SRC")
 out=$(realpath -m -- "$out")

@@ -4,7 +4,7 @@ requires-python = ">=3.15"
 
 [[package]]
 name = "recompile-toolchains"
-version = "1.21.0"
+version = "1.22.0"
 source = { virtual = "." }
 
 [package.dev-dependencies]

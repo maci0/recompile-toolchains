@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- CI installs uv 0.13.15 through setup-uv v10.4.2; the lint group moves to ruff 0.17.7 and ty 1.4.0.
+
 ## [1.22.0] - 2026-12-12
 
 - Merge the wrapper fingerprint refresh and include the Watcom 10.5 Win16 toolchain.

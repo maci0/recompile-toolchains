@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-17
+
 - CI installs uv 0.13.15 through setup-uv v10.4.2; the lint group moves to ruff 0.17.7 and ty 1.4.0.
 
 ## [1.22.0] - 2026-12-12

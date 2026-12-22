@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.24.0] - 2026-12-23
+
 - Add five compilers: Visual C++ 2.1 for Win32 (`msvc-2.1`), the Xbox 360 compilers 16.00.10224 and 14.00.4609 (`msvc-ppc-16.00.10224`, `msvc-ppc-14.00.4609`), GCC 2.91.60 for PlayStation (`gcc-2.91.60-psx`, egcs 1.1.1 built from source with `decompals/old-gcc`'s patches) and the community-patched ProDG 3.9.3p for GameCube (`prodg-3.9.3p`).
 - Add Metrowerks CodeWarrior for PlayStation Release 4 and 5 (`mwccps1-r4`, `mwccps1-r5`) and for Dreamcast R1, R1 FC4, R2 and R3.02 (`mwccdc-r1`, `mwccdc-r1-fc4`, `mwccdc-r2`, `mwccdc-r3.02`). wibo and Wine gave identical objects for each in C and C++ samples. Compiling Metrowerks' own runtime sources reproduces these functions of its shipped libraries, relocations aside: 70 of 93 for Dreamcast R1, 77 of 93 for R1 FC4 and 31 of the 41 compared for R2 and R3.02 (`-O4`); 57 of 58 for PlayStation R5 (`-O0`) and 9 of 9 for R4 (`-O2`), where most sources lack their headers. The flags Metrowerks used are not known.
 - The PlayStation compilers and Dreamcast R1 are IDE plugins, driven by `mwccwrap` with `patches/mwccwrap.patch`. Unpatched, it passed plugins a file spec in the wrong format: R5 compiled `.c` as C++ when the path was very short or longer than about 97 characters, and R4 and R5 crashed on any C++ file with a global constructor. Under Wine it also failed to recognise R4 and dropped `-O`. The patch adds the Dreamcast preference panels that `reshaped/jet-set-radio` worked out.

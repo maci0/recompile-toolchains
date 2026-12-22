@@ -244,6 +244,8 @@ docker run --rm -v "$PWD":/work -w /work rebrew/shc:5.1r13-dreamcast -c f.c -o f
 docker run --rm -v "$PWD":/work -w /work rebrew/mwccarm:2.0-87-nds -proc arm946e -c f.c -o f.o # NDS
 docker run --rm -v "$PWD":/work -w /work rebrew/armcc:5.04-82-3ds --cpu=MPCore -c f.c -o f.o  # 3DS
 docker run --rm -v "$PWD":/work -w /work rebrew/mwccpsp:3.0.1-210-psp -c f.c -o f.o  # PSP
+docker run --rm -v "$PWD":/work -w /work rebrew/mwccps1:r5-ps1 -O4 -c f.c -o f.o  # PS1 (CodeWarrior)
+docker run --rm -v "$PWD":/work -w /work rebrew/mwccdc:r2-dreamcast -O4 -c f.c -o f.o  # Dreamcast (CodeWarrior)
 docker run --rm -v "$PWD":/work -w /work rebrew/ghs:5.3.22-wiiu -c f.c -o f.o    # Wii U
 docker run --rm -v "$PWD":/work -w /work rebrew/ido:5.2-n64 -c -G0 -non_shared -32 f.c -o f.o # N64 (IRIX IDO)
 docker run --rm -v "$PWD":/work -w /work rebrew/psyq:4.6-ps1 -c f.c -o f.obj      # PS1 (CCPSX)
@@ -285,7 +287,8 @@ step, and ship the converter the decomp flows use next:
 The images built from decomp.me's own packaging (`mwccarm`, `mwccpsp`) set
 `REBREW_RUNNER=wibo` as their default: their bundled LMGR license manager
 resolves under wibo and fails under wine with a FLEXlm error.  `-e
-REBREW_RUNNER=wine` still forces wine.
+REBREW_RUNNER=wine` still forces wine.  `mwccps1` and `mwccdc` also default to
+wibo; wine gave identical objects in our C and C++ samples.
 
 ### Zine loader
 
@@ -499,6 +502,15 @@ Notes on selected families follow. The generated
 - **MWCCPSP (PSP)**: the `mwccpsp_3.0.1_210` decompme/compilers release
   asset; Windows PE, wibo by default (its LMGR licensing path fails under
   wine).
+- **CodeWarrior R4/R5 (PS1)**: `cc_mips.dll` from the two raw disc images in
+  the archive.org item `CodeWarriorForPlayStation`. The compiler is an IDE
+  plugin with no command line, so the image builds `mwccwrap`
+  (`ThirstyWraith/mwccwrap`, commit `1c58d68`) with `patches/mwccwrap.patch`
+  and calls the plugin through it.
+- **CodeWarrior R1/R1 FC4/R2/R3.02 (Dreamcast)**: four compilers from one
+  300 MB archive.org item, `dc-gcc-cw.tar`. R2 and R3.02 ship the
+  command-line `mwshc.exe` and its generic `license.dat`; the two R1 builds
+  are IDE plugins and use the patched `mwccwrap`.
 - **Green Hills 5.3.22 (Wii U)**: the `ghs5.3.22` decompme/compilers release
   asset (PowerPC `bin/cxppc.exe` toolset); Windows PE, wine/wibo.
 - **IDO 5.2/6.0 (N64)**: `LLONSIT/qemu-irix-helpers` tarballs at branch

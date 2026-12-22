@@ -202,6 +202,10 @@ def render_dockerfile(profile: str, entry: dict[str, object]) -> str:
             lines += [f"RUN {mkdir}{CURL}{agent} -o {dest} \\", f'        "{url}" \\']
         lines += [f'    && echo "{sha}  {dest}" | sha256sum -c -', ""]
 
+    patches = patch_names(entry)
+    if patches:
+        lines += [f"COPY {' '.join(patches)} /tmp/", ""]
+
     steps = rest
     if steps:
         body = _render_steps(profile, steps)
@@ -223,6 +227,11 @@ def render_dockerfile(profile: str, entry: dict[str, object]) -> str:
         "",
     ]
     return "\n".join(lines)
+
+
+def patch_names(entry: dict[str, object]) -> list[str]:
+    """Files under `patches/` that the recipe's steps apply from `/tmp`."""
+    return [str(name) for name in _list(recipe(entry).get("patches"))]
 
 
 def install_root(entry: dict[str, object]) -> str:
@@ -911,6 +920,9 @@ def _wrapper_normalising(entry: dict[str, object], wrapper: dict[str, object]) -
     to the driver and passes the source explicitly.  The template had been left
     unused and did not render (it emitted a stray `extras=` and folded the flags
     into one quoted string); psp-gcc 1.3.1 is the case that fixed it.
+
+    `absolute_prefix` is for a Windows driver that reads `/work/a.c` as an
+    option: absolute paths get the prefix, and relative ones stay relative.
     """
     rec = recipe(entry)
     runner = _text(rec, "runner") or "exec"
@@ -943,10 +955,23 @@ def _wrapper_normalising(entry: dict[str, object], wrapper: dict[str, object]) -
         "    esac",
         "done",
         f'[ -n "$OUT" ] || OUT="$STEM.{default_ext}"',
-        'case "$SRC" in /*) SRC_ABS="$SRC" ;; *) SRC_ABS="$(pwd)/$SRC" ;; esac',
-        'case "$OUT" in /*) OUT_ABS="$OUT" ;; *) OUT_ABS="$(pwd)/$OUT" ;; esac',
+    ]
+    drive = _text(wrapper, "absolute_prefix")
+    if drive:
+        lines += [
+            f'case "$SRC" in /*) SRC="{drive}$SRC" ;; *) ;; esac',
+            f'case "$OUT" in /*) OUT="{drive}$OUT" ;; *) ;; esac',
+        ]
+        paths = '-o "$OUT" "$SRC"'
+    else:
+        lines += [
+            'case "$SRC" in /*) SRC_ABS="$SRC" ;; *) SRC_ABS="$(pwd)/$SRC" ;; esac',
+            'case "$OUT" in /*) OUT_ABS="$OUT" ;; *) OUT_ABS="$(pwd)/$OUT" ;; esac',
+        ]
+        paths = '-o "$OUT_ABS" "$SRC_ABS"'
+    lines += [
         "",
-        f'{helper} {binary_path(entry)} {prefix}"$@" -o "$OUT_ABS" "$SRC_ABS"',
+        f'{helper} {binary_path(entry)} {prefix}"$@" {paths}',
     ]
     return "\n".join(lines) + "\n"
 
@@ -956,6 +981,9 @@ def render_all(entries: dict[str, dict[str, object]]) -> dict[pathlib.Path, str]
     for profile, entry in entries.items():
         host = REPO / _text(entry, "host_dir")
         out[host / "Dockerfile"] = render_dockerfile(profile, entry)
+        # A build context holds one image directory, so each gets a copy.
+        for name in patch_names(entry):
+            out[host / name] = (REPO / "patches" / name).read_text(encoding="utf-8")
         if not handwritten_wrapper(entry):
             out[host / wrapper_filename(entry)] = render_wrapper(profile, entry)
     return out

@@ -61,6 +61,20 @@ class TestGeneration(unittest.TestCase):
         )
         self.assertEqual(stale, [], "run `make generate` to re-render these")
 
+    def test_patches_are_shipped_and_applied(self) -> None:
+        """Each image directory gets a copy of the patches its recipe applies."""
+        rendered = generate.render_all(generate.manifest())
+        used: set[str] = set()
+        for profile, entry in generate.manifest().items():
+            host = _REPO / str(entry["host_dir"])
+            for name in generate.patch_names(entry):
+                used.add(name)
+                self.assertEqual(rendered[host / name], (_REPO / "patches" / name).read_text())
+                dockerfile = rendered[host / "Dockerfile"]
+                self.assertIn(f"COPY {name} /tmp/", dockerfile, profile)
+                self.assertIn(f"--fuzz=0 < /tmp/{name}", dockerfile, profile)
+        self.assertEqual(sorted(used), sorted(p.name for p in (_REPO / "patches").iterdir()))
+
     def test_tar_extraction_does_not_preserve_publisher_user_ids(self) -> None:
         for path, text in generate.render_all(generate.manifest()).items():
             if path.name == "Dockerfile":

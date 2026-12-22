@@ -3,7 +3,7 @@
 
 # Toolchain catalog
 
-352 toolchains, each a recipe for one self-contained image.  This file
+358 toolchains, each a recipe for one self-contained image.  This file
 is generated from `sources.json` and the toolchain Dockerfiles; see
 [ADDING-TOOLCHAIN.md](ADDING-TOOLCHAIN.md) to add another, and the
 [README](../README.md) for how to run the images.
@@ -32,7 +32,7 @@ the notes column flags the toolchains whose output needs a second step.
 | android-x86 | 2 |
 | atari | 1 |
 | c64 | 2 |
-| dreamcast | 11 |
+| dreamcast | 15 |
 | elf | 3 |
 | gb | 1 |
 | gba | 6 |
@@ -46,7 +46,7 @@ the notes column flags the toolchains whose output needs a second step.
 | n64 | 25 |
 | nds | 24 |
 | nes | 1 |
-| ps1 | 59 |
+| ps1 | 61 |
 | ps2 | 42 |
 | psp | 14 |
 | saturn | 5 |
@@ -511,6 +511,26 @@ CodeWarrior ARM compilers (Nintendo DS ARM9)
 | `rebrew/mwccarm:4.0-1034-nds` | nds | `mwccarm` | wibo (default), wine via `REBREW_RUNNER=wine` | `mwcc_40_1034` | `mwccarm.zip` `dc386e37b217` @ `0884197d3e4a` | unpacked from `zip-subpath:mwccarm/dsi/1.3` |
 | `rebrew/mwccarm:4.0-1036-nds` | nds | `mwccarm` | wibo (default), wine via `REBREW_RUNNER=wine` | `mwcc_40_1036` | `mwccarm.zip` `dc386e37b217` @ `0884197d3e4a` | unpacked from `zip-subpath:mwccarm/dsi/1.3p1` |
 | `rebrew/mwccarm:4.0-1051-nds` | nds | `mwccarm` | wibo (default), wine via `REBREW_RUNNER=wine` | `mwcc_40_1051` | `mwccarm.zip` `dc386e37b217` @ `0884197d3e4a` | unpacked from `zip-subpath:mwccarm/dsi/1.6sp1` |
+
+## mwccdc
+
+CodeWarrior SH-4 compilers for Dreamcast
+
+| Image tag | Platform | Entrypoint | Runtime | Aliases | Pinned source | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `rebrew/mwccdc:r1-dreamcast` | dreamcast | `mwccdc` | wibo (default), wine via `REBREW_RUNNER=wine` | none | `DC-GCC-CW.tar.gz` `c2f66e10758f` | `MW C-C++ SH.dll` of April 1999, an IDE plugin driven by a patched `mwccwrap`; writes little-endian SH-4 ELF objects |
+| `rebrew/mwccdc:r1-fc4-dreamcast` | dreamcast | `mwccdc` | wibo (default), wine via `REBREW_RUNNER=wine` | none | `DC-GCC-CW.tar.gz` `c2f66e10758f` | `MW C-C++ SH.dll` of June 1999, shipped with Katana SDK 9 and SDK 1.55; same driver as `mwccdc-r1`. C++ exceptions are on by default and add a frame pointer to every function |
+| `rebrew/mwccdc:r2-dreamcast` | dreamcast | `mwccdc` | wibo (default), wine via `REBREW_RUNNER=wine` | none | `DC-GCC-CW.tar.gz` `c2f66e10758f` | `mwshc.exe` "2.4 Engineering Build" of 2000-03-29, the same file in Katana SDK 10, 10.1 and 11. `-g` is ignored; debug information is `-sym on` |
+| `rebrew/mwccdc:r3.02-dreamcast` | dreamcast | `mwccdc` | wibo (default), wine via `REBREW_RUNNER=wine` | none | `DC-GCC-CW.tar.gz` `c2f66e10758f` | `mwshc.exe` "2.4 Engineering Build" of 2000-05-12, from Dreamcast SDK 2.00 |
+
+## mwccps1
+
+CodeWarrior compilers for PlayStation (IDE plugins, driven by mwccwrap)
+
+| Image tag | Platform | Entrypoint | Runtime | Aliases | Pinned source | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `rebrew/mwccps1:r4-ps1` | ps1 | `mwccps1` | wibo (default), wine via `REBREW_RUNNER=wine` | none | `CodeWarrior%20for%20PlayStation%20Release%204.7z` `cf3d11c7cb27` | `cc_mips.dll` 2.44.14.0 (1998), an IDE plugin driven by a patched `mwccwrap`; writes ELF objects, and the disc's linker and headers are not installed |
+| `rebrew/mwccps1:r5-ps1` | ps1 | `mwccps1` | wibo (default), wine via `REBREW_RUNNER=wine` | none | `CodeWarrior%20for%20PlayStation%20Release%205.7z` `080e14bdfe46` | `cc_mips.dll` 2.1.87.0 (1999), an IDE plugin driven by a patched `mwccwrap`; writes ELF objects, and the disc's linker and headers are not installed |
 
 ## mwccpsp
 

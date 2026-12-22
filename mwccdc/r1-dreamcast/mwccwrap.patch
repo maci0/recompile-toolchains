@@ -1,0 +1,131 @@
+--- a/cw_types.h
++++ b/cw_types.h
+@@ -64,13 +64,7 @@
+     OSHandle hand;
+ } HandleStructure;
+ 
+-#if PLUGINLIB_VER < 3
+ typedef FSSpec CWFileSpec;
+-#else
+-typedef struct CWFileSpec {
+-    char path[MAX_PATH];
+-} CWFileSpec;
+-#endif
+ 
+ typedef char CWFileName[65];
+ typedef FILETIME CWFileTime;
+--- a/mwccwrap.c
++++ b/mwccwrap.c
+@@ -358,10 +358,12 @@
+     
+     p = (unsigned int*)plugin_main_ptr;
+ 
++    /* R4 has a relocated address in the upper half of p[4]. */
++    if ((p[4] & 0xFFFF) == 0xAF26) return 40;
++
+     /* Check the opcode block at offset 0x10 (p[4]) */
+     switch (p[4]) {
+         case 0x0025389F: return 30; /* R3   */
+-        case 0x0025AF26: return 40; /* R4   */
+         case 0x885550D2: return 41; /* R4.1 */
+         case 0x89000000: return 50; /* R5.0 */
+         case 0xDEF0E855: return 52; /* R5.2 */
+--- a/pluginlib.c
++++ b/pluginlib.c
+@@ -82,38 +82,40 @@
+     dst[i] = '\0';
+ }
+ 
++/*
++ * Compilers read name as the leaf name and copy the spec by value, so parID
++ * carries the directory: 0, or a string with its trailing separator that lives
++ * until the process exits.
++ */
+ static void cwfilespec_from_cpath(CWFileSpec* spec, const char* path) {
+-    if (!spec) return;
+-    if (!path) path = "";
+-#if PLUGINLIB_VER == 2
++    const char* leaf;
++    const char* p;
+     size_t len;
++    if (!spec) return;
+     memset(spec, 0, sizeof(*spec));
+-    len = strlen(path);
++    if (!path) return;
++    for (leaf = p = path; *p; p++) {
++        if (*p == '/' || *p == '\\') leaf = p + 1;
++    }
++    if (leaf != path) {
++        char* dir = (char*)malloc((size_t)(leaf - path) + 1);
++        if (!dir) return;
++        memcpy(dir, path, (size_t)(leaf - path));
++        dir[leaf - path] = '\0';
++        spec->parID = (SInt32)dir;
++    }
++    len = strlen(leaf);
+     if (len > 255) len = 255;
+     spec->name[0] = (UInt8)len;
+-    if (len > 0) {
+-        memcpy(spec->name + 1, path, len);
+-    }
+-#else
+-    copy_cstr(spec->path, MAX_PATH, path);
+-#endif
++    memcpy(spec->name + 1, leaf, len);
+ }
+ 
+ static void cwfilespec_to_cpath(const CWFileSpec* spec, char* out, size_t out_size) {
+     if (!out || out_size == 0) return;
+     out[0] = '\0';
+     if (!spec) return;
+-#if PLUGINLIB_VER == 2
+-    size_t len = spec->name[0];
+-    if (len > 255) len = 255;
+-    if (len + 1 > out_size) len = out_size - 1;
+-    if (len > 0) {
+-        memcpy(out, spec->name + 1, len);
+-    }
+-    out[len] = '\0';
+-#else
+-    copy_cstr(out, out_size, spec->path);
+-#endif
++    snprintf(out, out_size, "%s%.*s", spec->parID ? (const char*)spec->parID : "",
++             spec->name[0], (const char*)spec->name + 1);
+ }
+ 
+ static void cw_filename_arg_to_cpath(const char* filename, char* out, size_t out_size) {
+@@ -1144,6 +1146,10 @@
+ 
+ /* Original PowerPC / Legacy layout mapping */
+ static CWResult PPC_GetPreferences(CWPluginContext ctx, const char* prefsname, void** prefsdata) {
++    /* SH panels for CodeWarrior for Dreamcast Release 1, from the mwccwrap in
++       reshaped/jet-set-radio: little-endian output, SH-4, hardware FP. */
++    static const unsigned char sh_project[256] = { [36] = 1 };
++    static const unsigned char sh_codegen[256] = { [2] = 3, [3] = 1, [6] = 1 };
+     const void* prefs = NULL;
+     SInt32 prefsSize = 0;
+     if (strcmp(prefsname, "C/C++ Compiler") == 0) {
+@@ -1152,7 +1158,14 @@
+     } else if (strcmp(prefsname, "C/C++ Warnings") == 0) {
+         prefs = &ctx->prefsWarnings;
+         prefsSize = sizeof(ctx->prefsWarnings);
++    } else if (strcmp(prefsname, "SH Project") == 0) {
++        prefs = sh_project;
++        prefsSize = sizeof(sh_project);
++    } else if (strcmp(prefsname, "SH CodeGen") == 0) {
++        prefs = sh_codegen;
++        prefsSize = sizeof(sh_codegen);
+     } else if (strcmp(prefsname, "Global Optimizer") == 0 ||
++               strcmp(prefsname, "SH Global Optimizer") == 0 ||
+                strcmp(prefsname, "PS Global Optimizer") == 0 ||
+                strcmp(prefsname, "EPPC Global Optimizer") == 0) {
+         prefs = &ctx->prefsOptimizer;
+@@ -1881,6 +1894,8 @@
+     LOG("MWCC_InitStringTable: extracting strings from compiler DLL");
+ 
+     HRSRC hRes = FindResourceA(hCompilerDll, "IDR_MACRSRC1", "MACRSRC");
++    /* The PlayStation compilers number the resource. */
++    if (!hRes) hRes = FindResourceA(hCompilerDll, MAKEINTRESOURCEA(101), "MACRSRC");
+     if (!hRes) {
+         LOG("  MACRSRC resource not found in compiler DLL (err=%lu)", GetLastError());
+         return;

@@ -41,6 +41,8 @@ listed here, so a new upstream cannot arrive undocumented.
 | `github.com/davidly/dos_compilers` | DOS compiler installations preserved by davidly/dos_compilers | mixed: proprietary compilers and repository scripts | 8 |
 | `github.com/archaic-toolchains/sn64` | our copy of the `marijnvdwerf/sn64` release assets (the 2.8.1 cc1n64 / cc1pln64 / asn64) | proprietary | 3 |
 | `github.com/archaic-toolchains/irix-ido` | our copy of `LLONSIT/qemu-irix-helpers` at commit d577d165: the original IRIX IDO / MIPSpro trees, each with the static qemu-irix user-mode emulator | mixed: GPL emulator, proprietary IRIX binaries | 5 |
+| `archive.org/download/dc-gcc-cw.tar` | Metrowerks CodeWarrior for Dreamcast trees from eight Sega SDK releases, in one tar.gz | proprietary | 4 |
+| `codeload.github.com/ThirstyWraith/mwccwrap` | source of `mwccwrap` (a fork of `encounter/mwccwrap`), the command-line host for CodeWarrior compiler plugins, built inside the image with `patches/mwccwrap.patch` | MIT | 4 |
 | `downloads.sourceforge.net/project/sdcc` | SDCC versioned native Linux release | GPL-2.0-or-later compiler; runtime exception and component terms | 4 |
 | `github.com/ChrisNonyminus` | `ChrisNonyminus/powerpc-darwin-cross`: Apple cc1/cc1plus cross builds (powerpc-apple-darwin) | GPL (Apple GCC sources) | 4 |
 | `github.com/open-watcom` | Open Watcom v2 release snapshots | Sybase Open Watcom licence | 4 |
@@ -51,6 +53,7 @@ listed here, so a new upstream cannot arrive undocumented.
 | `github.com/pret` | `pret/agbcc`: the GBA compiler rebuild | GPL | 3 |
 | `snapshot.debian.org/archive/debian` | Debian's snapshot archive: the pinned `libtinfo5` runtime package the prebuilt clang trees link against, from a dated snapshot that keeps serving it after the live pool deletes it | MIT-style (ncurses); the .deb is taken unmodified | 3 |
 | `tho-otto.de/download/mint` | Dated Atari MiNT ELF GCC, binutils and mintlib archives | GPL compiler/binutils; mintlib LGPL and component terms | 1 |
+| `archive.org/download/CodeWarriorForPlayStation` | Metrowerks CodeWarrior for PlayStation Release 4 and 5 discs, 7z archives of raw images | proprietary | 2 |
 | `codeload.github.com/Neargye/magic_enum` | Pinned enum headers for the PSY-Q converter | MIT | 2 |
 | `codeload.github.com/Taywee/args` | Pinned argument parser for the PSY-Q converter | MIT | 2 |
 | `codeload.github.com/fmtlib/fmt` | Pinned fmt headers for the PSY-Q converter | MIT | 2 |

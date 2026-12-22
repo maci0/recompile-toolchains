@@ -368,6 +368,35 @@ run_case() {
             ;;
         *) ;;
     esac
+    case "$profile" in
+        mwccps1-*|mwccdc-*)
+            # A plugin given a malformed file spec compiles C as C++ at some path
+            # lengths and crashes on the initializer named after the source file.
+            deep="$(printf 'd%.0s' 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)"
+            deep="$deep$deep/$deep$deep/$deep$deep"
+            mkdir -p "$work/$deep"
+            printf 'int class(int new) { return new + 1; }\n' > "$work/k.c"
+            cp "$work/k.c" "$work/$deep/k.c"
+            printf 'struct A { int v; A(int x) : v(x) {} };\nA one(3);\n' > "$work/g.cpp"
+            chmod 644 "$work/k.c" "$work/$deep/k.c" "$work/g.cpp"
+            for source in k.c "/work/$deep/k.c" g.cpp; do
+                rm -f "$work/s.o"
+                if ! docker run --rm --pull=never --network=none -v "$work":/work -w /work "$tag" \
+                    -O4 -c "$source" -o s.o >"$work/compile.log" 2>&1 || [ ! -s "$work/s.o" ]; then
+                    echo "FAIL $profile: $source did not compile" >&2
+                    tail -20 "$work/compile.log" >&2
+                    fail=$((fail + 1))
+                    return 0
+                fi
+            done
+            if ! grep -aq '__sinit_g[_.]cpp' "$work/s.o"; then
+                echo "FAIL $profile: the static initializer is not named after g.cpp" >&2
+                fail=$((fail + 1))
+                return 0
+            fi
+            ;;
+        *) ;;
+    esac
     echo "ok  $profile: $kind, invalid source rejected without an artifact"
     return 0
 }
@@ -423,6 +452,8 @@ if [ "$#" -gt 0 ]; then
             *-maspsx-4ffa8b5) run_case "$profile" '-c t.c -o t.o' t.o 'MIPS' ;;
             psyq-4.6|psyq-*-daze-0.3.0) run_case "$profile" '-c t.c -o t.o' t.o 'MIPS' ;;
             saturn-*-daze-0.3.0) run_case "$profile" '-c t.c -o t.o' t.o 'Renesas SH' ;;
+            mwccps1-*) run_case "$profile" '-c t.c -o t.o' t.o 'MIPS' ;;
+            mwccdc-*) run_case "$profile" '-c t.c -o t.o' t.o 'Renesas SH' ;;
             msvc-ppc-*) run_case "$profile" '/c t.c' t.obj 'PowerPC' ;;
             mwcc-4.1-51213p1) run_case "$profile" '-c t.c -o t.o' t.o 'PowerPC' ;;
             saturn-cygnus-2.7-96Q3-native|shc-5.0r32-sh2)
@@ -473,6 +504,7 @@ gcc-2.8.1-snew-cxx|-c t.c -o t.o|t.o|MIPS
 gcc-2.8.1-sn|-c t.c -o t.o|t.o|MIPS
 gcc-4.0.1-5363|-c t.c -o t.o|t.o|PowerPC
 psp-gcc-1.3.1|-c t.c -o t.o|t.o|MIPS
+mwccps1-r5|-c t.c -o t.o|t.o|MIPS
 psyq-3.3|-c t.c -o t.o|t.o|MIPS
 saturn-cygnus-2.7-96Q3|-c t.c -o t.o|t.o|Renesas SH
 saturn-cygnus-2.7-96Q3-native|-c t.c -o t.o|t.o|Renesas SH

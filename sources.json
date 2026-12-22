@@ -15506,6 +15506,704 @@
       }
     }
   },
+  "mwccdc-r1": {
+    "family": "mwccdc",
+    "host_dir": "mwccdc/r1-dreamcast",
+    "flags_style": "posix",
+    "arg_style": "posix",
+    "obj_ext": ".o",
+    "bits": 32,
+    "url": "https://archive.org/download/dc-gcc-cw.tar/DC-GCC-CW.tar.gz",
+    "sha256": "c2f66e10758f5be47606d6d6a081d737b3d183ab9dfb166e01bc2b00792b135d",
+    "commit": "",
+    "extra_pins": [
+      {
+        "url": "https://codeload.github.com/ThirstyWraith/mwccwrap/tar.gz/1c58d68350d57f25bcca3280c4452c44801b47eb",
+        "sha256": "85f70090263c43ee28c65e00062908d8517091a269c44f496884aa62a1a6711d"
+      }
+    ],
+    "notes": [
+      "`MW C-C++ SH.dll` of April 1999, an IDE plugin driven by a patched `mwccwrap`; writes little-endian SH-4 ELF objects"
+    ],
+    "recipe": {
+      "base": "base",
+      "apt": [],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/cw.tar.gz"
+        },
+        {
+          "pin": "extra0",
+          "as": "/tmp/mwccwrap.tar.gz"
+        }
+      ],
+      "patches": [
+        "mwccwrap.patch"
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/mwccdc-r1",
+            "/tmp/cw",
+            "/tmp/mwccwrap"
+          ]
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/cw.tar.gz",
+          "into": "/tmp/cw",
+          "members": [
+            "\"CodeWarrior/EuSDK8/CodeWarrior/bin/Plugins/Compiler/MW C-C++ SH.dll\"",
+            "\"CodeWarrior/EuSDK8/CodeWarrior/license.txt\""
+          ]
+        },
+        {
+          "op": "cp",
+          "from": "\"/tmp/cw/CodeWarrior/EuSDK8/CodeWarrior/bin/Plugins/Compiler/MW C-C++ SH.dll\"",
+          "into": "/opt/mwccdc-r1/mwcc_sh.dll"
+        },
+        {
+          "op": "cp",
+          "from": "\"/tmp/cw/CodeWarrior/EuSDK8/CodeWarrior/license.txt\"",
+          "into": "/opt/mwccdc-r1/license.txt"
+        },
+        {
+          "op": "script",
+          "run": "apt-get update && apt-get install -y --no-install-recommends gcc-mingw-w64-i686-win32 make patch"
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/mwccwrap.tar.gz",
+          "into": "/tmp/mwccwrap",
+          "strip": 1
+        },
+        {
+          "op": "script",
+          "run": "patch -d /tmp/mwccwrap -p1 --fuzz=0 < /tmp/mwccwrap.patch"
+        },
+        {
+          "op": "script",
+          "run": "make -C /tmp/mwccwrap CC=i686-w64-mingw32-gcc-win32"
+        },
+        {
+          "op": "cp",
+          "from": [
+            "/tmp/mwccwrap/mwccwrap.exe",
+            "/tmp/mwccwrap/PluginLib2.dll",
+            "/tmp/mwccwrap/PluginLib3.dll",
+            "/tmp/mwccwrap/ASINTPPC.DLL"
+          ],
+          "into": "/opt/mwccdc-r1/"
+        },
+        {
+          "op": "cp",
+          "from": "/tmp/mwccwrap/LICENSE",
+          "into": "/opt/mwccdc-r1/mwccwrap-LICENSE"
+        },
+        {
+          "op": "script",
+          "run": "apt-get purge -y --auto-remove gcc-mingw-w64-i686-win32 make patch"
+        },
+        {
+          "op": "rm",
+          "cmd": "rm -rf /var/lib/apt/lists/* /tmp/cw /tmp/cw.tar.gz /tmp/mwccwrap /tmp/mwccwrap.tar.gz /tmp/mwccwrap.patch"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/mwccdc-r1/mwcc_sh.dll /opt/mwccdc-r1/mwccwrap.exe"
+        }
+      ],
+      "env": {
+        "REBREW_RUNNER": "wibo",
+        "MWCIncludes": ""
+      },
+      "root": "mwccdc-r1",
+      "title": "rebrew CodeWarrior R1 (Dreamcast)",
+      "description": "CodeWarrior for Dreamcast R1 (PE/x86_32) toolchain image",
+      "entrypoint": "mwccdc",
+      "binary": "mwccwrap.exe",
+      "runner": "wibo",
+      "wrapper": {
+        "shape": "passthrough",
+        "validate_source": false,
+        "argv": [
+          "-dll",
+          "/opt/mwccdc-r1/mwcc_sh.dll"
+        ]
+      }
+    }
+  },
+  "mwccdc-r1-fc4": {
+    "family": "mwccdc",
+    "host_dir": "mwccdc/r1-fc4-dreamcast",
+    "flags_style": "posix",
+    "arg_style": "posix",
+    "obj_ext": ".o",
+    "bits": 32,
+    "url": "https://archive.org/download/dc-gcc-cw.tar/DC-GCC-CW.tar.gz",
+    "sha256": "c2f66e10758f5be47606d6d6a081d737b3d183ab9dfb166e01bc2b00792b135d",
+    "commit": "",
+    "extra_pins": [
+      {
+        "url": "https://codeload.github.com/ThirstyWraith/mwccwrap/tar.gz/1c58d68350d57f25bcca3280c4452c44801b47eb",
+        "sha256": "85f70090263c43ee28c65e00062908d8517091a269c44f496884aa62a1a6711d"
+      }
+    ],
+    "notes": [
+      "`MW C-C++ SH.dll` of June 1999, shipped with Katana SDK 9 and SDK 1.55; same driver as `mwccdc-r1`. C++ exceptions are on by default and add a frame pointer to every function"
+    ],
+    "recipe": {
+      "base": "base",
+      "apt": [],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/cw.tar.gz"
+        },
+        {
+          "pin": "extra0",
+          "as": "/tmp/mwccwrap.tar.gz"
+        }
+      ],
+      "patches": [
+        "mwccwrap.patch"
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/mwccdc-r1-fc4",
+            "/tmp/cw",
+            "/tmp/mwccwrap"
+          ]
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/cw.tar.gz",
+          "into": "/tmp/cw",
+          "members": [
+            "\"CodeWarrior/Katana9/Bin/Plugins/Compiler/MW C-C++ SH.dll\"",
+            "\"CodeWarrior/Katana9/CW Release Notes/Licenses/CW License Agreement.txt\""
+          ]
+        },
+        {
+          "op": "cp",
+          "from": "\"/tmp/cw/CodeWarrior/Katana9/Bin/Plugins/Compiler/MW C-C++ SH.dll\"",
+          "into": "/opt/mwccdc-r1-fc4/mwcc_sh.dll"
+        },
+        {
+          "op": "cp",
+          "from": "\"/tmp/cw/CodeWarrior/Katana9/CW Release Notes/Licenses/CW License Agreement.txt\"",
+          "into": "/opt/mwccdc-r1-fc4/license.txt"
+        },
+        {
+          "op": "script",
+          "run": "apt-get update && apt-get install -y --no-install-recommends gcc-mingw-w64-i686-win32 make patch"
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/mwccwrap.tar.gz",
+          "into": "/tmp/mwccwrap",
+          "strip": 1
+        },
+        {
+          "op": "script",
+          "run": "patch -d /tmp/mwccwrap -p1 --fuzz=0 < /tmp/mwccwrap.patch"
+        },
+        {
+          "op": "script",
+          "run": "make -C /tmp/mwccwrap CC=i686-w64-mingw32-gcc-win32"
+        },
+        {
+          "op": "cp",
+          "from": [
+            "/tmp/mwccwrap/mwccwrap.exe",
+            "/tmp/mwccwrap/PluginLib2.dll",
+            "/tmp/mwccwrap/PluginLib3.dll",
+            "/tmp/mwccwrap/ASINTPPC.DLL"
+          ],
+          "into": "/opt/mwccdc-r1-fc4/"
+        },
+        {
+          "op": "cp",
+          "from": "/tmp/mwccwrap/LICENSE",
+          "into": "/opt/mwccdc-r1-fc4/mwccwrap-LICENSE"
+        },
+        {
+          "op": "script",
+          "run": "apt-get purge -y --auto-remove gcc-mingw-w64-i686-win32 make patch"
+        },
+        {
+          "op": "rm",
+          "cmd": "rm -rf /var/lib/apt/lists/* /tmp/cw /tmp/cw.tar.gz /tmp/mwccwrap /tmp/mwccwrap.tar.gz /tmp/mwccwrap.patch"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/mwccdc-r1-fc4/mwcc_sh.dll /opt/mwccdc-r1-fc4/mwccwrap.exe"
+        }
+      ],
+      "env": {
+        "REBREW_RUNNER": "wibo",
+        "MWCIncludes": ""
+      },
+      "root": "mwccdc-r1-fc4",
+      "title": "rebrew CodeWarrior R1 FC4 (Dreamcast)",
+      "description": "CodeWarrior for Dreamcast R1 FC4 (PE/x86_32) toolchain image",
+      "entrypoint": "mwccdc",
+      "binary": "mwccwrap.exe",
+      "runner": "wibo",
+      "wrapper": {
+        "shape": "passthrough",
+        "validate_source": false,
+        "argv": [
+          "-dll",
+          "/opt/mwccdc-r1-fc4/mwcc_sh.dll"
+        ]
+      }
+    }
+  },
+  "mwccdc-r2": {
+    "family": "mwccdc",
+    "host_dir": "mwccdc/r2-dreamcast",
+    "flags_style": "posix",
+    "arg_style": "posix",
+    "obj_ext": ".o",
+    "bits": 32,
+    "url": "https://archive.org/download/dc-gcc-cw.tar/DC-GCC-CW.tar.gz",
+    "sha256": "c2f66e10758f5be47606d6d6a081d737b3d183ab9dfb166e01bc2b00792b135d",
+    "commit": "",
+    "notes": [
+      "`mwshc.exe` \"2.4 Engineering Build\" of 2000-03-29, the same file in Katana SDK 10, 10.1 and 11. `-g` is ignored; debug information is `-sym on`"
+    ],
+    "recipe": {
+      "base": "base",
+      "apt": [],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/cw.tar.gz"
+        }
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/mwccdc-r2",
+            "/tmp/cw"
+          ]
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/cw.tar.gz",
+          "into": "/tmp/cw",
+          "members": [
+            "CodeWarrior/Katana11/Tools/Command_Line_Tools/mwshc.exe",
+            "CodeWarrior/Katana11/Tools/Command_Line_Tools/lmgr326b.dll",
+            "CodeWarrior/Katana11/Tools/Command_Line_Tools/license.dat",
+            "\"CodeWarrior/Katana11/CW Release Notes/Licenses/CW License Agreement.txt\""
+          ]
+        },
+        {
+          "op": "cp",
+          "from": [
+            "/tmp/cw/CodeWarrior/Katana11/Tools/Command_Line_Tools/mwshc.exe",
+            "/tmp/cw/CodeWarrior/Katana11/Tools/Command_Line_Tools/lmgr326b.dll",
+            "/tmp/cw/CodeWarrior/Katana11/Tools/Command_Line_Tools/license.dat"
+          ],
+          "into": "/opt/mwccdc-r2/"
+        },
+        {
+          "op": "cp",
+          "from": "\"/tmp/cw/CodeWarrior/Katana11/CW Release Notes/Licenses/CW License Agreement.txt\"",
+          "into": "/opt/mwccdc-r2/license.txt"
+        },
+        {
+          "op": "rm",
+          "cmd": "rm -rf /tmp/cw /tmp/cw.tar.gz"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/mwccdc-r2/mwshc.exe /opt/mwccdc-r2/lmgr326b.dll /opt/mwccdc-r2/license.dat"
+        }
+      ],
+      "env": {
+        "REBREW_RUNNER": "wibo"
+      },
+      "root": "mwccdc-r2",
+      "title": "rebrew CodeWarrior R2 (Dreamcast)",
+      "description": "CodeWarrior for Dreamcast R2 (mwshc, PE/x86_32) toolchain image",
+      "entrypoint": "mwccdc",
+      "binary": "mwshc.exe",
+      "runner": "wibo",
+      "wrapper": {
+        "shape": "normalising",
+        "compile_flag": "-c",
+        "default_extension": "o",
+        "absolute_prefix": "Z:",
+        "notes": [
+          "mwccdc wrapper: CodeWarrior for Dreamcast command-line compiler.",
+          "",
+          "`mwshc` reads a bare `-c` as `-code`, which takes a value, and reads an absolute",
+          "Unix path as an option. The wrapper drops `-c` and gives absolute source and",
+          "output paths the `Z:` drive that both runners map to `/`.",
+          "",
+          "mwccdc -c f.c -o f.o"
+        ]
+      }
+    }
+  },
+  "mwccdc-r3.02": {
+    "family": "mwccdc",
+    "host_dir": "mwccdc/r3.02-dreamcast",
+    "flags_style": "posix",
+    "arg_style": "posix",
+    "obj_ext": ".o",
+    "bits": 32,
+    "url": "https://archive.org/download/dc-gcc-cw.tar/DC-GCC-CW.tar.gz",
+    "sha256": "c2f66e10758f5be47606d6d6a081d737b3d183ab9dfb166e01bc2b00792b135d",
+    "commit": "",
+    "notes": [
+      "`mwshc.exe` \"2.4 Engineering Build\" of 2000-05-12, from Dreamcast SDK 2.00"
+    ],
+    "recipe": {
+      "base": "base",
+      "apt": [],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/cw.tar.gz"
+        }
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/mwccdc-r3.02",
+            "/tmp/cw"
+          ]
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/cw.tar.gz",
+          "into": "/tmp/cw",
+          "members": [
+            "CodeWarrior/SDK2.00/Tools/Command_Line_Tools/mwshc.exe",
+            "CodeWarrior/SDK2.00/Tools/Command_Line_Tools/lmgr326b.dll",
+            "CodeWarrior/SDK2.00/Tools/Command_Line_Tools/license.dat",
+            "\"CodeWarrior/SDK2.00/CW_Release_Notes/Licenses/CW_License_Agreement.txt\""
+          ]
+        },
+        {
+          "op": "cp",
+          "from": [
+            "/tmp/cw/CodeWarrior/SDK2.00/Tools/Command_Line_Tools/mwshc.exe",
+            "/tmp/cw/CodeWarrior/SDK2.00/Tools/Command_Line_Tools/lmgr326b.dll",
+            "/tmp/cw/CodeWarrior/SDK2.00/Tools/Command_Line_Tools/license.dat"
+          ],
+          "into": "/opt/mwccdc-r3.02/"
+        },
+        {
+          "op": "cp",
+          "from": "\"/tmp/cw/CodeWarrior/SDK2.00/CW_Release_Notes/Licenses/CW_License_Agreement.txt\"",
+          "into": "/opt/mwccdc-r3.02/license.txt"
+        },
+        {
+          "op": "rm",
+          "cmd": "rm -rf /tmp/cw /tmp/cw.tar.gz"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/mwccdc-r3.02/mwshc.exe /opt/mwccdc-r3.02/lmgr326b.dll /opt/mwccdc-r3.02/license.dat"
+        }
+      ],
+      "env": {
+        "REBREW_RUNNER": "wibo"
+      },
+      "root": "mwccdc-r3.02",
+      "title": "rebrew CodeWarrior R3.02 (Dreamcast)",
+      "description": "CodeWarrior for Dreamcast R3.02 (mwshc, PE/x86_32) toolchain image",
+      "entrypoint": "mwccdc",
+      "binary": "mwshc.exe",
+      "runner": "wibo",
+      "wrapper": {
+        "shape": "normalising",
+        "compile_flag": "-c",
+        "default_extension": "o",
+        "absolute_prefix": "Z:",
+        "notes": [
+          "mwccdc wrapper: CodeWarrior for Dreamcast command-line compiler.",
+          "",
+          "`mwshc` reads a bare `-c` as `-code`, which takes a value, and reads an absolute",
+          "Unix path as an option. The wrapper drops `-c` and gives absolute source and",
+          "output paths the `Z:` drive that both runners map to `/`.",
+          "",
+          "mwccdc -c f.c -o f.o"
+        ]
+      }
+    }
+  },
+  "mwccps1-r4": {
+    "family": "mwccps1",
+    "host_dir": "mwccps1/r4-ps1",
+    "flags_style": "posix",
+    "arg_style": "posix",
+    "obj_ext": ".o",
+    "bits": 32,
+    "url": "https://archive.org/download/CodeWarriorForPlayStation/CodeWarrior%20for%20PlayStation%20Release%204.7z",
+    "sha256": "cf3d11c7cb274e9b91f57ce8e4398852d32ad6ad5f9231e12af257f4016d4d1b",
+    "commit": "",
+    "extra_pins": [
+      {
+        "url": "https://codeload.github.com/ThirstyWraith/mwccwrap/tar.gz/1c58d68350d57f25bcca3280c4452c44801b47eb",
+        "sha256": "85f70090263c43ee28c65e00062908d8517091a269c44f496884aa62a1a6711d"
+      }
+    ],
+    "notes": [
+      "`cc_mips.dll` 2.44.14.0 (1998), an IDE plugin driven by a patched `mwccwrap`; writes ELF objects, and the disc's linker and headers are not installed"
+    ],
+    "recipe": {
+      "base": "base",
+      "apt": [],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/cw.7z"
+        },
+        {
+          "pin": "extra0",
+          "as": "/tmp/mwccwrap.tar.gz"
+        }
+      ],
+      "patches": [
+        "mwccwrap.patch"
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/mwccps1-r4",
+            "/tmp/cw",
+            "/tmp/mwccwrap"
+          ]
+        },
+        {
+          "op": "script",
+          "run": "apt-get update && apt-get install -y --no-install-recommends gcc-mingw-w64-i686-win32 make patch p7zip-full"
+        },
+        {
+          "op": "script",
+          "run": "7z x -y -o/tmp/cw /tmp/cw.7z >/dev/null"
+        },
+        {
+          "op": "script",
+          "run": "perl -e 'binmode STDIN; binmode STDOUT; while (read(STDIN, $s, 2352) == 2352) { print substr($s, ord(substr($s, 15, 1)) == 1 ? 16 : 24, 2048) }' < \"/tmp/cw/CodeWarrior for PlayStation Release 4.iso\" > /tmp/cw.iso"
+        },
+        {
+          "op": "script",
+          "run": "7z e -y -o/opt/mwccps1-r4 /tmp/cw.iso \"CodeWarrior PSX Pro/bin/plugins/Compiler/cc_mips.dll\" \"CW License Agreement.txt\" >/dev/null"
+        },
+        {
+          "op": "check_run",
+          "cmd": "echo \"566f256b84caa06db953f25a82c09132b395d728bf05aa702d56abdb915de0ac  /opt/mwccps1-r4/cc_mips.dll\" | sha256sum -c -"
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/mwccwrap.tar.gz",
+          "into": "/tmp/mwccwrap",
+          "strip": 1
+        },
+        {
+          "op": "script",
+          "run": "patch -d /tmp/mwccwrap -p1 --fuzz=0 < /tmp/mwccwrap.patch"
+        },
+        {
+          "op": "script",
+          "run": "make -C /tmp/mwccwrap CC=i686-w64-mingw32-gcc-win32"
+        },
+        {
+          "op": "cp",
+          "from": [
+            "/tmp/mwccwrap/mwccwrap.exe",
+            "/tmp/mwccwrap/PluginLib2.dll",
+            "/tmp/mwccwrap/PluginLib3.dll",
+            "/tmp/mwccwrap/ASINTPPC.DLL"
+          ],
+          "into": "/opt/mwccps1-r4/"
+        },
+        {
+          "op": "cp",
+          "from": "/tmp/mwccwrap/LICENSE",
+          "into": "/opt/mwccps1-r4/mwccwrap-LICENSE"
+        },
+        {
+          "op": "script",
+          "run": "apt-get purge -y --auto-remove gcc-mingw-w64-i686-win32 make patch p7zip-full"
+        },
+        {
+          "op": "rm",
+          "cmd": "rm -rf /var/lib/apt/lists/* /tmp/cw /tmp/cw.7z /tmp/cw.iso /tmp/mwccwrap /tmp/mwccwrap.tar.gz /tmp/mwccwrap.patch"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/mwccps1-r4/cc_mips.dll /opt/mwccps1-r4/mwccwrap.exe"
+        }
+      ],
+      "env": {
+        "REBREW_RUNNER": "wibo",
+        "MWCIncludes": ""
+      },
+      "root": "mwccps1-r4",
+      "title": "rebrew CodeWarrior R4 (PS1)",
+      "description": "CodeWarrior for PlayStation Release 4 (cc_mips 2.44.14.0, PE/x86_32) toolchain image",
+      "entrypoint": "mwccps1",
+      "binary": "mwccwrap.exe",
+      "runner": "wibo",
+      "wrapper": {
+        "shape": "passthrough",
+        "validate_source": false,
+        "argv": [
+          "-dll",
+          "/opt/mwccps1-r4/cc_mips.dll"
+        ]
+      }
+    }
+  },
+  "mwccps1-r5": {
+    "family": "mwccps1",
+    "host_dir": "mwccps1/r5-ps1",
+    "flags_style": "posix",
+    "arg_style": "posix",
+    "obj_ext": ".o",
+    "bits": 32,
+    "url": "https://archive.org/download/CodeWarriorForPlayStation/CodeWarrior%20for%20PlayStation%20Release%205.7z",
+    "sha256": "080e14bdfe4666789531c5db5ecae6b3ea656e82d29d4bf6eb976e317428268f",
+    "commit": "",
+    "extra_pins": [
+      {
+        "url": "https://codeload.github.com/ThirstyWraith/mwccwrap/tar.gz/1c58d68350d57f25bcca3280c4452c44801b47eb",
+        "sha256": "85f70090263c43ee28c65e00062908d8517091a269c44f496884aa62a1a6711d"
+      }
+    ],
+    "notes": [
+      "`cc_mips.dll` 2.1.87.0 (1999), an IDE plugin driven by a patched `mwccwrap`; writes ELF objects, and the disc's linker and headers are not installed"
+    ],
+    "recipe": {
+      "base": "base",
+      "apt": [],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/cw.7z"
+        },
+        {
+          "pin": "extra0",
+          "as": "/tmp/mwccwrap.tar.gz"
+        }
+      ],
+      "patches": [
+        "mwccwrap.patch"
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/mwccps1-r5",
+            "/tmp/cw",
+            "/tmp/mwccwrap"
+          ]
+        },
+        {
+          "op": "script",
+          "run": "apt-get update && apt-get install -y --no-install-recommends gcc-mingw-w64-i686-win32 make patch p7zip-full"
+        },
+        {
+          "op": "script",
+          "run": "7z x -y -o/tmp/cw /tmp/cw.7z >/dev/null"
+        },
+        {
+          "op": "script",
+          "run": "perl -e 'binmode STDIN; binmode STDOUT; while (read(STDIN, $s, 2352) == 2352) { print substr($s, ord(substr($s, 15, 1)) == 1 ? 16 : 24, 2048) }' < \"/tmp/cw/CodeWarrior for PlayStation Release 5.iso\" > /tmp/cw.iso"
+        },
+        {
+          "op": "script",
+          "run": "7z e -y -o/opt/mwccps1-r5 /tmp/cw.iso \"CodeWarrior for PlayStation/bin/Plugins/Compiler/cc_mips.dll\" \"CodeWarrior for PlayStation/CW Release Notes/Licenses/CW License Agreement.txt\" >/dev/null"
+        },
+        {
+          "op": "check_run",
+          "cmd": "echo \"d5451a45ab2ed27fdf5832ea641071b62f25157e3ff84e551f9202b4165d7bf8  /opt/mwccps1-r5/cc_mips.dll\" | sha256sum -c -"
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/mwccwrap.tar.gz",
+          "into": "/tmp/mwccwrap",
+          "strip": 1
+        },
+        {
+          "op": "script",
+          "run": "patch -d /tmp/mwccwrap -p1 --fuzz=0 < /tmp/mwccwrap.patch"
+        },
+        {
+          "op": "script",
+          "run": "make -C /tmp/mwccwrap CC=i686-w64-mingw32-gcc-win32"
+        },
+        {
+          "op": "cp",
+          "from": [
+            "/tmp/mwccwrap/mwccwrap.exe",
+            "/tmp/mwccwrap/PluginLib2.dll",
+            "/tmp/mwccwrap/PluginLib3.dll",
+            "/tmp/mwccwrap/ASINTPPC.DLL"
+          ],
+          "into": "/opt/mwccps1-r5/"
+        },
+        {
+          "op": "cp",
+          "from": "/tmp/mwccwrap/LICENSE",
+          "into": "/opt/mwccps1-r5/mwccwrap-LICENSE"
+        },
+        {
+          "op": "script",
+          "run": "apt-get purge -y --auto-remove gcc-mingw-w64-i686-win32 make patch p7zip-full"
+        },
+        {
+          "op": "rm",
+          "cmd": "rm -rf /var/lib/apt/lists/* /tmp/cw /tmp/cw.7z /tmp/cw.iso /tmp/mwccwrap /tmp/mwccwrap.tar.gz /tmp/mwccwrap.patch"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/mwccps1-r5/cc_mips.dll /opt/mwccps1-r5/mwccwrap.exe"
+        }
+      ],
+      "env": {
+        "REBREW_RUNNER": "wibo",
+        "MWCIncludes": ""
+      },
+      "root": "mwccps1-r5",
+      "title": "rebrew CodeWarrior R5 (PS1)",
+      "description": "CodeWarrior for PlayStation Release 5 (cc_mips 2.1.87.0, PE/x86_32) toolchain image",
+      "entrypoint": "mwccps1",
+      "binary": "mwccwrap.exe",
+      "runner": "wibo",
+      "wrapper": {
+        "shape": "passthrough",
+        "validate_source": false,
+        "argv": [
+          "-dll",
+          "/opt/mwccps1-r5/cc_mips.dll"
+        ]
+      }
+    }
+  },
   "mwccpsp-3.0.1-121": {
     "family": "mwccpsp",
     "host_dir": "mwccpsp/3.0.1-121-psp",

@@ -103,6 +103,8 @@ FAMILIES = {
     "msvc-ppc": "Microsoft Visual C++ for Xbox 360 (PowerPC)",
     "mwcc": "CodeWarrior PowerPC compilers (GameCube / Wii)",
     "mwccarm": "CodeWarrior ARM compilers (Nintendo DS ARM9)",
+    "mwccdc": "CodeWarrior SH-4 compilers for Dreamcast",
+    "mwccps1": "CodeWarrior compilers for PlayStation (IDE plugins, driven by mwccwrap)",
     "mwccpsp": "CodeWarrior compilers for PSP",
     "mwcps2": "CodeWarrior compilers for PlayStation 2",
     "prodg": "SN Systems ProDG compilers (GameCube)",
@@ -336,6 +338,21 @@ SOURCES: dict[str, tuple[str, str]] = {
             "`ProDG/3.9.3p`, a community patch of SN Systems ProDG 3.9.3"
         ),
         "proprietary",
+    ),
+    "archive.org/download/CodeWarriorForPlayStation": (
+        "Metrowerks CodeWarrior for PlayStation Release 4 and 5 discs, 7z archives of raw images",
+        "proprietary",
+    ),
+    "archive.org/download/dc-gcc-cw.tar": (
+        "Metrowerks CodeWarrior for Dreamcast trees from eight Sega SDK releases, in one tar.gz",
+        "proprietary",
+    ),
+    "codeload.github.com/ThirstyWraith/mwccwrap": (
+        (
+            "source of `mwccwrap` (a fork of `encounter/mwccwrap`), the command-line host for "
+            "CodeWarrior compiler plugins, built inside the image with `patches/mwccwrap.patch`"
+        ),
+        "MIT",
     ),
     "github.com/archaic-toolchains/xbox360-msvc-4609": (
         (

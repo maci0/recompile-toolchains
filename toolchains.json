@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": "recompile-toolchains sources.json",
-  "count": 352,
+  "count": 358,
   "toolchains": [
     {
       "id": "ack-6.2-7afa32a-linux386",
@@ -6873,6 +6873,162 @@
         "tool_root": null
       },
       "arch": "arm",
+      "bits": 32
+    },
+    {
+      "id": "mwccdc-r1",
+      "family": "mwccdc",
+      "version": "",
+      "platform": "dreamcast",
+      "runtime": "wibo",
+      "entrypoint": "mwccdc",
+      "image_entrypoint": "/usr/local/bin/mwccdc",
+      "image": {
+        "tag": "rebrew/mwccdc:r1-dreamcast"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://archive.org/download/dc-gcc-cw.tar/DC-GCC-CW.tar.gz",
+        "sha256": "c2f66e10758f5be47606d6d6a081d737b3d183ab9dfb166e01bc2b00792b135d",
+        "commit": null
+      },
+      "consumer": {
+        "flags_style": "posix",
+        "arg_style": "posix",
+        "obj_ext": ".o",
+        "tool_root": null
+      },
+      "arch": "sh4",
+      "bits": 32
+    },
+    {
+      "id": "mwccdc-r1-fc4",
+      "family": "mwccdc",
+      "version": "",
+      "platform": "dreamcast",
+      "runtime": "wibo",
+      "entrypoint": "mwccdc",
+      "image_entrypoint": "/usr/local/bin/mwccdc",
+      "image": {
+        "tag": "rebrew/mwccdc:r1-fc4-dreamcast"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://archive.org/download/dc-gcc-cw.tar/DC-GCC-CW.tar.gz",
+        "sha256": "c2f66e10758f5be47606d6d6a081d737b3d183ab9dfb166e01bc2b00792b135d",
+        "commit": null
+      },
+      "consumer": {
+        "flags_style": "posix",
+        "arg_style": "posix",
+        "obj_ext": ".o",
+        "tool_root": null
+      },
+      "arch": "sh4",
+      "bits": 32
+    },
+    {
+      "id": "mwccdc-r2",
+      "family": "mwccdc",
+      "version": "",
+      "platform": "dreamcast",
+      "runtime": "wibo",
+      "entrypoint": "mwccdc",
+      "image_entrypoint": "/usr/local/bin/mwccdc",
+      "image": {
+        "tag": "rebrew/mwccdc:r2-dreamcast"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://archive.org/download/dc-gcc-cw.tar/DC-GCC-CW.tar.gz",
+        "sha256": "c2f66e10758f5be47606d6d6a081d737b3d183ab9dfb166e01bc2b00792b135d",
+        "commit": null
+      },
+      "consumer": {
+        "flags_style": "posix",
+        "arg_style": "posix",
+        "obj_ext": ".o",
+        "tool_root": null
+      },
+      "arch": "sh4",
+      "bits": 32
+    },
+    {
+      "id": "mwccdc-r3.02",
+      "family": "mwccdc",
+      "version": "3.02",
+      "platform": "dreamcast",
+      "runtime": "wibo",
+      "entrypoint": "mwccdc",
+      "image_entrypoint": "/usr/local/bin/mwccdc",
+      "image": {
+        "tag": "rebrew/mwccdc:r3.02-dreamcast"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://archive.org/download/dc-gcc-cw.tar/DC-GCC-CW.tar.gz",
+        "sha256": "c2f66e10758f5be47606d6d6a081d737b3d183ab9dfb166e01bc2b00792b135d",
+        "commit": null
+      },
+      "consumer": {
+        "flags_style": "posix",
+        "arg_style": "posix",
+        "obj_ext": ".o",
+        "tool_root": null
+      },
+      "arch": "sh4",
+      "bits": 32
+    },
+    {
+      "id": "mwccps1-r4",
+      "family": "mwccps1",
+      "version": "",
+      "platform": "ps1",
+      "runtime": "wibo",
+      "entrypoint": "mwccps1",
+      "image_entrypoint": "/usr/local/bin/mwccps1",
+      "image": {
+        "tag": "rebrew/mwccps1:r4-ps1"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://archive.org/download/CodeWarriorForPlayStation/CodeWarrior%20for%20PlayStation%20Release%204.7z",
+        "sha256": "cf3d11c7cb274e9b91f57ce8e4398852d32ad6ad5f9231e12af257f4016d4d1b",
+        "commit": null
+      },
+      "consumer": {
+        "flags_style": "posix",
+        "arg_style": "posix",
+        "obj_ext": ".o",
+        "tool_root": null
+      },
+      "arch": "mips",
+      "bits": 32
+    },
+    {
+      "id": "mwccps1-r5",
+      "family": "mwccps1",
+      "version": "",
+      "platform": "ps1",
+      "runtime": "wibo",
+      "entrypoint": "mwccps1",
+      "image_entrypoint": "/usr/local/bin/mwccps1",
+      "image": {
+        "tag": "rebrew/mwccps1:r5-ps1"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://archive.org/download/CodeWarriorForPlayStation/CodeWarrior%20for%20PlayStation%20Release%205.7z",
+        "sha256": "080e14bdfe4666789531c5db5ecae6b3ea656e82d29d4bf6eb976e317428268f",
+        "commit": null
+      },
+      "consumer": {
+        "flags_style": "posix",
+        "arg_style": "posix",
+        "obj_ext": ".o",
+        "tool_root": null
+      },
+      "arch": "mips",
       "bits": 32
     },
     {

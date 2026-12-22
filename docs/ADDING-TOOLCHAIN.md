@@ -203,6 +203,7 @@ The recipe fields:
 | `base` | the shared base to inherit: `base`, `base-noble` (glibc 2.39 helpers), `base-dosemu` (DOS + `/dev/kvm`) |
 | `apt` | packages installed in one layer, with the list cleanup and the tarball hash checks |
 | `fetch` | `{pin, as}`: which pin downloads to which path inside the image. Every pin must carry a sha256; generation refuses one that does not. |
+| `patches` | names of files under `patches/`; generation copies each into the image directory and the Dockerfile puts it in `/tmp`, where a `script` step applies it with `patch --fuzz=0` |
 | `steps` | the install operations, in order: `tar`, `unzip`, `7z`, `cp`, `mkdir`, `chmod`, `link`, `guard`, `check_run`, `script`, `rm` |
 | `env` | image-level `ENV` (the wrapper's own environment goes in `wrapper`) |
 | `root` | the install directory under `/opt` |
@@ -237,7 +238,7 @@ Wrapper shapes:
 | `wrapper.shape` | What the generator writes |
 | --- | --- |
 | `passthrough` | `rebrew_exec` / `rebrew_run <binary> "$@"`, plus `rebrew_pick_source` when `validate_source` is set, the wrapper-scoped `env`, and with `source_suffixes` a refusal (exit 2) of a `-c` compile whose source has another suffix, for a driver that silently ignores it |
-| `normalising` | the `-o`/`-c` argv rewriting the compilers need that name their own output object |
+| `normalising` | the `-o`/`-c` argv rewriting the compilers need that name their own output object; `absolute_prefix` (`Z:`) goes in front of an absolute source or output path, for a Windows driver that reads a leading `/` as an option |
 | `staged_object` | for a native compiler that writes side files beside its object (SDCC, GBDK's `lcc`): a `-c` call compiles into a scratch directory and publishes only the `obj_ext` object, atomically; a call without `-c` runs unchanged |
 | `daze` | the DOS PSY-Q or Saturn stages under pinned Daze with the explicit Unicorn backend, isolated scratch files, stage watchdogs and atomic ELF output publication |
 | `handwritten` | nothing at all: the file is edited by hand and `why` says what a shape would have to do to replace it.  `tests/test_generation.py` lists every one of them, so adding an exception is a deliberate edit to that list. |

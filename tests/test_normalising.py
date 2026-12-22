@@ -1,4 +1,4 @@
-"""The normalising wrapper keeps each flag whole."""
+"""The normalising wrapper keeps each flag whole and hands over usable paths."""
 
 from __future__ import annotations
 
@@ -37,8 +37,23 @@ def _compile(profile: str, work: Path, args: list[str]) -> list[str]:
 
 
 class TestNormalising(unittest.TestCase):
+    def test_absolute_paths_get_the_drive_and_relative_ones_do_not(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            (work / "t.c").write_text("int x;\n")
+            tool = "/opt/mwccdc-r2/mwshc.exe"
+            self.assertEqual(
+                _compile("mwccdc-r2", work, ["-O4", "-c", "t.c", "-o", "out.o"]),
+                [tool, "-O4", "-o", "out.o", "t.c"],
+            )
+            self.assertEqual(
+                _compile("mwccdc-r2", work, ["-c", f"{work}/t.c", "-o", f"{work}/out.o"]),
+                [tool, "-o", f"Z:{work}/out.o", f"Z:{work}/t.c"],
+            )
+            self.assertEqual(_compile("mwccdc-r2", work, ["-c", "t.c"])[-3:], ["-o", "t.o", "t.c"])
+
     def test_flags_with_spaces_and_globs_stay_whole(self) -> None:
-        for profile in ("psp-gcc-1.3.1",):
+        for profile in ("mwccdc-r2", "psp-gcc-1.3.1"):
             with self.subTest(profile=profile), tempfile.TemporaryDirectory() as directory:
                 work = Path(directory)
                 (work / "t.c").write_text("int x;\n")

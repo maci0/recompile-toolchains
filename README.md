@@ -392,7 +392,7 @@ downloads → images.  Two preservation orgs supply most of the PC compilers:
   and every service pack available there.
 - **[`archaic-toolchains`](https://github.com/archaic-toolchains)** (our own): the
   reconstructed 16-bit trees and the Borland/Delphi media (`msvc10`,
-  `msvc15`, `msvc152`, `msvc400`, `msvc600_sp{1,2,3,4}`, `msvc900_sp1`,
+  `msvc15`, `msvc152`, `msvc210`, `msvc400`, `msvc600_sp{1,2,3,4}`, `msvc900_sp1`,
   `tc20`, `tc31`, `borlandc55`, `delphi10`).
 
 `sources.json` records, per toolchain: the pinned download URL, sha256,
@@ -405,7 +405,8 @@ Notes on selected families follow. The generated
 [catalog](docs/TOOLCHAINS.md) every profile and pin.
 
 - **MSVC 1.0–12.0 Update 4**: `archaic-msvc` (github.com/archaic-msvc) preservation
-  repos, plus `archaic-toolchains/msvc400` and the `archaic-toolchains`
+  repos, plus `archaic-toolchains/msvc210` (a copy of `archaic-msvc/msvc210`),
+  `archaic-toolchains/msvc400` and the `archaic-toolchains`
   service-pack repos (`msvc600_sp{1,2,3,4}`, `msvc900_sp1`); VC 6.0 SP3/SP4
   from the decomp.me `msvc6.3`/`msvc6.4` releases (sha-verified byte-identical
   to the official SP4 CD).
@@ -465,6 +466,22 @@ Notes on selected families follow. The generated
   Xbox 360**: the same dated `files.decomp.dev/compilers_20251015.zip`
   bundle (`GC/1.3.2`, `Wii/1.7`, `ProDG/3.9.3`, `X360/16.00.11886.00`
   subtrees); Windows PE, wine/wibo.
+- **MSVC PPC 16.00.10224 (Xbox 360)**: `X360/16.00.10224.00` of the later
+  `files.decomp.dev/compilers_20260305.zip`, from our copy in
+  `archaic-toolchains/decompdev-compilers`.
+- **MSVC PPC 14.00.4609 (Xbox 360)**: nine files from the archive.org item
+  `compiler-msvc-ppc-14.00.4609-xbox360`, whose uploader does not name the
+  original source, from our copies in `archaic-toolchains/xbox360-msvc-4609`.
+  The item lacks `1033/clui.dll`, `pgodb80.dll` and
+  `tlbref.dll`, without which the compiler does not start; they come from
+  the 14.00.2110 and 16.00.10224 trees of the bundle above.
+- **ProDG 3.9.3p (GC)**: `ProDG/3.9.3p` of
+  `dbalatoni13/compilers` `compilers_20261205.zip` (our copy:
+  `archaic-toolchains/dbalatoni13-compilers`), a community patch of
+  3.9.3 (three bytes in `cc1` and in `cc1plus`).
+- **GCC 2.91.60-psx (PS1)**: egcs 1.1.1 from `gcc.gnu.org`, built in the
+  image with the psx patches and configuration of `decompals/old-gcc`
+  (`cf70ec5`), which has no release carrying it.
 - **Clang 3.9.1/4.0.1/8.0.0/9.0.0 (Switch)**: LLVM's official prebuilt x86_64
   Linux tarballs from `releases.llvm.org` (the corresponding GitHub releases
   carry no binary assets).  Those builds link `libtinfo.so.5`, which bookworm

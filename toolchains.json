@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": "recompile-toolchains sources.json",
-  "count": 347,
+  "count": 352,
   "toolchains": [
     {
       "id": "ack-6.2-7afa32a-linux386",
@@ -2988,6 +2988,32 @@
       "variant_of": "gcc-2.8.1-sn"
     },
     {
+      "id": "gcc-2.91.60-psx",
+      "family": "gcc",
+      "version": "2.91.60",
+      "platform": "ps1",
+      "runtime": "exec",
+      "entrypoint": "gcc",
+      "image_entrypoint": "/usr/local/bin/gcc",
+      "image": {
+        "tag": "rebrew/gcc:2.91.60-psx-ps1"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://gcc.gnu.org/pub/gcc/old-releases/egcs/egcs-1.1.1.tar.bz2",
+        "sha256": "9279ea878ec3b57b5dc3a51c2b0ddcfaedf0aaaa88750a526fa1a6f63ab419e0",
+        "commit": null
+      },
+      "consumer": {
+        "flags_style": "posix",
+        "arg_style": "posix",
+        "obj_ext": ".o",
+        "tool_root": null
+      },
+      "arch": "mips",
+      "bits": 32
+    },
+    {
       "id": "gcc-2.91.66-mipsel",
       "family": "gcc",
       "version": "2.91.66",
@@ -4451,6 +4477,32 @@
       "bits": 32
     },
     {
+      "id": "msvc-2.1",
+      "family": "msvc",
+      "version": "2.1",
+      "platform": "win32",
+      "runtime": "wine",
+      "entrypoint": "cl",
+      "image_entrypoint": "/usr/local/bin/cl",
+      "image": {
+        "tag": "rebrew/msvc:2.1-win32"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://github.com/archaic-toolchains/msvc210/releases/download/2026-12-23/msvc210-58f5f59610a4.tar.gz",
+        "sha256": "fcfff742e2409c15b4cc031fff2076fce5f7913a3ff3d16306f42d593a793070",
+        "commit": "58f5f59610a436d1d9be0cceea33ac3360f6a128"
+      },
+      "consumer": {
+        "flags_style": "msvc",
+        "arg_style": "msvc",
+        "obj_ext": ".obj",
+        "tool_root": "/opt/msvc2.1/bin"
+      },
+      "arch": "x86",
+      "bits": 32
+    },
+    {
       "id": "msvc-4.0",
       "family": "msvc",
       "version": "4.0",
@@ -5220,6 +5272,58 @@
         "url": "https://github.com/archaic-toolchains/decompdev-compilers/releases/download/2026-11-10/compilers_20251015.zip",
         "sha256": "491cb62317c7f3669ac283ae159e82e3c97a5713b78299571ba4cf023dc7e95e",
         "commit": "0884197d3e4a27ee0e274f17ca5b03d8bee94d0a"
+      },
+      "consumer": {
+        "flags_style": "msvc",
+        "arg_style": "msvc",
+        "obj_ext": ".obj",
+        "tool_root": null
+      },
+      "arch": "powerpc",
+      "bits": 32
+    },
+    {
+      "id": "msvc-ppc-14.00.4609",
+      "family": "msvc-ppc",
+      "version": "14.00.4609",
+      "platform": "x360",
+      "runtime": "wine",
+      "entrypoint": "cl",
+      "image_entrypoint": "/usr/local/bin/cl",
+      "image": {
+        "tag": "rebrew/msvc-ppc:14.00.4609-x360"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://github.com/archaic-toolchains/xbox360-msvc-4609/releases/download/2026-12-23/cl.exe",
+        "sha256": "cf4d42826ce437f8d32dfec158383b82cfba99b1bbe37c7ef18f9c909dea593e",
+        "commit": null
+      },
+      "consumer": {
+        "flags_style": "msvc",
+        "arg_style": "msvc",
+        "obj_ext": ".obj",
+        "tool_root": null
+      },
+      "arch": "powerpc",
+      "bits": 32
+    },
+    {
+      "id": "msvc-ppc-16.00.10224",
+      "family": "msvc-ppc",
+      "version": "16.00.10224",
+      "platform": "x360",
+      "runtime": "wine",
+      "entrypoint": "cl",
+      "image_entrypoint": "/usr/local/bin/cl",
+      "image": {
+        "tag": "rebrew/msvc-ppc:16.00.10224-x360"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://github.com/archaic-toolchains/decompdev-compilers/releases/download/2026-12-23/compilers_20260305.zip",
+        "sha256": "5aeceac95730b4dd5972cd59ace037e3c929eee5a0f01c672a4a68f0fc195c33",
+        "commit": null
       },
       "consumer": {
         "flags_style": "msvc",
@@ -7866,6 +7970,32 @@
         "url": "https://github.com/archaic-toolchains/decompdev-compilers/releases/download/2026-11-10/compilers_20251015.zip",
         "sha256": "491cb62317c7f3669ac283ae159e82e3c97a5713b78299571ba4cf023dc7e95e",
         "commit": "0884197d3e4a27ee0e274f17ca5b03d8bee94d0a"
+      },
+      "consumer": {
+        "flags_style": "posix",
+        "arg_style": "posix",
+        "obj_ext": ".o",
+        "tool_root": null
+      },
+      "arch": "powerpc",
+      "bits": 32
+    },
+    {
+      "id": "prodg-3.9.3p",
+      "family": "prodg",
+      "version": "3.9.3",
+      "platform": "gc",
+      "runtime": "wine",
+      "entrypoint": "ngccc",
+      "image_entrypoint": "/usr/local/bin/ngccc",
+      "image": {
+        "tag": "rebrew/prodg:3.9.3p-gc"
+      },
+      "aliases": [],
+      "source": {
+        "url": "https://github.com/archaic-toolchains/dbalatoni13-compilers/releases/download/2026-12-23/compilers_20261205.zip",
+        "sha256": "a48a489de656b693913c917db20a247a1135325df1046ad8d591872d9436725f",
+        "commit": null
       },
       "consumer": {
         "flags_style": "posix",

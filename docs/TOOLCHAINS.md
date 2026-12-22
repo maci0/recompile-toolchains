@@ -3,7 +3,7 @@
 
 # Toolchain catalog
 
-347 toolchains, each a recipe for one self-contained image.  This file
+352 toolchains, each a recipe for one self-contained image.  This file
 is generated from `sources.json` and the toolchain Dockerfiles; see
 [ADDING-TOOLCHAIN.md](ADDING-TOOLCHAIN.md) to add another, and the
 [README](../README.md) for how to run the images.
@@ -36,7 +36,7 @@ the notes column flags the toolchains whose output needs a second step.
 | elf | 3 |
 | gb | 1 |
 | gba | 6 |
-| gc | 25 |
+| gc | 26 |
 | linux | 3 |
 | linux-i386 | 1 |
 | linux-x64 | 6 |
@@ -46,7 +46,7 @@ the notes column flags the toolchains whose output needs a second step.
 | n64 | 25 |
 | nds | 24 |
 | nes | 1 |
-| ps1 | 58 |
+| ps1 | 59 |
 | ps2 | 42 |
 | psp | 14 |
 | saturn | 5 |
@@ -56,8 +56,8 @@ the notes column flags the toolchains whose output needs a second step.
 | wii | 10 |
 | wiiu | 1 |
 | win16 | 11 |
-| win32 | 50 |
-| x360 | 2 |
+| win32 | 51 |
+| x360 | 4 |
 | z80 | 2 |
 
 ## ack
@@ -280,6 +280,7 @@ GNU/egcs and vendor GCC rebuilds (native and cross)
 | `rebrew/gcc:2.8.1-sn-cxx-n64` | n64 | `cc` | wibo (default), wine via `REBREW_RUNNER=wine` | `gcc2.8.1sn-cxx` | `cc1n64.exe` `d90df1028c46` @ `0884197d3e4a` | the same build as `gcc-2.8.1-sn`, with a different front end or target flag; pins a second source (obj parser); converts its Sony object with the image's `psyq-obj-parser`; C++ id: `cpp -lang-c++` into the C++ front end `cc1pln64.exe` |
 | `rebrew/gcc:2.8.1-sn-n64` | n64 | `cc` | wibo (default), wine via `REBREW_RUNNER=wine` | `gcc2.8.1sn` | `cc1n64.exe` `d90df1028c46` @ `0884197d3e4a` | pins a second source (obj parser); converts its Sony object with the image's `psyq-obj-parser` |
 | `rebrew/gcc:2.8.1-snew-cxx-n64` | n64 | `cc` | wibo (default), wine via `REBREW_RUNNER=wine` | `gcc2.8.1snew-cxx` | `cc1n64.exe` `d90df1028c46` @ `0884197d3e4a` | the same build as `gcc-2.8.1-sn`, with a different front end or target flag; C++ id: `cpp -lang-c++` into the C++ front end `cc1pln64.exe` |
+| `rebrew/gcc:2.91.60-psx-ps1` | ps1 | `gcc` | native | none | `egcs-1.1.1.tar.bz2` `9279ea878ec3` | none |
 | `rebrew/gcc:2.91.66-mipsel-maspsx-4ffa8b5-ps1` | ps1 | `gcc` | native | none | `gcc-2.91.66.tar.gz` `3ab7b4aaa763` @ `b74211c9d959` | the same build as `gcc-2.91.66-mipsel`, with a different front end or target flag; pins a second source (converter script); ASPSX-compatible assembly through maspsx 4ffa8b5; select ASPSX behavior with -Wa,--aspsx-version=<version> |
 | `rebrew/gcc:2.91.66-mipsel-ps1` | ps1 | `gcc` | native | `gcc2.91.66-mipsel` | `gcc-2.91.66.tar.gz` `3ab7b4aaa763` @ `b74211c9d959` | none |
 | `rebrew/gcc:2.91.66-psx-maspsx-4ffa8b5-ps1` | ps1 | `gcc` | native | none | `gcc-2.91.66-psx.tar.gz` `f773a0a9659f` @ `b74211c9d959` | the same build as `gcc-2.91.66-psx`, with a different front end or target flag; pins a second source (converter script); ASPSX-compatible assembly through maspsx 4ffa8b5; select ASPSX behavior with -Wa,--aspsx-version=<version> |
@@ -403,6 +404,7 @@ Microsoft Visual C/C++ 1.0-12.0
 | `rebrew/msvc:11.0-win32` | win32 | `cl` | wine, wibo via `REBREW_RUNNER=wibo` | none | `msvc1100` `b1a422ef7f9d` @ `89087a636aea` | the Visual C++ 2012 Release Candidate, not the final release: every pass reports 17.00.50522.1 |
 | `rebrew/msvc:12.0-u4-win32` | win32 | `cl` | wine, wibo via `REBREW_RUNNER=wibo` | none | `msvc12.zip` `2adc1d97b342` | Visual C++ 2013 Update 4; native x86 MSVCR120 and MSVCP120 retained beside the tools with archive notices; headers and libraries configured |
 | `rebrew/msvc:2.0-win32` | win32 | `cl` | wine, wibo via `REBREW_RUNNER=wibo` | none | `msvc200` `b97ce61e8a3d` @ `6bf022c590fd` | none |
+| `rebrew/msvc:2.1-win32` | win32 | `cl` | wine, wibo via `REBREW_RUNNER=wibo` | none | `msvc210-58f5f59610a4.tar.gz` `fcfff742e240` @ `58f5f59610a4` | Visual C++ 2.2 (`archaic-msvc/msvc220`) carries the same `cl`, `c1`, `c1xx`, `c2` and `link` |
 | `rebrew/msvc:4.0-win32` | win32 | `cl` | wine, wibo via `REBREW_RUNNER=wibo` | `msvc4.0` | `msvc400` `158af9a3303f` @ `17122292d394` | none |
 | `rebrew/msvc:4.1-win32` | win32 | `cl` | wine, wibo via `REBREW_RUNNER=wibo` | `msvc4.1` | `msvc410` `72904772611a` @ `373f5e621ac8` | none |
 | `rebrew/msvc:4.2-win32` | win32 | `cl` | wine, wibo via `REBREW_RUNNER=wibo` | `msvc4.2` | `msvc420` `35f595a1c212` @ `b42c244f0a83` | none |
@@ -438,6 +440,8 @@ Microsoft Visual C++ for Xbox 360 (PowerPC)
 | Image tag | Platform | Entrypoint | Runtime | Aliases | Pinned source | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | `rebrew/msvc-ppc:14.00.2110-x360` | x360 | `cl` | wine, wibo via `REBREW_RUNNER=wibo` | `msvc_ppc_14.00.2110` | `compilers_20251015.zip` `491cb62317c7` @ `0884197d3e4a` | unpacked from `zip-subpath:X360/14.00.2110` |
+| `rebrew/msvc-ppc:14.00.4609-x360` | x360 | `cl` | wine, wibo via `REBREW_RUNNER=wibo` | none | `cl.exe` `cf4d42826ce4` | the archive.org item lacks three files the compiler loads: `1033/clui.dll` (messages) and `pgodb80.dll` come from 14.00.2110, `tlbref.dll` from 16.00.10224 |
+| `rebrew/msvc-ppc:16.00.10224-x360` | x360 | `cl` | wine, wibo via `REBREW_RUNNER=wibo` | none | `compilers_20260305.zip` `5aeceac95730` | unpacked from `zip-subpath:X360/16.00.10224.00` |
 | `rebrew/msvc-ppc:16.00.11886-x360` | x360 | `cl` | wine, wibo via `REBREW_RUNNER=wibo` | `msvc_ppc_16.00.11886.00` | `compilers_20251015.zip` `491cb62317c7` @ `0884197d3e4a` | unpacked from `zip-subpath:X360/16.00.11886.00` |
 
 ## mwcc
@@ -576,6 +580,7 @@ SN Systems ProDG compilers (GameCube)
 | `rebrew/prodg:3.7-gc` | gc | `ngccc` | wine, wibo via `REBREW_RUNNER=wibo` | `prodg_37` | `compilers_20251015.zip` `491cb62317c7` @ `0884197d3e4a` | unpacked from `zip-subpath:ProDG/3.7` |
 | `rebrew/prodg:3.8.1-gc` | gc | `ngccc` | wine, wibo via `REBREW_RUNNER=wibo` | `prodg_381` | `compilers_20251015.zip` `491cb62317c7` @ `0884197d3e4a` | unpacked from `zip-subpath:ProDG/3.8.1` |
 | `rebrew/prodg:3.9.3-gc` | gc | `ngccc` | wine, wibo via `REBREW_RUNNER=wibo` | `prodg_393` | `compilers_20251015.zip` `491cb62317c7` @ `0884197d3e4a` | unpacked from `zip-subpath:ProDG/3.9.3` |
+| `rebrew/prodg:3.9.3p-gc` | gc | `ngccc` | wine, wibo via `REBREW_RUNNER=wibo` | none | `compilers_20261205.zip` `a48a489de656` | unpacked from `zip-subpath:ProDG/3.9.3p`; a community patch of 3.9.3, not an SN Systems release: `cc1` and `cc1plus` each differ in three bytes from the 3.9.3 in the same archive |
 
 ## ps2dev
 

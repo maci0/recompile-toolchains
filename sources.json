@@ -27889,5 +27889,511 @@
       "title": "rebrew VBCC 0.9h patch 2 for Amiga m68k",
       "description": "Commit-pinned VBCC VASM VLINK build with retained original archives and Amiga m68k target"
     }
+  },
+  "msvc-2.1": {
+    "family": "msvc",
+    "host_dir": "msvc/2.1-win32",
+    "flags_style": "msvc",
+    "arg_style": "msvc",
+    "obj_ext": ".obj",
+    "tool_root": "/opt/msvc2.1/bin",
+    "url": "https://github.com/archaic-toolchains/msvc210/releases/download/2026-12-23/msvc210-58f5f59610a4.tar.gz",
+    "sha256": "fcfff742e2409c15b4cc031fff2076fce5f7913a3ff3d16306f42d593a793070",
+    "commit": "58f5f59610a436d1d9be0cceea33ac3360f6a128",
+    "recipe": {
+      "base": "base",
+      "apt": [],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/msvc210.tar.gz"
+        }
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/msvc2.1"
+          ]
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/msvc210.tar.gz",
+          "into": "/opt/msvc2.1",
+          "strip": 1
+        },
+        {
+          "op": "rm",
+          "cmd": "rm /tmp/msvc210.tar.gz"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/msvc2.1/bin/cl.exe"
+        }
+      ],
+      "env": {},
+      "root": "msvc2.1",
+      "title": "rebrew MSVC 2.1 (win32, wine)",
+      "description": "MSVC 2.1 (win32, wine) toolchain image",
+      "entrypoint": "cl",
+      "binary": "bin/cl.exe",
+      "runner": "wine",
+      "wrapper": {
+        "shape": "passthrough",
+        "validate_source": true,
+        "argv": []
+      }
+    },
+    "notes": [
+      "Visual C++ 2.2 (`archaic-msvc/msvc220`) carries the same `cl`, `c1`, `c1xx`, `c2` and `link`"
+    ]
+  },
+  "msvc-ppc-16.00.10224": {
+    "family": "msvc-ppc",
+    "host_dir": "msvc-ppc/16.00.10224-x360",
+    "flags_style": "msvc",
+    "arg_style": "msvc",
+    "obj_ext": ".obj",
+    "bits": 32,
+    "url": "https://github.com/archaic-toolchains/decompdev-compilers/releases/download/2026-12-23/compilers_20260305.zip",
+    "sha256": "5aeceac95730b4dd5972cd59ace037e3c929eee5a0f01c672a4a68f0fc195c33",
+    "commit": "",
+    "notes": [
+      "unpacked from `zip-subpath:X360/16.00.10224.00`"
+    ],
+    "recipe": {
+      "base": "base",
+      "apt": [
+        "unzip"
+      ],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/compilers.zip"
+        }
+      ],
+      "steps": [
+        {
+          "op": "rm",
+          "cmd": "rm -rf /var/lib/apt/lists/*"
+        },
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/msvc-ppc-16.00.10224"
+          ]
+        },
+        {
+          "op": "script",
+          "run": "unzip -q /tmp/compilers.zip 'X360/16.00.10224.00/*' -d /tmp/x360"
+        },
+        {
+          "op": "cp",
+          "flags": "-a",
+          "from": "/tmp/x360/X360/16.00.10224.00/.",
+          "into": "/opt/msvc-ppc-16.00.10224/"
+        },
+        {
+          "op": "rm",
+          "cmd": "rm -rf /tmp/x360 /tmp/compilers.zip"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/msvc-ppc-16.00.10224/cl.exe"
+        }
+      ],
+      "env": {},
+      "root": "msvc-ppc-16.00.10224",
+      "title": "rebrew MSVC PPC 16.00.10224 (Xbox 360)",
+      "description": "MSVC for Xbox 360 (PowerPC, 16.00.10224.00, PE/x86_32) toolchain image",
+      "entrypoint": "cl",
+      "binary": "cl.exe",
+      "runner": "wine",
+      "wrapper": {
+        "shape": "passthrough",
+        "validate_source": true,
+        "argv": []
+      }
+    }
+  },
+  "msvc-ppc-14.00.4609": {
+    "family": "msvc-ppc",
+    "host_dir": "msvc-ppc/14.00.4609-x360",
+    "flags_style": "msvc",
+    "arg_style": "msvc",
+    "obj_ext": ".obj",
+    "bits": 32,
+    "url": "https://github.com/archaic-toolchains/xbox360-msvc-4609/releases/download/2026-12-23/cl.exe",
+    "sha256": "cf4d42826ce437f8d32dfec158383b82cfba99b1bbe37c7ef18f9c909dea593e",
+    "commit": "",
+    "notes": [
+      "the archive.org item lacks three files the compiler loads: `1033/clui.dll` (messages) and `pgodb80.dll` come from 14.00.2110, `tlbref.dll` from 16.00.10224"
+    ],
+    "recipe": {
+      "base": "base",
+      "apt": [
+        "unzip"
+      ],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/opt/msvc-ppc-14.00.4609/cl.exe"
+        },
+        {
+          "pin": "extra0",
+          "as": "/opt/msvc-ppc-14.00.4609/c1.dll"
+        },
+        {
+          "pin": "extra1",
+          "as": "/opt/msvc-ppc-14.00.4609/c1xx.dll"
+        },
+        {
+          "pin": "extra2",
+          "as": "/opt/msvc-ppc-14.00.4609/c2.dll"
+        },
+        {
+          "pin": "extra3",
+          "as": "/opt/msvc-ppc-14.00.4609/link.exe"
+        },
+        {
+          "pin": "extra4",
+          "as": "/opt/msvc-ppc-14.00.4609/msdisXXX.dll"
+        },
+        {
+          "pin": "extra5",
+          "as": "/opt/msvc-ppc-14.00.4609/msobj71.dll"
+        },
+        {
+          "pin": "extra6",
+          "as": "/opt/msvc-ppc-14.00.4609/msobj80.dll"
+        },
+        {
+          "pin": "extra7",
+          "as": "/opt/msvc-ppc-14.00.4609/mspdb80.dll"
+        },
+        {
+          "pin": "extra8",
+          "as": "/tmp/compilers.zip"
+        }
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/msvc-ppc-14.00.4609"
+          ]
+        },
+        {
+          "op": "rm",
+          "cmd": "rm -rf /var/lib/apt/lists/*"
+        },
+        {
+          "op": "script",
+          "run": "unzip -q /tmp/compilers.zip 'X360/14.00.2110/1033/clui.dll' X360/14.00.2110/pgodb80.dll X360/16.00.10224.00/tlbref.dll -d /tmp/x360"
+        },
+        {
+          "op": "cp",
+          "flags": "-a",
+          "from": [
+            "/tmp/x360/X360/14.00.2110/1033",
+            "/tmp/x360/X360/14.00.2110/pgodb80.dll",
+            "/tmp/x360/X360/16.00.10224.00/tlbref.dll"
+          ],
+          "into": "/opt/msvc-ppc-14.00.4609/"
+        },
+        {
+          "op": "rm",
+          "cmd": "rm -rf /tmp/x360 /tmp/compilers.zip"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/msvc-ppc-14.00.4609/c1xx.dll /opt/msvc-ppc-14.00.4609/1033/clui.dll"
+        }
+      ],
+      "env": {},
+      "root": "msvc-ppc-14.00.4609",
+      "title": "rebrew MSVC PPC 14.00.4609 (Xbox 360)",
+      "description": "MSVC for Xbox 360 (PowerPC, 14.00.4609.00, PE/x86_32) toolchain image",
+      "entrypoint": "cl",
+      "binary": "cl.exe",
+      "runner": "wine",
+      "wrapper": {
+        "shape": "passthrough",
+        "validate_source": true,
+        "argv": []
+      }
+    },
+    "extra_pins": [
+      {
+        "url": "https://github.com/archaic-toolchains/xbox360-msvc-4609/releases/download/2026-12-23/c1.dll",
+        "sha256": "5c29833e8eca4efb7aadd1eec43c985726a02830cd4f38ef1de40919c2a5351d"
+      },
+      {
+        "url": "https://github.com/archaic-toolchains/xbox360-msvc-4609/releases/download/2026-12-23/c1xx.dll",
+        "sha256": "4c79db3451c560179f2d13165ec28d8d0f33c122544b0a47ea0c2261047a9c95"
+      },
+      {
+        "url": "https://github.com/archaic-toolchains/xbox360-msvc-4609/releases/download/2026-12-23/c2.dll",
+        "sha256": "6a94829f1734e144842dd7ba394279b542f38d976b5e41d063e854d219235d08"
+      },
+      {
+        "url": "https://github.com/archaic-toolchains/xbox360-msvc-4609/releases/download/2026-12-23/link.exe",
+        "sha256": "5b7c8579d44a1c5252c7d50dde6bb2223d13af5600792826149ad3de2e4e393d"
+      },
+      {
+        "url": "https://github.com/archaic-toolchains/xbox360-msvc-4609/releases/download/2026-12-23/msdisXXX.dll",
+        "sha256": "b328a5206e15cf0a1a9c97d2c6d6093dc569de4f680ac392ac064be690d6e530"
+      },
+      {
+        "url": "https://github.com/archaic-toolchains/xbox360-msvc-4609/releases/download/2026-12-23/msobj71.dll",
+        "sha256": "19ce191c44e783e70c762ef13c1e918fc07745c8f64fcfc7b217e73ef667c168"
+      },
+      {
+        "url": "https://github.com/archaic-toolchains/xbox360-msvc-4609/releases/download/2026-12-23/msobj80.dll",
+        "sha256": "1a329cca3dfa74edbdb9468eb2778b95af65706ac725b96fc10d69c6b012924e"
+      },
+      {
+        "url": "https://github.com/archaic-toolchains/xbox360-msvc-4609/releases/download/2026-12-23/mspdb80.dll",
+        "sha256": "2723595828ef4900fcddfcda5c6b0fa2f46940467bc587b48b2d425febc3f631"
+      },
+      {
+        "url": "https://github.com/archaic-toolchains/decompdev-compilers/releases/download/2026-12-23/compilers_20260305.zip",
+        "sha256": "5aeceac95730b4dd5972cd59ace037e3c929eee5a0f01c672a4a68f0fc195c33"
+      }
+    ]
+  },
+  "prodg-3.9.3p": {
+    "family": "prodg",
+    "host_dir": "prodg/3.9.3p-gc",
+    "flags_style": "posix",
+    "arg_style": "posix",
+    "obj_ext": ".o",
+    "bits": 32,
+    "url": "https://github.com/archaic-toolchains/dbalatoni13-compilers/releases/download/2026-12-23/compilers_20261205.zip",
+    "sha256": "a48a489de656b693913c917db20a247a1135325df1046ad8d591872d9436725f",
+    "commit": "",
+    "notes": [
+      "unpacked from `zip-subpath:ProDG/3.9.3p`",
+      "a community patch of 3.9.3, not an SN Systems release: `cc1` and `cc1plus` each differ in three bytes from the 3.9.3 in the same archive"
+    ],
+    "recipe": {
+      "base": "base",
+      "apt": [
+        "unzip"
+      ],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/compilers.zip"
+        }
+      ],
+      "steps": [
+        {
+          "op": "rm",
+          "cmd": "rm -rf /var/lib/apt/lists/*"
+        },
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/prodg-3.9.3p"
+          ]
+        },
+        {
+          "op": "script",
+          "run": "unzip -q /tmp/compilers.zip 'ProDG/3.9.3p/*' -d /tmp/prodg"
+        },
+        {
+          "op": "cp",
+          "flags": "-a",
+          "from": "/tmp/prodg/ProDG/3.9.3p/.",
+          "into": "/opt/prodg-3.9.3p/"
+        },
+        {
+          "op": "rm",
+          "cmd": "rm -rf /tmp/prodg /tmp/compilers.zip"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/prodg-3.9.3p/ngccc.exe"
+        }
+      ],
+      "env": {
+        "SN_NGC_PATH": "'Z:\\\\opt\\\\prodg-3.9.3p'"
+      },
+      "root": "prodg-3.9.3p",
+      "title": "rebrew ProDG 3.9.3p (GameCube)",
+      "description": "ProDG 3.9.3 patched by dbalatoni13 (GameCube, PE/x86_32) toolchain image",
+      "entrypoint": "ngccc",
+      "binary": "ngccc.exe",
+      "runner": "wine",
+      "wrapper": {
+        "shape": "passthrough",
+        "validate_source": false,
+        "argv": []
+      }
+    }
+  },
+  "gcc-2.91.60-psx": {
+    "family": "gcc",
+    "host_dir": "gcc/2.91.60-psx-ps1",
+    "flags_style": "posix",
+    "arg_style": "posix",
+    "obj_ext": ".o",
+    "bits": 32,
+    "url": "https://gcc.gnu.org/pub/gcc/old-releases/egcs/egcs-1.1.1.tar.bz2",
+    "sha256": "9279ea878ec3b57b5dc3a51c2b0ddcfaedf0aaaa88750a526fa1a6f63ab419e0",
+    "commit": "",
+    "recipe": {
+      "base": "base",
+      "apt": [
+        "binutils-mipsel-linux-gnu",
+        "bzip2",
+        "gcc",
+        "gcc-multilib",
+        "make",
+        "patch"
+      ],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/egcs.tar.bz2"
+        },
+        {
+          "pin": "extra0",
+          "as": "/tmp/old-gcc.tar.gz"
+        }
+      ],
+      "steps": [
+        {
+          "op": "rm",
+          "cmd": "rm -rf /var/lib/apt/lists/*"
+        },
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/gcc-2.91.60-psx",
+            "/opt/cross/bin",
+            "/opt/cross/lib/gcc-lib/mips-sony-psx/egcs-2.91.60",
+            "/tmp/egcs",
+            "/tmp/old-gcc"
+          ]
+        },
+        {
+          "op": "tar",
+          "compression": "bz2",
+          "from": "/tmp/egcs.tar.bz2",
+          "into": "/tmp/egcs",
+          "strip": 1
+        },
+        {
+          "op": "tar",
+          "compression": "gz",
+          "from": "/tmp/old-gcc.tar.gz",
+          "into": "/tmp/old-gcc",
+          "strip": 1
+        },
+        {
+          "op": "script",
+          "run": "cd /tmp/egcs"
+        },
+        {
+          "op": "script",
+          "run": "sed -i 's/include <varargs.h>/include <stdarg.h>/g' */*.c"
+        },
+        {
+          "op": "script",
+          "run": "patch -u gcc/obstack.h -i /tmp/old-gcc/patches/obstack-2.91.60.h.patch"
+        },
+        {
+          "op": "script",
+          "run": "patch -u gcc/config/mips/mips.h -i /tmp/old-gcc/patches/mips.patch"
+        },
+        {
+          "op": "script",
+          "run": "patch -su -p1 -i /tmp/old-gcc/patches/psx-2.91.patch"
+        },
+        {
+          "op": "script",
+          "run": "(cd libiberty && ./configure --target=mips-sony-psx --prefix=/opt/cross --with-endian-little --with-gnu-as --disable-gprof --disable-gdb --disable-werror --host=i386-pc-linux --build=i386-pc-linux)"
+        },
+        {
+          "op": "script",
+          "run": "(cd gcc && ./configure --target=mips-sony-psx --prefix=/opt/cross --with-endian-little --with-gnu-as --disable-gprof --disable-gdb --disable-werror --host=i386-pc-linux --build=i386-pc-linux)"
+        },
+        {
+          "op": "script",
+          "run": "make -C libiberty CFLAGS=\"-std=gnu89 -m32 -static\""
+        },
+        {
+          "op": "script",
+          "run": "make -C gcc cpp cc1 xgcc cc1plus g++ CFLAGS=\"-std=gnu89 -m32 -static\""
+        },
+        {
+          "op": "script",
+          "run": "gcc/cc1 -quiet -O2 /tmp/old-gcc/tests/little_endian.c -o /tmp/egcs/little_endian.s"
+        },
+        {
+          "op": "script",
+          "run": "grep -E 'lbu\\s\\$2,0\\(\\$4\\)' /tmp/egcs/little_endian.s"
+        },
+        {
+          "op": "script",
+          "run": "cp gcc/cc1 gcc/cc1plus gcc/cpp gcc/g++ /opt/gcc-2.91.60-psx/"
+        },
+        {
+          "op": "script",
+          "run": "cp gcc/xgcc /opt/gcc-2.91.60-psx/gcc"
+        },
+        {
+          "op": "script",
+          "run": "cp /opt/gcc-2.91.60-psx/cc1 /opt/gcc-2.91.60-psx/cc1plus /opt/gcc-2.91.60-psx/cpp /opt/cross/lib/gcc-lib/mips-sony-psx/egcs-2.91.60/"
+        },
+        {
+          "op": "script",
+          "run": "cp /opt/gcc-2.91.60-psx/gcc /opt/gcc-2.91.60-psx/g++ /opt/cross/bin/"
+        },
+        {
+          "op": "link",
+          "target": "/usr/bin/mipsel-linux-gnu-as",
+          "name": "/opt/cross/lib/gcc-lib/mips-sony-psx/egcs-2.91.60/as"
+        },
+        {
+          "op": "link",
+          "target": "/usr/bin/mipsel-linux-gnu-ld",
+          "name": "/opt/cross/lib/gcc-lib/mips-sony-psx/egcs-2.91.60/ld"
+        },
+        {
+          "op": "script",
+          "run": "cd /"
+        },
+        {
+          "op": "rm",
+          "cmd": "rm -rf /tmp/egcs /tmp/old-gcc /tmp/egcs.tar.bz2 /tmp/old-gcc.tar.gz"
+        },
+        {
+          "op": "check_run",
+          "cmd": "/opt/cross/bin/gcc --version"
+        }
+      ],
+      "env": {},
+      "root": "gcc-2.91.60-psx",
+      "title": "rebrew GCC 2.91.60-psx (PS1)",
+      "description": "GCC 2.91.60-psx (egcs 1.1.1 with decompals/old-gcc's psx patches, built from source) toolchain image",
+      "entrypoint": "gcc",
+      "binary": "/opt/cross/bin/gcc",
+      "runner": "exec",
+      "wrapper": {
+        "shape": "passthrough",
+        "validate_source": false,
+        "argv": []
+      }
+    },
+    "extra_pins": [
+      {
+        "url": "https://codeload.github.com/decompals/old-gcc/tar.gz/cf70ec58bce58128732062bc9930045c82904cbb",
+        "sha256": "94a2522a7ec72024040ca30f75e847240f1bae1aca18bfcc1e87ead882a086fb"
+      }
+    ]
   }
 }

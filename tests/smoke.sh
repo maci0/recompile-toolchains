@@ -180,6 +180,11 @@ run_case() {
     fi
     # Identify the target as well as checking that the compiler emitted bytes.
     kind="$(file -b "$artifact")"
+    # file(1) reports "data" for Xbox 360 COFF, machine 0x1f2 (big-endian PowerPC).
+    case "$(od -An -tx2 --endian=little -N2 "$artifact")" in
+        *01f2) kind="PowerPC big-endian COFF object" ;;
+        *) ;;
+    esac
     if [ -n "$expect" ] && ! printf '%s' "$kind" | grep -q "$expect"; then
         echo "FAIL $profile: object is '$kind' (wanted $expect)" >&2
         fail=$((fail + 1))
@@ -418,6 +423,7 @@ if [ "$#" -gt 0 ]; then
             *-maspsx-4ffa8b5) run_case "$profile" '-c t.c -o t.o' t.o 'MIPS' ;;
             psyq-4.6|psyq-*-daze-0.3.0) run_case "$profile" '-c t.c -o t.o' t.o 'MIPS' ;;
             saturn-*-daze-0.3.0) run_case "$profile" '-c t.c -o t.o' t.o 'Renesas SH' ;;
+            msvc-ppc-*) run_case "$profile" '/c t.c' t.obj 'PowerPC' ;;
             mwcc-4.1-51213p1) run_case "$profile" '-c t.c -o t.o' t.o 'PowerPC' ;;
             saturn-cygnus-2.7-96Q3-native|shc-5.0r32-sh2)
                 run_case "$profile" '-c t.c -o t.o' t.o 'Renesas SH' ;;

@@ -330,6 +330,29 @@ SOURCES: dict[str, tuple[str, str]] = {
         ),
         "proprietary",
     ),
+    "github.com/archaic-toolchains/dbalatoni13-compilers": (
+        (
+            "our copy of a dated `dbalatoni13/compilers` GameCube/Wii/PS2 bundle; pinned for "
+            "`ProDG/3.9.3p`, a community patch of SN Systems ProDG 3.9.3"
+        ),
+        "proprietary",
+    ),
+    "github.com/archaic-toolchains/xbox360-msvc-4609": (
+        (
+            "our copies of the nine Xbox 360 compiler 14.00.4609 files in the archive.org item "
+            "`compiler-msvc-ppc-14.00.4609-xbox360`; the uploader names the source only as a "
+            "public community compiler bundle"
+        ),
+        "proprietary",
+    ),
+    "github.com/archaic-toolchains/msvc210": (
+        "our copy of `archaic-msvc/msvc210` at commit 58f5f596: Visual C++ 2.1",
+        "proprietary",
+    ),
+    "gcc.gnu.org/pub/gcc/old-releases/egcs": (
+        "EGCS release tarballs, compiled inside the image",
+        "GPL",
+    ),
     "github.com/decompals": (
         (
             "decompals rebuilds: `ido-static-recomp` (IDO for Linux), `old-gcc` "

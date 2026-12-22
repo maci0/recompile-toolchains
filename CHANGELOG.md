@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.23.1] - 2026-12-22
+
+- Turbo C 1.0, Turbo C++ 1.0, Microsoft C 3.0 through 5.0 and QuickC 1.0, 2.0 and 2.51 fetch `davidly/dos_compilers` at `a588b7bb1ef9` (was `8742e639c09d`). Upstream changed its `m` and `mf` benchmark scripts in those directories; the 1,191 other files are byte-identical.
+
 ## [1.23.0] - 2026-12-17
 
 - CI installs uv 0.13.15 through setup-uv v10.4.2; the lint group moves to ruff 0.17.7 and ty 1.4.0.

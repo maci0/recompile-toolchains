@@ -13,11 +13,11 @@ LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolch
       org.opencontainers.image.description="Microsoft QuickC 2.51 16-bit DOS compiler image"
 
 RUN curl -fsSL --retry 3 --retry-all-errors -o /tmp/dos-compilers.tar.gz \
-        "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930" \
-    && echo "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914  /tmp/dos-compilers.tar.gz" | sha256sum -c -
+        "https://codeload.github.com/davidly/dos_compilers/tar.gz/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad" \
+    && echo "b1f174bceb1d7cd59d03363c937979c53a77edf13b0799c3989464870feb70a7  /tmp/dos-compilers.tar.gz" | sha256sum -c -
 
 RUN mkdir -p /opt/quickc-2.51 \
-    && tar xzf /tmp/dos-compilers.tar.gz --no-same-owner --strip-components=2 -C /opt/quickc-2.51 'dos_compilers-8742e639c09da93f002437246f2a30a29948a930/Microsoft QuickC v251' \
+    && tar xzf /tmp/dos-compilers.tar.gz --no-same-owner --strip-components=2 -C /opt/quickc-2.51 'dos_compilers-a588b7bb1ef96a1fedcf741c95c8c262c888d3ad/Microsoft QuickC v251' \
     && rm /tmp/dos-compilers.tar.gz \
     && ls /opt/quickc-2.51/BIN/QCL.EXE
 

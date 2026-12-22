@@ -1375,9 +1375,9 @@
     "arg_style": "dos",
     "obj_ext": ".obj",
     "bits": 16,
-    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
-    "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
-    "commit": "8742e639c09da93f002437246f2a30a29948a930",
+    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
+    "sha256": "b1f174bceb1d7cd59d03363c937979c53a77edf13b0799c3989464870feb70a7",
+    "commit": "a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
     "recipe": {
       "base": "base",
       "apt": [],
@@ -1401,7 +1401,7 @@
           "into": "/opt/borland-1.0",
           "strip": 2,
           "members": [
-            "'dos_compilers-8742e639c09da93f002437246f2a30a29948a930/Borland Turbo C v1'"
+            "'dos_compilers-a588b7bb1ef96a1fedcf741c95c8c262c888d3ad/Borland Turbo C v1'"
           ]
         },
         {
@@ -1437,9 +1437,9 @@
     "arg_style": "dos",
     "obj_ext": ".obj",
     "bits": 16,
-    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
-    "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
-    "commit": "8742e639c09da93f002437246f2a30a29948a930",
+    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
+    "sha256": "b1f174bceb1d7cd59d03363c937979c53a77edf13b0799c3989464870feb70a7",
+    "commit": "a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
     "recipe": {
       "base": "base",
       "apt": [],
@@ -1463,7 +1463,7 @@
           "into": "/opt/borland-tcpp-1.0",
           "strip": 2,
           "members": [
-            "'dos_compilers-8742e639c09da93f002437246f2a30a29948a930/Borland Turbo C++ v1'"
+            "'dos_compilers-a588b7bb1ef96a1fedcf741c95c8c262c888d3ad/Borland Turbo C++ v1'"
           ]
         },
         {
@@ -8989,9 +8989,9 @@
     "arg_style": "dos",
     "obj_ext": ".obj",
     "bits": 16,
-    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
-    "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
-    "commit": "8742e639c09da93f002437246f2a30a29948a930",
+    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
+    "sha256": "b1f174bceb1d7cd59d03363c937979c53a77edf13b0799c3989464870feb70a7",
+    "commit": "a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
     "recipe": {
       "base": "base",
       "apt": [],
@@ -9015,7 +9015,7 @@
           "into": "/opt/msc-3.0",
           "strip": 2,
           "members": [
-            "'dos_compilers-8742e639c09da93f002437246f2a30a29948a930/Microsoft C v3'"
+            "'dos_compilers-a588b7bb1ef96a1fedcf741c95c8c262c888d3ad/Microsoft C v3'"
           ]
         },
         {
@@ -9051,9 +9051,9 @@
     "arg_style": "dos",
     "obj_ext": ".obj",
     "bits": 16,
-    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
-    "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
-    "commit": "8742e639c09da93f002437246f2a30a29948a930",
+    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
+    "sha256": "b1f174bceb1d7cd59d03363c937979c53a77edf13b0799c3989464870feb70a7",
+    "commit": "a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
     "recipe": {
       "base": "base",
       "apt": [],
@@ -9077,7 +9077,7 @@
           "into": "/opt/msc-4.0",
           "strip": 2,
           "members": [
-            "'dos_compilers-8742e639c09da93f002437246f2a30a29948a930/Microsoft C v4'"
+            "'dos_compilers-a588b7bb1ef96a1fedcf741c95c8c262c888d3ad/Microsoft C v4'"
           ]
         },
         {
@@ -9113,9 +9113,9 @@
     "arg_style": "dos",
     "obj_ext": ".obj",
     "bits": 16,
-    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
-    "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
-    "commit": "8742e639c09da93f002437246f2a30a29948a930",
+    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
+    "sha256": "b1f174bceb1d7cd59d03363c937979c53a77edf13b0799c3989464870feb70a7",
+    "commit": "a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
     "recipe": {
       "base": "base",
       "apt": [],
@@ -9139,7 +9139,7 @@
           "into": "/opt/msc-5.0",
           "strip": 2,
           "members": [
-            "'dos_compilers-8742e639c09da93f002437246f2a30a29948a930/Microsoft C v5'"
+            "'dos_compilers-a588b7bb1ef96a1fedcf741c95c8c262c888d3ad/Microsoft C v5'"
           ]
         },
         {
@@ -27029,9 +27029,9 @@
     "arg_style": "dos",
     "obj_ext": ".obj",
     "bits": 16,
-    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
-    "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
-    "commit": "8742e639c09da93f002437246f2a30a29948a930",
+    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
+    "sha256": "b1f174bceb1d7cd59d03363c937979c53a77edf13b0799c3989464870feb70a7",
+    "commit": "a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
     "recipe": {
       "base": "base",
       "apt": [],
@@ -27055,7 +27055,7 @@
           "into": "/opt/quickc-1.0",
           "strip": 2,
           "members": [
-            "'dos_compilers-8742e639c09da93f002437246f2a30a29948a930/Microsoft QuickC v1'"
+            "'dos_compilers-a588b7bb1ef96a1fedcf741c95c8c262c888d3ad/Microsoft QuickC v1'"
           ]
         },
         {
@@ -27091,9 +27091,9 @@
     "arg_style": "dos",
     "obj_ext": ".obj",
     "bits": 16,
-    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
-    "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
-    "commit": "8742e639c09da93f002437246f2a30a29948a930",
+    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
+    "sha256": "b1f174bceb1d7cd59d03363c937979c53a77edf13b0799c3989464870feb70a7",
+    "commit": "a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
     "recipe": {
       "base": "base",
       "apt": [],
@@ -27117,7 +27117,7 @@
           "into": "/opt/quickc-2.0",
           "strip": 2,
           "members": [
-            "'dos_compilers-8742e639c09da93f002437246f2a30a29948a930/Microsoft QuickC v2'"
+            "'dos_compilers-a588b7bb1ef96a1fedcf741c95c8c262c888d3ad/Microsoft QuickC v2'"
           ]
         },
         {
@@ -27153,9 +27153,9 @@
     "arg_style": "dos",
     "obj_ext": ".obj",
     "bits": 16,
-    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
-    "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
-    "commit": "8742e639c09da93f002437246f2a30a29948a930",
+    "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
+    "sha256": "b1f174bceb1d7cd59d03363c937979c53a77edf13b0799c3989464870feb70a7",
+    "commit": "a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
     "recipe": {
       "base": "base",
       "apt": [],
@@ -27179,7 +27179,7 @@
           "into": "/opt/quickc-2.51",
           "strip": 2,
           "members": [
-            "'dos_compilers-8742e639c09da93f002437246f2a30a29948a930/Microsoft QuickC v251'"
+            "'dos_compilers-a588b7bb1ef96a1fedcf741c95c8c262c888d3ad/Microsoft QuickC v251'"
           ]
         },
         {

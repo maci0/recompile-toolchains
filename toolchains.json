@@ -596,9 +596,9 @@
       },
       "aliases": [],
       "source": {
-        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
-        "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
-        "commit": "8742e639c09da93f002437246f2a30a29948a930"
+        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
+        "sha256": "b1f174bceb1d7cd59d03363c937979c53a77edf13b0799c3989464870feb70a7",
+        "commit": "a588b7bb1ef96a1fedcf741c95c8c262c888d3ad"
       },
       "consumer": {
         "flags_style": "posix",
@@ -808,9 +808,9 @@
       },
       "aliases": [],
       "source": {
-        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
-        "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
-        "commit": "8742e639c09da93f002437246f2a30a29948a930"
+        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
+        "sha256": "b1f174bceb1d7cd59d03363c937979c53a77edf13b0799c3989464870feb70a7",
+        "commit": "a588b7bb1ef96a1fedcf741c95c8c262c888d3ad"
       },
       "consumer": {
         "flags_style": "posix",
@@ -4119,9 +4119,9 @@
       },
       "aliases": [],
       "source": {
-        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
-        "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
-        "commit": "8742e639c09da93f002437246f2a30a29948a930"
+        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
+        "sha256": "b1f174bceb1d7cd59d03363c937979c53a77edf13b0799c3989464870feb70a7",
+        "commit": "a588b7bb1ef96a1fedcf741c95c8c262c888d3ad"
       },
       "consumer": {
         "flags_style": "msvc",
@@ -4145,9 +4145,9 @@
       },
       "aliases": [],
       "source": {
-        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
-        "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
-        "commit": "8742e639c09da93f002437246f2a30a29948a930"
+        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
+        "sha256": "b1f174bceb1d7cd59d03363c937979c53a77edf13b0799c3989464870feb70a7",
+        "commit": "a588b7bb1ef96a1fedcf741c95c8c262c888d3ad"
       },
       "consumer": {
         "flags_style": "msvc",
@@ -4171,9 +4171,9 @@
       },
       "aliases": [],
       "source": {
-        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
-        "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
-        "commit": "8742e639c09da93f002437246f2a30a29948a930"
+        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
+        "sha256": "b1f174bceb1d7cd59d03363c937979c53a77edf13b0799c3989464870feb70a7",
+        "commit": "a588b7bb1ef96a1fedcf741c95c8c262c888d3ad"
       },
       "consumer": {
         "flags_style": "msvc",
@@ -8411,9 +8411,9 @@
       },
       "aliases": [],
       "source": {
-        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
-        "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
-        "commit": "8742e639c09da93f002437246f2a30a29948a930"
+        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
+        "sha256": "b1f174bceb1d7cd59d03363c937979c53a77edf13b0799c3989464870feb70a7",
+        "commit": "a588b7bb1ef96a1fedcf741c95c8c262c888d3ad"
       },
       "consumer": {
         "flags_style": "msvc",
@@ -8437,9 +8437,9 @@
       },
       "aliases": [],
       "source": {
-        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
-        "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
-        "commit": "8742e639c09da93f002437246f2a30a29948a930"
+        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
+        "sha256": "b1f174bceb1d7cd59d03363c937979c53a77edf13b0799c3989464870feb70a7",
+        "commit": "a588b7bb1ef96a1fedcf741c95c8c262c888d3ad"
       },
       "consumer": {
         "flags_style": "msvc",
@@ -8489,9 +8489,9 @@
       },
       "aliases": [],
       "source": {
-        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/8742e639c09da93f002437246f2a30a29948a930",
-        "sha256": "76b27da2be16c2a7f9bb9715b88556f2dbc983e7ade5d012040efecd73642914",
-        "commit": "8742e639c09da93f002437246f2a30a29948a930"
+        "url": "https://codeload.github.com/davidly/dos_compilers/tar.gz/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad",
+        "sha256": "b1f174bceb1d7cd59d03363c937979c53a77edf13b0799c3989464870feb70a7",
+        "commit": "a588b7bb1ef96a1fedcf741c95c8c262c888d3ad"
       },
       "consumer": {
         "flags_style": "msvc",

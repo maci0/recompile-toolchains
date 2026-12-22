@@ -414,7 +414,7 @@ Notes on selected families follow. The generated
   3.5" floppy set (SZDD payloads decompressed).
 - **Turbo C 1.0, Turbo C++ 1.0, Microsoft C 3.0/4.0/5.0 and QuickC 1.0/2.0/2.51**:
   eight DOSBox profiles added in 1.20.0 from the pinned
-  [davidly/dos_compilers tree](https://github.com/davidly/dos_compilers/tree/8742e639c09da93f002437246f2a30a29948a930).
+  [davidly/dos_compilers tree](https://github.com/davidly/dos_compilers/tree/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad).
   Microsoft C 3.0 and 4.0 use K&R C for the compile smoke. The remaining
   requests are tracked in [issue #1](https://github.com/maci0/recompile-toolchains/issues/1).
 - **Turbo C 2.0/3.1, Delphi 1.0**: archive.org `turboc20`, `turboc3.1_202112`,

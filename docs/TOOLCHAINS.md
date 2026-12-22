@@ -122,7 +122,7 @@ Borland Turbo C/C++ (DOS and Win32)
 
 | Image tag | Platform | Entrypoint | Runtime | Aliases | Pinned source | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `rebrew/borland:1.0-msdos` | msdos | `tcc` | DOSBox | none | `dos_compilers` `76b27da2be16` @ `8742e639c09d` | none |
+| `rebrew/borland:1.0-msdos` | msdos | `tcc` | DOSBox | none | `dos_compilers` `b1f174bceb1d` @ `a588b7bb1ef9` | none |
 | `rebrew/borland:2.0-decompme-win16` | win16 | `bcc` | DOSBox | `bcc2.0` | `bcc2.0.tar.gz` `6a8bb50e1d39` @ `0884197d3e4a` | none |
 | `rebrew/borland:2.0-win16` | win16 | `tcc` | DOSBox | none | `tc20` `1abebda4eab0` @ `64b5ef09a7c1` | none |
 | `rebrew/borland:3.1-decompme-win16` | win16 | `bcc` | DOSBox | `bcc3.1` | `bcc3.1.tar.gz` `1fad5133fbe0` @ `0884197d3e4a` | none |
@@ -130,7 +130,7 @@ Borland Turbo C/C++ (DOS and Win32)
 | `rebrew/borland:5.0-win32` | win32 | `bcc` | wine, wibo via `REBREW_RUNNER=wibo` | none | `bcd50r1.iso` `f73d9ab93ecd` | Borland C++ Development Suite 5.0 R1 CD. Use Wine: the Wibo smoke compile segfaulted. https://github.com/archaic-toolchains/borland50 |
 | `rebrew/borland:5.5-win32` | win32 | `bcc` | wine, wibo via `REBREW_RUNNER=wibo` | none | `borlandc55` `647c93fb2513` @ `fcdcaf5bc41f` | none |
 | `rebrew/borland:5.6-win32` | win32 | `bcc` | wine, wibo via `REBREW_RUNNER=wibo` | none | `borland-cpp-ide-09bcecc81184.tar.gz` `8e5a93db9933` @ `09bcecc81184` | unpacked from `tar-subset` |
-| `rebrew/borland:tcpp-1.0-msdos` | msdos | `tcc` | DOSBox | none | `dos_compilers` `76b27da2be16` @ `8742e639c09d` | none |
+| `rebrew/borland:tcpp-1.0-msdos` | msdos | `tcc` | DOSBox | none | `dos_compilers` `b1f174bceb1d` @ `a588b7bb1ef9` | none |
 
 ## cc65
 
@@ -383,9 +383,9 @@ Microsoft C (16-bit DOS)
 
 | Image tag | Platform | Entrypoint | Runtime | Aliases | Pinned source | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `rebrew/msc:3.0-msdos` | msdos | `msc` | DOSBox | none | `dos_compilers` `76b27da2be16` @ `8742e639c09d` | none |
-| `rebrew/msc:4.0-msdos` | msdos | `msc` | DOSBox | none | `dos_compilers` `76b27da2be16` @ `8742e639c09d` | none |
-| `rebrew/msc:5.0-msdos` | msdos | `msc` | DOSBox | none | `dos_compilers` `76b27da2be16` @ `8742e639c09d` | none |
+| `rebrew/msc:3.0-msdos` | msdos | `msc` | DOSBox | none | `dos_compilers` `b1f174bceb1d` @ `a588b7bb1ef9` | none |
+| `rebrew/msc:4.0-msdos` | msdos | `msc` | DOSBox | none | `dos_compilers` `b1f174bceb1d` @ `a588b7bb1ef9` | none |
+| `rebrew/msc:5.0-msdos` | msdos | `msc` | DOSBox | none | `dos_compilers` `b1f174bceb1d` @ `a588b7bb1ef9` | none |
 | `rebrew/msc:5.1-msdos` | msdos | `mscl` | DOSBox | `msc5.1` | `msc-5.1.tar.gz` `97ca199c20ad` @ `0884197d3e4a` | none |
 | `rebrew/msc:6.0-msdos` | msdos | `msc60` | DOSBox | `msc600` | `msc600.tar.gz` `d918ee76b25f` @ `0884197d3e4a` | none |
 
@@ -637,10 +637,10 @@ Microsoft QuickC for DOS
 
 | Image tag | Platform | Entrypoint | Runtime | Aliases | Pinned source | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `rebrew/quickc:1.0-msdos` | msdos | `quickc` | DOSBox | none | `dos_compilers` `76b27da2be16` @ `8742e639c09d` | none |
-| `rebrew/quickc:2.0-msdos` | msdos | `quickc` | DOSBox | none | `dos_compilers` `76b27da2be16` @ `8742e639c09d` | none |
+| `rebrew/quickc:1.0-msdos` | msdos | `quickc` | DOSBox | none | `dos_compilers` `b1f174bceb1d` @ `a588b7bb1ef9` | none |
+| `rebrew/quickc:2.0-msdos` | msdos | `quickc` | DOSBox | none | `dos_compilers` `b1f174bceb1d` @ `a588b7bb1ef9` | none |
 | `rebrew/quickc:2.50-msdos` | msdos | `quickc` | DOSBox | none | `quickc-2.50-5.25-360k.7z` `922305575ba4` @ `0884197d3e4a` | Original eight floppy images retained under /opt/quickc-media; QBasic SZDD compression expanded with pinned libmspack example frontend and distribution libmspack |
-| `rebrew/quickc:2.51-msdos` | msdos | `quickc` | DOSBox | none | `dos_compilers` `76b27da2be16` @ `8742e639c09d` | none |
+| `rebrew/quickc:2.51-msdos` | msdos | `quickc` | DOSBox | none | `dos_compilers` `b1f174bceb1d` @ `a588b7bb1ef9` | none |
 
 ## retro68
 

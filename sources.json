@@ -20970,7 +20970,7 @@
     "arg_style": "watcom",
     "obj_ext": ".obj",
     "bits": 16,
-    "url": "https://dl-alt1.winworldpc.com/Watcom%20CPP%2010.5%20(ISO).7z",
+    "url": "https://github.com/archaic-toolchains/watcom1x/releases/download/10.5-cd/watcom-cpp-10.5-cd.7z",
     "sha256": "57a0d9ef63e51c9a9ee443664f54e46589019fc43b882997a290fef1076da677",
     "commit": "",
     "recipe": {
@@ -26745,7 +26745,7 @@
     "arg_style": "posix",
     "obj_ext": ".o",
     "bits": 16,
-    "url": "https://ppa.launchpadcontent.net/tkchia/build-ia16/ubuntu/pool/main/g/gcc-ia16-elf/gcc-ia16-elf_6.3.0-20260612.00-ppa260612104~noble_amd64.deb",
+    "url": "https://github.com/archaic-toolchains/ia16-gcc/releases/download/2026-06-12/gcc-ia16-elf_6.3.0-20260612.00-ppa260612104.noble_amd64.deb",
     "sha256": "4a23a16d38366398b9c540745ccc46537d152517f96a324cf69c3d71db67e62d",
     "commit": "",
     "extra_pins": [
@@ -26754,11 +26754,11 @@
         "sha256": "01112d3b45ac9ab04a750488caadb8c4855d99d95c7713c807dc34649c8c7c88"
       },
       {
-        "url": "https://ppa.launchpadcontent.net/tkchia/build-ia16/ubuntu/pool/main/libi/libi86-ia16-elf/libi86-ia16-elf_20260727-stage1gcc6.3.0-20260612.00-binutils2.39-20260423.22-ppa260727151~noble_amd64.deb",
+        "url": "https://github.com/archaic-toolchains/ia16-gcc/releases/download/2026-06-12/libi86-ia16-elf_20260727-stage1gcc6.3.0-20260612.00-binutils2.39-20260423.22-ppa260727151.noble_amd64.deb",
         "sha256": "233605e2175b8a30446f9acc6cef5b610d3c65b8ce091e7495269aa142b0d14c"
       },
       {
-        "url": "https://ppa.launchpadcontent.net/tkchia/build-ia16/ubuntu/pool/main/libn/libnewlib-ia16-elf/libnewlib-ia16-elf_2.4.0-20260316.15-stage1gcc6.3.0-20260612.00-binutils2.39-20260423.22-ppa260612104~noble_amd64.deb",
+        "url": "https://github.com/archaic-toolchains/ia16-gcc/releases/download/2026-06-12/libnewlib-ia16-elf_2.4.0-20260316.15-stage1gcc6.3.0-20260612.00-binutils2.39-20260423.22-ppa260612104.noble_amd64.deb",
         "sha256": "b6e88fbd5cd6cb40cebba748e6c39efb41f13b466ba71ebef77412bd2b81b0ba"
       }
     ],

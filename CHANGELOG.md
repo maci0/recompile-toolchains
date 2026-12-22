@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.23.2] - 2026-12-22
+
+- `ia16-gcc-6.3.0-20260612` and `watcom-10.5-win16` build again. The PPA dropped the GCC, libi86 and newlib packages and WinWorld's direct link to the Watcom 10.5 CD returns 404, so the four files download from our copies in `archaic-toolchains/ia16-gcc` (release `2026-06-12`) and `archaic-toolchains/watcom1x` (release `10.5-cd`), byte for byte, with unchanged sha256. The IA-16 binutils package stays on the PPA, which still serves it.
+
 ## [1.23.1] - 2026-12-22
 
 - Turbo C 1.0, Turbo C++ 1.0, Microsoft C 3.0 through 5.0 and QuickC 1.0, 2.0 and 2.51 fetch `davidly/dos_compilers` at `a588b7bb1ef9` (was `8742e639c09d`). Upstream changed its `m` and `mf` benchmark scripts in those directories; the 1,191 other files are byte-identical.

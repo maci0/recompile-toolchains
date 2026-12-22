@@ -312,7 +312,7 @@ GCC for segmented 16-bit x86
 
 | Image tag | Platform | Entrypoint | Runtime | Aliases | Pinned source | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `rebrew/ia16:6.3.0-20260612-msdos` | msdos | `cc` | native | none | `gcc-ia16-elf_6.3.0-20260612.00-ppa260612104~noble_amd64.deb` `4a23a16d3836` | Linux-hosted segmented 16-bit x86 GCC with exact binutils, newlib and libi86 packages |
+| `rebrew/ia16:6.3.0-20260612-msdos` | msdos | `cc` | native | none | `gcc-ia16-elf_6.3.0-20260612.00-ppa260612104.noble_amd64.deb` `4a23a16d3836` | Linux-hosted segmented 16-bit x86 GCC with exact binutils, newlib and libi86 packages |
 
 ## icc
 
@@ -708,7 +708,7 @@ Open Watcom C/C++ (32- and 16-bit)
 | `rebrew/watcom:10.0a-cxx-win32` | win32 | `wpp386` | wine, wibo via `REBREW_RUNNER=wibo` | `wpp10.0a` | `wcc10.0a.tar.gz` `920a9674d1b1` @ `0884197d3e4a` | the same build as `watcom-10.0a`, with a different front end or target flag |
 | `rebrew/watcom:10.0a-win32` | win32 | `wcc386` | wine, wibo via `REBREW_RUNNER=wibo` | `wcc10.0a` | `wcc10.0a.tar.gz` `920a9674d1b1` @ `0884197d3e4a` | none |
 | `rebrew/watcom:10.5-cxx-win32` | win32 | `wpp386` | wine, wibo via `REBREW_RUNNER=wibo` | `wpp10.5` | `wcc10.5.tar.gz` `70acc3b4b472` | the same build as `watcom-10.5`, with a different front end or target flag |
-| `rebrew/watcom:10.5-win16` | win16 | `wcc` | wibo (default), wine via `REBREW_RUNNER=wine` | none | `Watcom%20CPP%2010.5%20(ISO).7z` `57a0d9ef63e5` | Watcom C/C++ 10.5 CD from WinWorld (the 7z holds Watcom_C++_10.5.iso, sha256 e7d8275b71f05c782b69918365c770716bde8f56a08fcdc62fe23dc43d808b9b). Rebuilds holidaydecomp's holiuvbe.exe byte-identically with WLINK and CLIBL from this CD. |
+| `rebrew/watcom:10.5-win16` | win16 | `wcc` | wibo (default), wine via `REBREW_RUNNER=wine` | none | `watcom-cpp-10.5-cd.7z` `57a0d9ef63e5` | Watcom C/C++ 10.5 CD from WinWorld (the 7z holds Watcom_C++_10.5.iso, sha256 e7d8275b71f05c782b69918365c770716bde8f56a08fcdc62fe23dc43d808b9b). Rebuilds holidaydecomp's holiuvbe.exe byte-identically with WLINK and CLIBL from this CD. |
 | `rebrew/watcom:10.5-win32` | win32 | `wcc386` | wine, wibo via `REBREW_RUNNER=wibo` | `wcc10.5` | `wcc10.5.tar.gz` `70acc3b4b472` | none |
 | `rebrew/watcom:10.5a-cxx-win32` | win32 | `wpp386` | wine, wibo via `REBREW_RUNNER=wibo` | `wpp10.5a` | `wcc10.5a.tar.gz` `fd82fd36594f` | the same build as `watcom-10.5a`, with a different front end or target flag |
 | `rebrew/watcom:10.5a-win32` | win32 | `wcc386` | wine, wibo via `REBREW_RUNNER=wibo` | `wcc10.5a` | `wcc10.5a.tar.gz` `fd82fd36594f` | none |

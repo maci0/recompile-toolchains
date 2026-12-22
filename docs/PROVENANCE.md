@@ -36,16 +36,16 @@ listed here, so a new upstream cannot arrive undocumented.
 | `downloads.devkitpro.org/packages` | Versioned devkitPro split GCC, binutils, newlib, CRT and rule packages | GPL compiler/binutils; runtime exceptions and component terms | 3 |
 | `github.com/archaic-toolchains` | our own preservation repos: reconstructed 16-bit MSVC / Turbo C / Delphi trees, the MSVC 4.0 and service-pack repos, Borland C++ 5.5, and the original QuickC 2.50 floppy media | proprietary | 14 |
 | `github.com/archaic-toolchains/psyq` | our copies of `mkst/esa` `psyq-binaries` (the PSY-Q SDK releases: CCPSX/CC1PSX/ASPSX) and of `FoxdieTeam/psyq_sdk` at commit 91719fa5 (the PSY-Q 4.5 headers and libraries) | proprietary | 12 |
-| `github.com/archaic-toolchains/watcom1x` | our copy of `OmniBlade/decomp.me` release `wcc10.5`: the DOS-era Watcom C/C++ 10.5/10.5a/10.6/11.0 trees | proprietary | 8 |
+| `github.com/archaic-toolchains/watcom1x` | our copy of `OmniBlade/decomp.me` release `wcc10.5`: the DOS-era Watcom C/C++ 10.5/10.5a/10.6/11.0 trees, and WinWorld's archive of the 10.5 CD | proprietary | 9 |
 | `github.com/davidly/dos_compilers` | DOS compiler installations preserved by davidly/dos_compilers | mixed: proprietary compilers and repository scripts | 8 |
 | `github.com/archaic-toolchains/sn64` | our copy of the `marijnvdwerf/sn64` release assets (the 2.8.1 cc1n64 / cc1pln64 / asn64) | proprietary | 3 |
 | `github.com/archaic-toolchains/irix-ido` | our copy of `LLONSIT/qemu-irix-helpers` at commit d577d165: the original IRIX IDO / MIPSpro trees, each with the static qemu-irix user-mode emulator | mixed: GPL emulator, proprietary IRIX binaries | 5 |
 | `downloads.sourceforge.net/project/sdcc` | SDCC versioned native Linux release | GPL-2.0-or-later compiler; runtime exception and component terms | 4 |
 | `github.com/ChrisNonyminus` | `ChrisNonyminus/powerpc-darwin-cross`: Apple cc1/cc1plus cross builds (powerpc-apple-darwin) | GPL (Apple GCC sources) | 4 |
 | `github.com/open-watcom` | Open Watcom v2 release snapshots | Sybase Open Watcom licence | 4 |
-| `ppa.launchpadcontent.net/tkchia/build-ia16` | IA-16 GCC, binutils, newlib and libi86 packages from the PPA pool, which drops superseded builds; no dated mirror holds them yet | GPL compiler/binutils; runtime exceptions and component terms | 1 |
 | `releases.llvm.org` | LLVM's own release host, for the prebuilt clang tarballs that the 3.9.1/4.0.1/8.0.0/9.0.0 GitHub releases do not carry | Apache-2.0 with LLVM exception | 4 |
 | `ftp.gnu.org` | GNU GCC release tarballs, compiled inside the image | GPL | 3 |
+| `github.com/archaic-toolchains/ia16-gcc` | our copy of the IA-16 GCC, newlib and libi86 packages the `tkchia/build-ia16` PPA dropped | GPL compiler; runtime exceptions and component terms | 1 |
 | `github.com/llvm` | LLVM/Clang GitHub release assets | Apache-2.0 with LLVM exception | 3 |
 | `github.com/pret` | `pret/agbcc`: the GBA compiler rebuild | GPL | 3 |
 | `snapshot.debian.org/archive/debian` | Debian's snapshot archive: the pinned `libtinfo5` runtime package the prebuilt clang trees link against, from a dated snapshot that keeps serving it after the live pool deletes it | MIT-style (ncurses); the .deb is taken unmodified | 3 |
@@ -70,7 +70,6 @@ listed here, so a new upstream cannot arrive undocumented.
 | `codeload.github.com/davidgiven/ack` | Commit-pinned Amsterdam Compiler Kit source | BSD and component terms retained | 1 |
 | `codeload.github.com/erique/vbcc_vasm_vlink` | Commit-pinned mirror retaining original VBCC/VASM/VLINK source and Amiga target archives | VBCC/VASM/VLINK component terms, including commercial-use and redistribution restrictions | 1 |
 | `codeload.github.com/kyz/libmspack` | Pinned SZDD/QBasic decompression frontend source | LGPL-2.1 and component terms | 1 |
-| `dl-alt1.winworldpc.com` | WinWorld's abandonware mirror: the Watcom C/C++ 10.5 CD as a 7z of the ISO | proprietary | 1 |
 | `gist.githubusercontent.com/masonc15` | Revision-pinned rof2elf.py fork with Saturn SH-2 0xff section padding support | No licence declared in the gist; fork of the existing Mc-muffin converter | 1 |
 | `github.com/AngheloAlf` | `AngheloAlf/egcs_1.1.2-4`: the N64 EGCS tree (mips-linux-gcc driver) | GPL | 1 |
 | `github.com/OmniBlade` | `OmniBlade/decomp.me` preservation releases: the DOS-era Watcom C/C++ 10.5/10.5a/10.6/11.0 trees (and the `msvcwin9x` repacks) | proprietary | 1 |
@@ -88,6 +87,7 @@ listed here, so a new upstream cannot arrive undocumented.
 | `github.com/notyourav` | `notyourav/agbcc`: the agbcc C++ frontend fork | GPL | 1 |
 | `github.com/pspdev/pspdev` | Dated PSP homebrew SDK bundle | GPL compiler and binutils; SDK and library component terms | 1 |
 | `github.com/z88dk/z88dk` | z88dk v2.4 complete source release | Artistic-2.0, GPL and component licences retained | 1 |
+| `ppa.launchpadcontent.net/tkchia/build-ia16` | IA-16 binutils package from the PPA pool, which drops superseded builds; no dated mirror holds it yet | GPL | 1 |
 | `toolchains.bootlin.com` | Versioned Buildroot cross-toolchain with sysroot, source and license references | GCC/binutils GPL; libc and component terms retained | 1 |
 
 ## Shared bases

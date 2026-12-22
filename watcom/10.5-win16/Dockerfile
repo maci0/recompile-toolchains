@@ -21,7 +21,7 @@ ENV WATCOM=Z:\\opt\\watcom-10.5-cd \
     REBREW_RUNNER=wibo
 
 RUN mkdir -p /opt/watcom-10.5-cd /tmp/watcom && curl -fsSL --retry 3 --retry-all-errors -o /tmp/watcom/w105.7z \
-        "https://dl-alt1.winworldpc.com/Watcom%20CPP%2010.5%20(ISO).7z" \
+        "https://github.com/archaic-toolchains/watcom1x/releases/download/10.5-cd/watcom-cpp-10.5-cd.7z" \
     && echo "57a0d9ef63e51c9a9ee443664f54e46589019fc43b882997a290fef1076da677  /tmp/watcom/w105.7z" | sha256sum -c -
 
 RUN bsdtar -xf /tmp/watcom/w105.7z -C /tmp/watcom --strip-components 1 \

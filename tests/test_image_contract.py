@@ -60,11 +60,8 @@ _AWAITING_MIRROR = frozenset(
         ("gcc-2.8.1-pm", "binutils"),
         ("gcc-4.4.0-mips64-elf", "primary"),
         ("gcc-egcs-1.1.2-4", "primary"),
-        # The tkchia/build-ia16 PPA pool: GCC, binutils, libi86, newlib.
-        ("ia16-gcc-6.3.0-20260612", "primary"),
+        # The tkchia/build-ia16 PPA pool: binutils.
         ("ia16-gcc-6.3.0-20260612", "extra0"),
-        ("ia16-gcc-6.3.0-20260612", "extra1"),
-        ("ia16-gcc-6.3.0-20260612", "extra2"),
     }
 )
 

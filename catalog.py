@@ -142,10 +142,17 @@ SOURCES: dict[str, tuple[str, str]] = {
     ),
     "ppa.launchpadcontent.net/tkchia/build-ia16": (
         (
-            "IA-16 GCC, binutils, newlib and libi86 packages from the PPA pool, "
-            "which drops superseded builds; no dated mirror holds them yet"
+            "IA-16 binutils package from the PPA pool, which drops superseded "
+            "builds; no dated mirror holds it yet"
         ),
-        "GPL compiler/binutils; runtime exceptions and component terms",
+        "GPL",
+    ),
+    "github.com/archaic-toolchains/ia16-gcc": (
+        (
+            "our copy of the IA-16 GCC, newlib and libi86 packages the "
+            "`tkchia/build-ia16` PPA dropped"
+        ),
+        "GPL compiler; runtime exceptions and component terms",
     ),
     "tho-otto.de/download/mint": (
         "Dated Atari MiNT ELF GCC, binutils and mintlib archives",
@@ -228,7 +235,7 @@ SOURCES: dict[str, tuple[str, str]] = {
     "github.com/archaic-toolchains/watcom1x": (
         (
             "our copy of `OmniBlade/decomp.me` release `wcc10.5`: the DOS-era Watcom C/C++ "
-            "10.5/10.5a/10.6/11.0 trees"
+            "10.5/10.5a/10.6/11.0 trees, and WinWorld's archive of the 10.5 CD"
         ),
         "proprietary",
     ),
@@ -259,10 +266,6 @@ SOURCES: dict[str, tuple[str, str]] = {
     ),
     "archive.org/download/bcd50r1": (
         "Borland C++ Development Suite 5.0 R1 CD, preserved by the Internet Archive",
-        "proprietary",
-    ),
-    "dl-alt1.winworldpc.com": (
-        "WinWorld's abandonware mirror: the Watcom C/C++ 10.5 CD as a 7z of the ISO",
         "proprietary",
     ),
     "github.com/archaic-toolchains/borland-cpp-ide": (

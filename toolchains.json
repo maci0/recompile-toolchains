@@ -3504,7 +3504,7 @@
       },
       "aliases": [],
       "source": {
-        "url": "https://ppa.launchpadcontent.net/tkchia/build-ia16/ubuntu/pool/main/g/gcc-ia16-elf/gcc-ia16-elf_6.3.0-20260612.00-ppa260612104~noble_amd64.deb",
+        "url": "https://github.com/archaic-toolchains/ia16-gcc/releases/download/2026-06-12/gcc-ia16-elf_6.3.0-20260612.00-ppa260612104.noble_amd64.deb",
         "sha256": "4a23a16d38366398b9c540745ccc46537d152517f96a324cf69c3d71db67e62d",
         "commit": null
       },
@@ -9234,7 +9234,7 @@
       },
       "aliases": [],
       "source": {
-        "url": "https://dl-alt1.winworldpc.com/Watcom%20CPP%2010.5%20(ISO).7z",
+        "url": "https://github.com/archaic-toolchains/watcom1x/releases/download/10.5-cd/watcom-cpp-10.5-cd.7z",
         "sha256": "57a0d9ef63e51c9a9ee443664f54e46589019fc43b882997a290fef1076da677",
         "commit": null
       },

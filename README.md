@@ -50,11 +50,11 @@ Every recipe renders, pins its downloads by sha256 and is checked by
 `make test`; `make smoke` builds and compiles with one image per runtime
 class, and `make images` checks the images a host holds.  Open:
 
-- Ten pins have no immutable source and await a dated mirror in
+- Seven pins have no immutable source and await a dated mirror in
   `archaic-toolchains`: six release assets under rolling tags
   (`gcc-2.7.2-kmc` and `gcc-2.8.1-pm`, compiler and binutils each,
-  `gcc-4.4.0-mips64-elf`, `gcc-egcs-1.1.2-4`) and the four
-  `ia16-gcc-6.3.0-20260612` packages in the `tkchia/build-ia16` Launchpad PPA
+  `gcc-4.4.0-mips64-elf`, `gcc-egcs-1.1.2-4`) and the binutils
+  package of `ia16-gcc-6.3.0-20260612` in the `tkchia/build-ia16` Launchpad PPA
   pool, which drops superseded builds.  Until then a cold build of those
   five entries needs upstream to still serve the bytes.
 - `msvc-9.0-sp1` is withdrawn: its archive's compiler targets Itanium.

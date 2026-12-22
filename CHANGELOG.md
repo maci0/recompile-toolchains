@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Add five compilers: Visual C++ 2.1 for Win32 (`msvc-2.1`), the Xbox 360 compilers 16.00.10224 and 14.00.4609 (`msvc-ppc-16.00.10224`, `msvc-ppc-14.00.4609`), GCC 2.91.60 for PlayStation (`gcc-2.91.60-psx`, egcs 1.1.1 built from source with `decompals/old-gcc`'s patches) and the community-patched ProDG 3.9.3p for GameCube (`prodg-3.9.3p`).
+- The PSP GCC 1.3.1 wrapper keeps flags such as `-DNAME="a b"` whole; it split them at spaces.
 - The two decompilation bundles, the nine 14.00.4609 files and the Visual C++ 2.1 tree download from our copies in `archaic-toolchains` (release `2026-12-23` of `decompdev-compilers`, `dbalatoni13-compilers`, `xbox360-msvc-4609` and `msvc210`), byte for byte.
 - The archive.org item holding 14.00.4609 lacks three files its compiler loads. The image takes `1033/clui.dll` and `pgodb80.dll` from 14.00.2110 and `tlbref.dll` from 16.00.10224.
 - IDO 5.3 with the MIPSpro 6.2 C++ front end moves to `ido-static-recomp` v1.5. With v1.4, `uopt` aborted at `-O2` on arrays of class objects, such as `new A[n]` with a virtual destructor; smoke now compiles one. Only `edgcpfe` is taken from the 6.2 archive: since v1.5 that archive also carries 6.2's `ugen`, `uopt` and `as1`, which would replace the 5.3 code generator.

@@ -18,25 +18,25 @@
 rebrew_pick_source "$@"
 
 OUT=""
-CC_FLAGS=""
-while [ "$#" -gt 0 ]; do
-    case "$1" in
+# Rotate the arguments once, leaving the driver's own flags in "$@".
+left=$#
+while [ "$left" -gt 0 ]; do
+    arg="$1"
+    shift
+    left=$((left - 1))
+    case "$arg" in
         -o)
-            [ "$#" -ge 2 ] || rebrew_die "-o requires an output file"
-            OUT="$2"
-            shift 2
-            ;;
-        -c) shift ;;
-        "$SRC") shift ;;
-        *)
-            CC_FLAGS="$CC_FLAGS $1"
+            [ "$left" -gt 0 ] || rebrew_die "-o requires an output file"
+            OUT="$1"
             shift
+            left=$((left - 1))
             ;;
+        -c | "$SRC") ;;
+        *) set -- "$@" "$arg" ;;
     esac
 done
 [ -n "$OUT" ] || OUT="$STEM.o"
 case "$SRC" in /*) SRC_ABS="$SRC" ;; *) SRC_ABS="$(pwd)/$SRC" ;; esac
 case "$OUT" in /*) OUT_ABS="$OUT" ;; *) OUT_ABS="$(pwd)/$OUT" ;; esac
 
-# shellcheck disable=SC2086  # CC_FLAGS is a deliberate flag list, word-split
-rebrew_exec /usr/local/psp/devkit/bin/gcc -c $CC_FLAGS -o "$OUT_ABS" "$SRC_ABS"
+rebrew_exec /usr/local/psp/devkit/bin/gcc -c "$@" -o "$OUT_ABS" "$SRC_ABS"

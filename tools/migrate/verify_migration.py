@@ -77,6 +77,11 @@ ACKNOWLEDGED: dict[str, tuple[str, tuple[str, ...], str | None]] = {
         ("wrapper line ",),
         "2af1a8a57e7d38304aa01b9b4df4181aec99c305e152dc8979e100845a31ef7d",
     ),
+    "psp-gcc-1.3.1": (
+        "wrapper keeps flags that contain spaces or glob characters whole",
+        ("wrapper line ",),
+        "443a2ab93850780aaa4c98fc10a677ae0b302f1b75ec86fec8930ef818c070c8",
+    ),
 }
 
 

@@ -17,8 +17,8 @@ binary is redistributed from this repository. The chain is:
    verified the hash the manifest pins today (a re-pin does not rebuild
    the images built before it).
 
-Three kinds of upstream are involved: **our own preservation repos**
-(`archaic-msvc` / `archaic-toolchains`), **community rebuild repos**
+Three kinds of upstream are involved: **preservation repos** (our own
+`archaic-toolchains`, the community's `archaic-msvc`), **community rebuild repos**
 (`decompals`, `decompme/compilers`, `pret/agbcc`, …), and **vendor
 hosts** (`releases.llvm.org`, `ftp.gnu.org`).  The table below is
 generated from the manifest; `make test` fails if a pinned URL is not
@@ -30,7 +30,7 @@ listed here, so a new upstream cannot arrive undocumented.
 | `github.com/mkst/daze` | Daze 0.3.0 DOS runtime; release includes dependency notices and source references | MIT source; GPL-2.0 release binaries with Unicorn and other dependencies | 5 |
 | `github.com/decompals` | decompals rebuilds: `ido-static-recomp` (IDO for Linux), `old-gcc` (PS1/N64 GCC), `mips-gcc-2.7.2`, `mips-binutils-2.6` | GPL (rebuilds of GPL toolchains) | 55 |
 | `github.com/archaic-toolchains/decompdev-compilers` | our copies of the dated files.decomp.dev compiler bundles (the GameCube/Wii MWCC, ProDG and Xbox 360 MSVC trees), which that host rotates | proprietary | 37 |
-| `github.com/archaic-msvc` | our own preservation repos for the archived 32-bit Microsoft VC++ trees (`msvc1000` … `msvc900`, every service pack) | proprietary | 23 |
+| `github.com/archaic-msvc` | community-run preservation repos for the archived 32-bit Microsoft VC++ trees (`msvc1000` … `msvc900`, every service pack) | proprietary | 23 |
 | `codeload.github.com/mkst/maspsx` | Commit-pinned Modern ASPSX compatibility layer for PS1 GCC assembly | MIT | 22 |
 | `gist.githubusercontent.com` | revision-pinned converter scripts: `Mc-muffin`'s `rof2elf.py` (SHC ROF → ELF) and `ChrisNonyminus`'s `convert_gas_syntax.py` (Apple cc1 assembler → GNU as) | No declared licence verified; do not infer MIT from public availability | 15 |
 | `downloads.devkitpro.org/packages` | Versioned devkitPro split GCC, binutils, newlib, CRT and rule packages | GPL compiler/binutils; runtime exceptions and component terms | 3 |
@@ -205,11 +205,11 @@ version matches, the row says so rather than pretending to be a match.
 | `msvc6.0` | `msvc/6.0-win9x-win32` | verified alias (distinct build) | the win9x repack decomp.me serves under this id, shipped here as its own image because its front ends differ from `msvc-6.0`'s (`c1xx.dll` `71554a7688` vs `f3f0245453`), with the same banner 12.00.8168 |
 | `bcc2.0` | `borland/2.0-decompme-win16` | verified alias (distinct build) | the decomp.me repack itself, shipped alongside `borland-2.0` (our `archaic-toolchains/tc20` media, different binaries) |
 | `bcc3.1` | `borland/3.1-decompme-win16` | verified alias (distinct build) | the decomp.me repack itself, shipped alongside `borland-3.1` (our `archaic-toolchains/tc31` media, different binaries) |
-| `msvc4.1` | `msvc/4.1-win32` | covered from our own repos | decomp.me's 4.1 asset and our `archaic-msvc/msvc410` tree carry the same `cl.exe` (`899f0f597f`), so the id needs no second image |
+| `msvc4.1` | `msvc/4.1-win32` | covered from `archaic-msvc` | decomp.me's 4.1 asset and the `archaic-msvc/msvc410` tree carry the same `cl.exe` (`899f0f597f`), so the id needs no second image |
 | `msvc4.0` | `msvc/4.0-win32` | verified alias | decomp.me serves `itsmattkc/MSVC400@821e942f` for this id; our `archaic-toolchains/msvc400` tree has the same compilers (`cl.exe` `f097e736bb04`, `c1.exe` `7a7c14aff963`, `c1xx.exe` `3376b1dfaff0`) |
-| `msvc4.2` | `msvc/4.2-win32` | verified alias | decomp.me serves `itsmattkc/MSVC420@df2c13aa`; byte-identical to our `archaic-msvc/msvc420` (`cl.exe` `c5bf7ad84482`, `c1.exe` `c5a62937d806`, `c1xx.exe` `9e0782ec157b`) |
-| `msvc7.1` | `msvc/7.1-win32` | verified alias | decomp.me serves OmniBlade's win9x repack (`msvc7.0.tar.gz`) under this id; our `archaic-msvc/msvc710` `Vc7/bin` carries the same compiler (`cl.exe` `2ecf86a3edfd`, `c1.dll` `11f452af93f8`, `c1xx.dll` `353f3d5dcd05`, `c2.dll` `bcd28f39b179`); only stray `.config`/`.sql` files differ |
-| `msvc7.0` | `msvc/7.0-win32` | covered from our own repos | we ship the RTM tree as `msvc-7.0` (`archaic-msvc/msvc700`, 13.00.9466) and SP1 as `msvc-7.0-sp1`; `msvc-7.0-rtm` pins the same tarball byte-for-byte as its own `7.0-rtm-win32` image.  Note: this profile used to point at the *7.1* tree (13.10.3077), the same compiler as `msvc-7.1` |
+| `msvc4.2` | `msvc/4.2-win32` | verified alias | decomp.me serves `itsmattkc/MSVC420@df2c13aa`; byte-identical to the `archaic-msvc/msvc420` (`cl.exe` `c5bf7ad84482`, `c1.exe` `c5a62937d806`, `c1xx.exe` `9e0782ec157b`) |
+| `msvc7.1` | `msvc/7.1-win32` | verified alias | decomp.me serves OmniBlade's win9x repack (`msvc7.0.tar.gz`) under this id; the `archaic-msvc/msvc710` `Vc7/bin` carries the same compiler (`cl.exe` `2ecf86a3edfd`, `c1.dll` `11f452af93f8`, `c1xx.dll` `353f3d5dcd05`, `c2.dll` `bcd28f39b179`); only stray `.config`/`.sql` files differ |
+| `msvc7.0` | `msvc/7.0-win32` | covered from `archaic-msvc` | we ship the RTM tree as `msvc-7.0` (`archaic-msvc/msvc700`, 13.00.9466) and SP1 as `msvc-7.0-sp1`; `msvc-7.0-rtm` pins the same tarball byte-for-byte as its own `7.0-rtm-win32` image.  Note: this profile used to point at the *7.1* tree (13.10.3077), the same compiler as `msvc-7.1` |
 | `msvc8.0p` | `msvc/8.0-portable-win32` | verified alias (distinct build) | the portable repack decomp.me serves for this id: same banner (14.00.50727.42) as `msvc-8.0` but patched binaries (`cl.exe` `6e7de73a82ac` vs `3cbf4306526c`).  The repack's other commit (`msvc8.0`, d6c4aa20) *is* byte-identical to ours and is not shipped twice |
 | `ido5.3_c++_irix` | `ido/5.3-cxx-n64` | verified alias | decomp.me declares this as `base_compiler=IDO53_CXX`, so it is the same `ido5.3_c++.tar.xz` tree behind the same `usr/lib/CC` driver under qemu-irix; only the platform label differs from `ido5.3_c++` |
 | `ido5.3_cfront` | `ido/5.3-cxx-n64` | verified alias | same CC, cfront and QEMU SHA-256 hashes; a C++ probe emitted identical MIPS objects |

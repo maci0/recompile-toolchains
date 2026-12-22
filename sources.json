@@ -9715,7 +9715,10 @@
         "validate_source": true,
         "argv": []
       }
-    }
+    },
+    "notes": [
+      "the Visual C++ 2012 Release Candidate, not the final release: every pass reports 17.00.50522.1"
+    ]
   },
   "msvc-2.0": {
     "family": "msvc",

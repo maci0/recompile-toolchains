@@ -383,14 +383,14 @@ its reasons.  `make test` fails when a pinned download's upstream is not
 documented there, so provenance cannot drift.
 
 The chain is: original vendor media → preservation repos → sha256-pinned
-downloads → images.  Two of those preservation orgs are **our own**:
+downloads → images.  Two preservation orgs supply most of the PC compilers:
 
-- **[`archaic-msvc`](https://github.com/archaic-msvc)**: the archived 32-bit
+- **[`archaic-msvc`](https://github.com/archaic-msvc)** (community-run): the archived 32-bit
   Microsoft VC++ trees (`msvc1000`, `msvc1100`, `msvc200`, `msvc410`,
   `msvc420`, `msvc500(+sp1..sp3)`, `msvc600(+sp5, sp5_vcpp, sp6)`,
   `msvc700(+sp1)`, `msvc710_sp1`, `msvc800(+sp1)`, `msvc900`): MSVC 2.0–11.0
   and every service pack available there.
-- **[`archaic-toolchains`](https://github.com/archaic-toolchains)**: the
+- **[`archaic-toolchains`](https://github.com/archaic-toolchains)** (our own): the
   reconstructed 16-bit trees and the Borland/Delphi media (`msvc10`,
   `msvc15`, `msvc152`, `msvc400`, `msvc600_sp{1,2,3,4}`, `msvc900_sp1`,
   `tc20`, `tc31`, `borlandc55`, `delphi10`).

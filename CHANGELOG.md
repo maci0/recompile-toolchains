@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - IDO 5.3 with the MIPSpro 6.2 C++ front end moves to `ido-static-recomp` v1.5. With v1.4, `uopt` aborted at `-O2` on arrays of class objects, such as `new A[n]` with a virtual destructor; smoke now compiles one. Only `edgcpfe` is taken from the 6.2 archive: since v1.5 that archive also carries 6.2's `ugen`, `uopt` and `as1`, which would replace the 5.3 code generator.
+- The catalogue records that `msvc-11.0` is the Visual C++ 2012 Release Candidate (17.00.50522.1), not the final release, and that `archaic-msvc` is community-run, not our own.
 
 ## [1.23.2] - 2026-12-22
 

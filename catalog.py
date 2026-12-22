@@ -219,7 +219,7 @@ SOURCES: dict[str, tuple[str, str]] = {
     ),
     "github.com/archaic-msvc": (
         (
-            "our own preservation repos for the archived 32-bit Microsoft VC++ trees "
+            "community-run preservation repos for the archived 32-bit Microsoft VC++ trees "
             "(`msvc1000` … `msvc900`, every service pack)"
         ),
         "proprietary",
@@ -501,9 +501,9 @@ EQUIVALENCES: tuple[tuple[str, str, str, str], ...] = (
     (
         "msvc4.1",
         "msvc-4.1",
-        "covered from our own repos",
+        "covered from `archaic-msvc`",
         (
-            "decomp.me's 4.1 asset and our `archaic-msvc/msvc410` tree carry the same "
+            "decomp.me's 4.1 asset and the `archaic-msvc/msvc410` tree carry the same "
             "`cl.exe` (`899f0f597f`), so the id needs no second image"
         ),
     ),
@@ -523,7 +523,7 @@ EQUIVALENCES: tuple[tuple[str, str, str, str], ...] = (
         "msvc-4.2",
         "verified alias",
         (
-            "decomp.me serves `itsmattkc/MSVC420@df2c13aa`; byte-identical to our "
+            "decomp.me serves `itsmattkc/MSVC420@df2c13aa`; byte-identical to the "
             "`archaic-msvc/msvc420` (`cl.exe` `c5bf7ad84482`, `c1.exe` `c5a62937d806`, "
             "`c1xx.exe` `9e0782ec157b`)"
         ),
@@ -534,7 +534,7 @@ EQUIVALENCES: tuple[tuple[str, str, str, str], ...] = (
         "verified alias",
         (
             "decomp.me serves OmniBlade's win9x repack (`msvc7.0.tar.gz`) under this "
-            "id; our `archaic-msvc/msvc710` `Vc7/bin` carries the same compiler "
+            "id; the `archaic-msvc/msvc710` `Vc7/bin` carries the same compiler "
             "(`cl.exe` `2ecf86a3edfd`, `c1.dll` `11f452af93f8`, `c1xx.dll` "
             "`353f3d5dcd05`, `c2.dll` `bcd28f39b179`); only stray `.config`/`.sql` "
             "files differ"
@@ -543,7 +543,7 @@ EQUIVALENCES: tuple[tuple[str, str, str, str], ...] = (
     (
         "msvc7.0",
         "msvc-7.0",
-        "covered from our own repos",
+        "covered from `archaic-msvc`",
         (
             "we ship the RTM tree as `msvc-7.0` (`archaic-msvc/msvc700`, "
             "13.00.9466) and SP1 as `msvc-7.0-sp1`; `msvc-7.0-rtm` pins the same "
@@ -1134,8 +1134,8 @@ def provenance(entries: dict[str, dict[str, object]]) -> str:
         "   verified the hash the manifest pins today (a re-pin does not rebuild",
         "   the images built before it).",
         "",
-        "Three kinds of upstream are involved: **our own preservation repos**",
-        "(`archaic-msvc` / `archaic-toolchains`), **community rebuild repos**",
+        "Three kinds of upstream are involved: **preservation repos** (our own",
+        "`archaic-toolchains`, the community's `archaic-msvc`), **community rebuild repos**",
         "(`decompals`, `decompme/compilers`, `pret/agbcc`, …), and **vendor",
         "hosts** (`releases.llvm.org`, `ftp.gnu.org`).  The table below is",
         "generated from the manifest; `make test` fails if a pinned URL is not",

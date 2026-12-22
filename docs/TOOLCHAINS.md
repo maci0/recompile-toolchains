@@ -400,7 +400,7 @@ Microsoft Visual C/C++ 1.0-12.0
 | `rebrew/msvc:1.52-win16` | win16 | `cl16` | DOSBox | none | `msvc152` `74747b782ac2` @ `3beb967dfc07` | the same compiler binaries as `msvc-1.5`: identical objects |
 | `rebrew/msvc:10.0-sp1-win32` | win32 | `cl` | wine, wibo via `REBREW_RUNNER=wibo` | none | `msvc1000_sp1` `4d256b37c4fe` @ `09a53c11f781` | none |
 | `rebrew/msvc:10.0-win32` | win32 | `cl` | wine, wibo via `REBREW_RUNNER=wibo` | none | `msvc1000` `923684491a7e` @ `f8977e2cacbe` | none |
-| `rebrew/msvc:11.0-win32` | win32 | `cl` | wine, wibo via `REBREW_RUNNER=wibo` | none | `msvc1100` `b1a422ef7f9d` @ `89087a636aea` | none |
+| `rebrew/msvc:11.0-win32` | win32 | `cl` | wine, wibo via `REBREW_RUNNER=wibo` | none | `msvc1100` `b1a422ef7f9d` @ `89087a636aea` | the Visual C++ 2012 Release Candidate, not the final release: every pass reports 17.00.50522.1 |
 | `rebrew/msvc:12.0-u4-win32` | win32 | `cl` | wine, wibo via `REBREW_RUNNER=wibo` | none | `msvc12.zip` `2adc1d97b342` | Visual C++ 2013 Update 4; native x86 MSVCR120 and MSVCP120 retained beside the tools with archive notices; headers and libraries configured |
 | `rebrew/msvc:2.0-win32` | win32 | `cl` | wine, wibo via `REBREW_RUNNER=wibo` | none | `msvc200` `b97ce61e8a3d` @ `6bf022c590fd` | none |
 | `rebrew/msvc:4.0-win32` | win32 | `cl` | wine, wibo via `REBREW_RUNNER=wibo` | `msvc4.0` | `msvc400` `158af9a3303f` @ `17122292d394` | none |

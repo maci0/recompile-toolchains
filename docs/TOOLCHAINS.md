@@ -333,7 +333,7 @@ SGI IDO MIPS compilers for N64 (recompiled and IRIX originals)
 | `rebrew/ido:5.3-cxx-n64` | n64 | `cc` | native | `ido5.3_c++`, `ido5.3_c++_irix`, `ido5.3-cxx`, `ido5.3_cfront`, `ido5.3_cfront_irix` | `ido5.3_c-.tar.xz` `851426c63ffb` @ `d577d1654ca4` | entered through the vendor C++ driver (`usr/lib/CC`), which compiles `.C`, `.cc`, `.c`, `.cxx` and `.c++` and exits 0 with no object for any other suffix; the wrapper refuses those compiles with 2 |
 | `rebrew/ido:5.3-irix-n64` | n64 | `cc` | native | `ido5.3_irix`, `ido5.3_asm_irix`, `ssb_ido5.3` | `ssb_ido5.3.tar` `a8a5bfa1713c` @ `d577d1654ca4` | none |
 | `rebrew/ido:5.3-linux` | linux | `cc` | native | `ido5.3_linux` | `ido-5.3-recomp-linux.tar.gz` `ab5c741561f8` @ `9c242adc890b` | none |
-| `rebrew/ido:5.3-mipspro6.2-cxx-n64` | n64 | `cc` | native | `ido5.3_mipspro6.2` | `ido-5.3-recomp-linux.tar.gz` `177080feb12a` @ `84a988462d06` | none |
+| `rebrew/ido:5.3-mipspro6.2-cxx-n64` | n64 | `cc` | native | `ido5.3_mipspro6.2` | `ido-5.3-recomp-linux.tar.gz` `dfe8a6668629` @ `e413af17ebc4` | only the C++ front end `edgcpfe` comes from the 6.2 archive, whose `ugen`, `uopt` and `as1` would replace the 5.3 code generator |
 | `rebrew/ido:5.3-n64` | n64 | `cc` | native | `ido5.3` | `ido-5.3-recomp-linux.tar.gz` `ab5c741561f8` @ `9c242adc890b` | none |
 | `rebrew/ido:6.0-n64` | n64 | `cc` | native | `ido6.0`, `ido6.0_irix` | `ido6.0.tar.xz` `c56d4be020bd` @ `d577d1654ca4` | none |
 | `rebrew/ido:6.2-n64` | n64 | `cc` | native | `ido6.2`, `ido6.2_irix` | `ido-6.2-recomp-linux.tar.gz` `fe26b784bc49` @ `e413af17ebc4` | none |

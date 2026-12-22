@@ -132,6 +132,11 @@ run_case() {
                     printf 'int f(x) int x; { return x + 1; }\n' > "$work/$source"
                     printf 'int f(x) int x; { return (x + ); }\n' > "$reject/$source"
                     ;;
+                ido-5.3-mipspro6.2-cxx)
+                    # At -O2 the v1.4 recompile's uopt aborts on this array new and delete.
+                    printf 'class A { public: A(); virtual ~A(); int x; };\nA *mk(int n) { return new A[n]; }\nvoid rm(A *p) { delete[] p; }\n' > "$work/$source"
+                    printf 'int f(int x) { return (x + ); }\n' > "$reject/$source"
+                    ;;
                 *)
                     printf 'int f(int x) { return x + 1; }\n' > "$work/$source"
                     printf 'int f(int x) { return (x + ); }\n' > "$reject/$source"
@@ -420,6 +425,7 @@ if [ "$#" -gt 0 ]; then
                 run_case "$profile" '-c t.c -o t.o' t.o 'x86-64' ;;
             # Its vendor driver compiles .C and .cc only (sources.json notes).
             ido-5.3-cxx) run_case "$profile" '-c t.cc -o t.o' t.o 'MIPS' ;;
+            ido-5.3-mipspro6.2-cxx) run_case "$profile" '-O2 -c t.cpp -o t.o' t.o 'MIPS' ;;
             gcc-*-cxx|ido-*-cxx) run_case "$profile" '-c t.cpp -o t.o' t.o '' ;;
             watcom-*-cxx) run_case "$profile" '-fo=t.obj -zq t.cpp' t.obj '' ;;
             *)
@@ -445,6 +451,7 @@ else
 ido-7.1|-c t.c -o t.o|t.o|MIPS
 ido-4.1|-c t.c -o t.o|t.o|MIPS
 ido-6.2|-c t.c -o t.o|t.o|MIPS
+ido-5.3-mipspro6.2-cxx|-O2 -c t.cpp -o t.o|t.o|MIPS
 msc-3.0|t.c|t.obj|relocatable
 msvc-6.0-sp6|/c t.c|t.obj|COFF
 icc-5.0.1-010525z|-c t.c -o t.obj|t.obj|COFF

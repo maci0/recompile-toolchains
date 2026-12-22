@@ -8121,9 +8121,9 @@
     "flags_style": "posix",
     "arg_style": "posix",
     "obj_ext": ".o",
-    "url": "https://github.com/decompals/ido-static-recomp/releases/download/v1.4/ido-5.3-recomp-linux.tar.gz",
-    "sha256": "177080feb12af5f37f0ddb066ca4443fb7708ba94c30c9346f01b35321c5292b",
-    "commit": "84a988462d0636afeabcb035e2741b68e91be1fb",
+    "url": "https://github.com/decompals/ido-static-recomp/releases/download/v1.5/ido-5.3-recomp-linux.tar.gz",
+    "sha256": "dfe8a66686299d004cef1494454d059db7a95b2a83f3ccfcaccada2c2505a0dc",
+    "commit": "e413af17ebc40fae540b80e3fbdb89e41bbc66f0",
     "aliases": [
       "ido5.3_mipspro6.2"
     ],
@@ -8157,7 +8157,10 @@
           "op": "tar",
           "compression": "gz",
           "from": "/tmp/ido62-front-end.tar.gz",
-          "into": "/opt/ido/5.3-mipspro6.2"
+          "into": "/opt/ido/5.3-mipspro6.2",
+          "members": [
+            "edgcpfe"
+          ]
         },
         {
           "op": "rm",
@@ -8183,9 +8186,12 @@
     },
     "extra_pins": [
       {
-        "url": "https://github.com/decompals/ido-static-recomp/releases/download/v1.4/ido-6.2-recomp-linux.tar.gz",
-        "sha256": "132110ecda20af0ff198f8a87eba2d966bea34ec5ed24c52b2c260a47d3bb88c"
+        "url": "https://github.com/decompals/ido-static-recomp/releases/download/v1.5/ido-6.2-recomp-linux.tar.gz",
+        "sha256": "fe26b784bc49baf88b636834c1fe0ba361096c7c213fd90ca9030f9f206d4aad"
       }
+    ],
+    "notes": [
+      "only the C++ front end `edgcpfe` comes from the 6.2 archive, whose `ugen`, `uopt` and `as1` would replace the 5.3 code generator"
     ]
   },
   "ido-5.3-cxx": {

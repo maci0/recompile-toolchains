@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- IDO 5.3 with the MIPSpro 6.2 C++ front end moves to `ido-static-recomp` v1.5. With v1.4, `uopt` aborted at `-O2` on arrays of class objects, such as `new A[n]` with a virtual destructor; smoke now compiles one. Only `edgcpfe` is taken from the 6.2 archive: since v1.5 that archive also carries 6.2's `ugen`, `uopt` and `as1`, which would replace the 5.3 code generator.
+
 ## [1.23.2] - 2026-12-22
 
 - `ia16-gcc-6.3.0-20260612` and `watcom-10.5-win16` build again. The PPA dropped the GCC, libi86 and newlib packages and WinWorld's direct link to the Watcom 10.5 CD returns 404, so the four files download from our copies in `archaic-toolchains/ia16-gcc` (release `2026-06-12`) and `archaic-toolchains/watcom1x` (release `10.5-cd`), byte for byte, with unchanged sha256. The IA-16 binutils package stays on the PPA, which still serves it.

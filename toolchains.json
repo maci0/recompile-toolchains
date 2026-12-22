@@ -3734,9 +3734,9 @@
         "ido5.3_mipspro6.2"
       ],
       "source": {
-        "url": "https://github.com/decompals/ido-static-recomp/releases/download/v1.4/ido-5.3-recomp-linux.tar.gz",
-        "sha256": "177080feb12af5f37f0ddb066ca4443fb7708ba94c30c9346f01b35321c5292b",
-        "commit": "84a988462d0636afeabcb035e2741b68e91be1fb"
+        "url": "https://github.com/decompals/ido-static-recomp/releases/download/v1.5/ido-5.3-recomp-linux.tar.gz",
+        "sha256": "dfe8a66686299d004cef1494454d059db7a95b2a83f3ccfcaccada2c2505a0dc",
+        "commit": "e413af17ebc40fae540b80e3fbdb89e41bbc66f0"
       },
       "consumer": {
         "flags_style": "posix",

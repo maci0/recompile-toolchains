@@ -16,7 +16,7 @@ ENV REBREW_RUNNER=wibo \
     MWCIncludes=
 
 RUN curl -fsSL --retry 3 --retry-all-errors -o /tmp/cw.7z \
-        "https://archive.org/download/CodeWarriorForPlayStation/CodeWarrior%20for%20PlayStation%20Release%205.7z" \
+        "https://github.com/archaic-toolchains/codewarrior-ps1/releases/download/2026-12-23/CodeWarrior-for-PlayStation-Release-5.7z" \
     && echo "080e14bdfe4666789531c5db5ecae6b3ea656e82d29d4bf6eb976e317428268f  /tmp/cw.7z" | sha256sum -c -
 
 RUN curl -fsSL --retry 3 --retry-all-errors -o /tmp/mwccwrap.tar.gz \

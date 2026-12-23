@@ -15513,7 +15513,7 @@
     "arg_style": "posix",
     "obj_ext": ".o",
     "bits": 32,
-    "url": "https://archive.org/download/dc-gcc-cw.tar/DC-GCC-CW.tar.gz",
+    "url": "https://github.com/archaic-toolchains/codewarrior-dreamcast/releases/download/2026-12-23/DC-GCC-CW.tar.gz",
     "sha256": "c2f66e10758f5be47606d6d6a081d737b3d183ab9dfb166e01bc2b00792b135d",
     "commit": "",
     "extra_pins": [
@@ -15644,7 +15644,7 @@
     "arg_style": "posix",
     "obj_ext": ".o",
     "bits": 32,
-    "url": "https://archive.org/download/dc-gcc-cw.tar/DC-GCC-CW.tar.gz",
+    "url": "https://github.com/archaic-toolchains/codewarrior-dreamcast/releases/download/2026-12-23/DC-GCC-CW.tar.gz",
     "sha256": "c2f66e10758f5be47606d6d6a081d737b3d183ab9dfb166e01bc2b00792b135d",
     "commit": "",
     "extra_pins": [
@@ -15775,7 +15775,7 @@
     "arg_style": "posix",
     "obj_ext": ".o",
     "bits": 32,
-    "url": "https://archive.org/download/dc-gcc-cw.tar/DC-GCC-CW.tar.gz",
+    "url": "https://github.com/archaic-toolchains/codewarrior-dreamcast/releases/download/2026-12-23/DC-GCC-CW.tar.gz",
     "sha256": "c2f66e10758f5be47606d6d6a081d737b3d183ab9dfb166e01bc2b00792b135d",
     "commit": "",
     "notes": [
@@ -15866,7 +15866,7 @@
     "arg_style": "posix",
     "obj_ext": ".o",
     "bits": 32,
-    "url": "https://archive.org/download/dc-gcc-cw.tar/DC-GCC-CW.tar.gz",
+    "url": "https://github.com/archaic-toolchains/codewarrior-dreamcast/releases/download/2026-12-23/DC-GCC-CW.tar.gz",
     "sha256": "c2f66e10758f5be47606d6d6a081d737b3d183ab9dfb166e01bc2b00792b135d",
     "commit": "",
     "notes": [
@@ -15957,7 +15957,7 @@
     "arg_style": "posix",
     "obj_ext": ".o",
     "bits": 32,
-    "url": "https://archive.org/download/CodeWarriorForPlayStation/CodeWarrior%20for%20PlayStation%20Release%204.7z",
+    "url": "https://github.com/archaic-toolchains/codewarrior-ps1/releases/download/2026-12-23/CodeWarrior-for-PlayStation-Release-4.7z",
     "sha256": "cf3d11c7cb274e9b91f57ce8e4398852d32ad6ad5f9231e12af257f4016d4d1b",
     "commit": "",
     "extra_pins": [
@@ -16084,7 +16084,7 @@
     "arg_style": "posix",
     "obj_ext": ".o",
     "bits": 32,
-    "url": "https://archive.org/download/CodeWarriorForPlayStation/CodeWarrior%20for%20PlayStation%20Release%205.7z",
+    "url": "https://github.com/archaic-toolchains/codewarrior-ps1/releases/download/2026-12-23/CodeWarrior-for-PlayStation-Release-5.7z",
     "sha256": "080e14bdfe4666789531c5db5ecae6b3ea656e82d29d4bf6eb976e317428268f",
     "commit": "",
     "extra_pins": [

@@ -339,13 +339,20 @@ SOURCES: dict[str, tuple[str, str]] = {
         ),
         "proprietary",
     ),
-    "archive.org/download/CodeWarriorForPlayStation": (
-        "Metrowerks CodeWarrior for PlayStation Release 4 and 5 discs, 7z archives of raw images",
+    "github.com/archaic-toolchains/codewarrior-ps1": (
+        (
+            "our copies of the two 7z archives in the archive.org item "
+            "`CodeWarriorForPlayStation`: raw disc images of Metrowerks CodeWarrior for "
+            "PlayStation Release 4 and 5"
+        ),
         "proprietary",
     ),
-    "archive.org/download/dc-gcc-cw.tar": (
-        "Metrowerks CodeWarrior for Dreamcast trees from eight Sega SDK releases, in one tar.gz",
-        "proprietary",
+    "github.com/archaic-toolchains/codewarrior-dreamcast": (
+        (
+            "our copy of the archive.org item `dc-gcc-cw.tar`: Metrowerks CodeWarrior and GCC "
+            "trees for Dreamcast from eight Sega SDK releases, in one tar.gz"
+        ),
+        "mixed: proprietary CodeWarrior, GPL GCC",
     ),
     "codeload.github.com/ThirstyWraith/mwccwrap": (
         (

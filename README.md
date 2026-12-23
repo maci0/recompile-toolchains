@@ -503,12 +503,12 @@ Notes on selected families follow. The generated
   asset; Windows PE, wibo by default (its LMGR licensing path fails under
   wine).
 - **CodeWarrior R4/R5 (PS1)**: `cc_mips.dll` from the two raw disc images in
-  the archive.org item `CodeWarriorForPlayStation`. The compiler is an IDE
+  `archaic-toolchains/codewarrior-ps1`. The compiler is an IDE
   plugin with no command line, so the image builds `mwccwrap`
   (`ThirstyWraith/mwccwrap`, commit `1c58d68`) with `patches/mwccwrap.patch`
   and calls the plugin through it.
 - **CodeWarrior R1/R1 FC4/R2/R3.02 (Dreamcast)**: four compilers from one
-  300 MB archive.org item, `dc-gcc-cw.tar`. R2 and R3.02 ship the
+  300 MB archive in `archaic-toolchains/codewarrior-dreamcast`. R2 and R3.02 ship the
   command-line `mwshc.exe` and its generic `license.dat`; the two R1 builds
   are IDE plugins and use the patched `mwccwrap`.
 - **Green Hills 5.3.22 (Wii U)**: the `ghs5.3.22` decompme/compilers release

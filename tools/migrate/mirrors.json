@@ -1,6 +1,9 @@
 {
   "https://github.com/archaic-toolchains/borland-cpp-ide/releases/download/2026-11-10/borland-cpp-ide-09bcecc81184.tar.gz": "https://codeload.github.com/earthsiege2/borland-cpp-ide/tar.gz/09bcecc81184",
   "https://github.com/archaic-toolchains/borlandc55/releases/download/2026-11-10/Borland-C-5.5.zip": "https://archive.org/download/BorlandC55/Borland%20C%2B%2B%205.5.zip",
+  "https://github.com/archaic-toolchains/codewarrior-dreamcast/releases/download/2026-12-23/DC-GCC-CW.tar.gz": "https://archive.org/download/dc-gcc-cw.tar/DC-GCC-CW.tar.gz",
+  "https://github.com/archaic-toolchains/codewarrior-ps1/releases/download/2026-12-23/CodeWarrior-for-PlayStation-Release-4.7z": "https://archive.org/download/CodeWarriorForPlayStation/CodeWarrior%20for%20PlayStation%20Release%204.7z",
+  "https://github.com/archaic-toolchains/codewarrior-ps1/releases/download/2026-12-23/CodeWarrior-for-PlayStation-Release-5.7z": "https://archive.org/download/CodeWarriorForPlayStation/CodeWarrior%20for%20PlayStation%20Release%205.7z",
   "https://github.com/archaic-toolchains/dbalatoni13-compilers/releases/download/2026-12-23/compilers_20261205.zip": "https://github.com/dbalatoni13/compilers/releases/download/compilers_20261205/compilers_20261205.zip",
   "https://github.com/archaic-toolchains/decompdev-compilers/releases/download/2026-11-10/compilers_20240706.zip": "https://files.decomp.dev/compilers_20240706.zip",
   "https://github.com/archaic-toolchains/decompdev-compilers/releases/download/2026-11-10/compilers_20251015.zip": "https://files.decomp.dev/compilers_20251015.zip",

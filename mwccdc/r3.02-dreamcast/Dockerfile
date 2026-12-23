@@ -15,7 +15,7 @@ LABEL org.opencontainers.image.source="https://github.com/maci0/recompile-toolch
 ENV REBREW_RUNNER=wibo
 
 RUN curl -fsSL --retry 3 --retry-all-errors -o /tmp/cw.tar.gz \
-        "https://archive.org/download/dc-gcc-cw.tar/DC-GCC-CW.tar.gz" \
+        "https://github.com/archaic-toolchains/codewarrior-dreamcast/releases/download/2026-12-23/DC-GCC-CW.tar.gz" \
     && echo "c2f66e10758f5be47606d6d6a081d737b3d183ab9dfb166e01bc2b00792b135d  /tmp/cw.tar.gz" | sha256sum -c -
 
 RUN mkdir -p /opt/mwccdc-r3.02 /tmp/cw \

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- The six CodeWarrior images download from our copies in `archaic-toolchains` (release `2026-12-23` of `codewarrior-ps1` and `codewarrior-dreamcast`) instead of archive.org. The files and their sha256 pins are unchanged.
+
 ## [1.24.0] - 2026-12-23
 
 - Add five compilers: Visual C++ 2.1 for Win32 (`msvc-2.1`), the Xbox 360 compilers 16.00.10224 and 14.00.4609 (`msvc-ppc-16.00.10224`, `msvc-ppc-14.00.4609`), GCC 2.91.60 for PlayStation (`gcc-2.91.60-psx`, egcs 1.1.1 built from source with `decompals/old-gcc`'s patches) and the community-patched ProDG 3.9.3p for GameCube (`prodg-3.9.3p`).

@@ -529,8 +529,8 @@ CodeWarrior compilers for PlayStation (IDE plugins, driven by mwccwrap)
 
 | Image tag | Platform | Entrypoint | Runtime | Aliases | Pinned source | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `rebrew/mwccps1:r4-ps1` | ps1 | `mwccps1` | wibo (default), wine via `REBREW_RUNNER=wine` | none | `CodeWarrior%20for%20PlayStation%20Release%204.7z` `cf3d11c7cb27` | `cc_mips.dll` 2.44.14.0 (1998), an IDE plugin driven by a patched `mwccwrap`; writes ELF objects, and the disc's linker and headers are not installed |
-| `rebrew/mwccps1:r5-ps1` | ps1 | `mwccps1` | wibo (default), wine via `REBREW_RUNNER=wine` | none | `CodeWarrior%20for%20PlayStation%20Release%205.7z` `080e14bdfe46` | `cc_mips.dll` 2.1.87.0 (1999), an IDE plugin driven by a patched `mwccwrap`; writes ELF objects, and the disc's linker and headers are not installed |
+| `rebrew/mwccps1:r4-ps1` | ps1 | `mwccps1` | wibo (default), wine via `REBREW_RUNNER=wine` | none | `CodeWarrior-for-PlayStation-Release-4.7z` `cf3d11c7cb27` | `cc_mips.dll` 2.44.14.0 (1998), an IDE plugin driven by a patched `mwccwrap`; writes ELF objects, and the disc's linker and headers are not installed |
+| `rebrew/mwccps1:r5-ps1` | ps1 | `mwccps1` | wibo (default), wine via `REBREW_RUNNER=wine` | none | `CodeWarrior-for-PlayStation-Release-5.7z` `080e14bdfe46` | `cc_mips.dll` 2.1.87.0 (1999), an IDE plugin driven by a patched `mwccwrap`; writes ELF objects, and the disc's linker and headers are not installed |
 
 ## mwccpsp
 

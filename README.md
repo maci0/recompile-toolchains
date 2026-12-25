@@ -1,27 +1,25 @@
 # recompile-toolchains
 
-Standalone docker images for legacy and modern C compilers: Microsoft C,
-QuickC and MSVC (16-bit through 12.0, with preserved service packs), Borland
-and Turbo C, Watcom, Delphi 1.0, Intel C++, MinGW-w64, GNU GCC and Clang;
-DOS and retro compilers (DJGPP, ia16, ACK, cc65, llvm-mos, SDCC, z88dk, GBDK,
-vbcc, Retro68 and others); and the console decomp toolchains for N64, PS1,
-PS2, PSP, GBA, NDS, 3DS, GameCube, Wii, Wii U, Dreamcast, Saturn, Xbox 360 and
-Switch.  Each image is a self-contained compiler container: the runtime (wine,
-wibo, DOSBox, dosemu2, Daze, qemu-irix or native Linux) and the compiler are
-baked in, and the entrypoint is the compiler wrapper; you just mount a workdir
-and pass compiler flags.
+Standalone docker images for legacy and modern C compilers: Microsoft C, QuickC
+and MSVC (16-bit through 12.0, with preserved service packs), Borland and Turbo
+C, Watcom, Delphi 1.0, Intel C++, MinGW-w64, GNU GCC and Clang; DOS and retro
+compilers (DJGPP, ia16, ACK, cc65, llvm-mos, SDCC, z88dk, GBDK, vbcc, Retro68
+and others); and the console decomp toolchains for N64, PS1, PS2, PSP, GBA, NDS,
+3DS, GameCube, Wii, Wii U, Dreamcast, Saturn, Xbox 360 and Switch. Each image
+contains one compiler and the runtime it needs (wine, wibo, DOSBox, dosemu2,
+Daze, qemu-irix or native Linux). The entrypoint is the compiler wrapper: mount
+a work directory and pass compiler flags.
 
-The complete list (every image with its entrypoint, runtime, aliases and
-pin) is the generated [toolchain catalog](docs/TOOLCHAINS.md), which states
-the current count; how to add another is
-[docs/ADDING-TOOLCHAIN.md](docs/ADDING-TOOLCHAIN.md).
+The generated [toolchain catalog](docs/TOOLCHAINS.md) gives the current count
+and lists every image with its entrypoint, runtime, aliases and pin.
+[docs/ADDING-TOOLCHAIN.md](docs/ADDING-TOOLCHAIN.md) explains how to add
+another.
 
-This repo is the *build source*: Dockerfiles, the shared `base` image,
-wrapper scripts and the pinned-source manifest.  **No compiler binaries
-live in this repo**: every image downloads its sha256-verified source at
-build time from the URL recorded in `sources.json` (the proprietary trees
-live in the community preservation repos the build pulls from; see
-[Copyright](#copyright)).
+This repository holds the Dockerfiles, the shared `base` image, the wrapper
+scripts and the pinned-source manifest. **It contains no compiler binaries.**
+Every image downloads its sha256-verified source at build time from the URL
+recorded in `sources.json`. The proprietary trees live in the community
+preservation repos the build pulls from (see [Copyright](#copyright)).
 
 ## Naming
 
@@ -38,11 +36,10 @@ rootless engines unpack the images with ordinary subordinate UID/GID ranges.
 
 ## Why
 
-These are the same images [rebrew](https://github.com/maci0/rebrew) uses for
-compiler-in-the-loop decompilation, packaged so any tool can use them without
-rebrew itself, e.g. a `recompile`-style compiler-as-a-service
-(submit C source + toolchain id, get back the object; a local `recompile`
-service is the reference consumer).
+[rebrew](https://github.com/maci0/rebrew) uses these images for
+compiler-in-the-loop decompilation. They are packaged separately so that any
+tool can use them without rebrew. The reference consumer is a local `recompile`
+service, which takes C source and a toolchain id and returns the object.
 
 ## Status
 
@@ -96,35 +93,35 @@ packages at exact versions from a dated snapshot archive (snapshot.debian.org,
 snapshot.ubuntu.com, timestamps in the base Dockerfiles); the images keep those
 sources for their toolchain packages. On Ubuntu, APT can also fetch a package
 file from the Ubuntu archive and verifies it against the signed snapshot index.
-Naming is normalized everywhere: a toolchain
-lives in `<family>/<version>-<platform>` (platform suffixes such as `win16`,
-`win32`, `linux-x64`, `msdos`, a CPU such as `z80`, or the console: `n64`,
-`ps1`, `ps2`, `gba`, `nds`, `3ds`, `psp`, `gc`, `wii`, `wiiu`, `dreamcast`,
-`saturn`, `x360`, `switch`; the catalog lists every one), its
-manifest key in `sources.json` is
+
+All names follow one scheme. A toolchain lives in
+`<family>/<version>-<platform>` (platform suffixes such as `win16`, `win32`,
+`linux-x64`, `msdos`, a CPU such as `z80`, or the console: `n64`, `ps1`, `ps2`,
+`gba`, `nds`, `3ds`, `psp`, `gc`, `wii`, `wiiu`, `dreamcast`, `saturn`, `x360`,
+`switch`; the catalog lists every one), its manifest key in `sources.json` is
 `<family>-<version>[-<variant>]`, and its image tag is
-`<PREFIX>/<family>:<version>-<platform>`.  Every profile may also carry
-`aliases`: the decomp.me ids and pre-normalization rebrew names
-(`mwcc_233_163`, `ido7.1`, `shc-v5.1r13`, `ee-gcc2.95.3-136`, ...), so
-`./build.sh <alias>` resolves to the same canonical dir; an alias that would
-shadow a profile name or a second dir is rejected at startup. The required bases are built first, then the
-toolchain images build in parallel (`REBREW_BUILD_JOBS` concurrent builds,
-default 4; set it to 1 for strictly sequential): each build downloads its
-pinned source tarball, so a full sweep is network-bound and parallelism cuts
-wall-clock roughly by the job count.  Every image is self-contained; no extra inputs
-are needed.
+`<PREFIX>/<family>:<version>-<platform>`. Every profile may also carry
+`aliases`: the decomp.me ids and pre-normalization rebrew names (`mwcc_233_163`,
+`ido7.1`, `shc-v5.1r13`, `ee-gcc2.95.3-136`, ...), so `./build.sh <alias>`
+resolves to the same canonical dir; an alias that would shadow a profile name or
+a second dir is rejected at startup.
+
+The required bases are built first, then the toolchain images build in parallel
+(`REBREW_BUILD_JOBS` concurrent builds, default 4; set it to 1 to build one at a
+time). Each build downloads its pinned source tarball, so a full sweep is
+limited by the network, and parallel builds cut the elapsed time roughly by the
+job count. The images need no other inputs.
 
 ## Static analysis
 
-The repo's own glue is checked by three analyzers; `make lint` runs them
-all and must stay green.  Both `make lint` and the behavioral `make test`
-are CI gates (`.github/workflows/lint.yml`), so findings and contract
-breaks block merges.  The environment
-is pinned twice over: tool versions are exact-pinned in `pyproject.toml`'s
-`[dependency-groups]` (`lint`) and fully resolved (with sha256 hashes for
-every artifact) in the committed `uv.lock`.  CI installs with
-`uv sync --group lint --locked`, so local runs and CI get byte-identical,
-hash-verified packages or fail loudly on drift:
+Three analyzers check the scripts and Python in this repository, and `make lint`
+runs all three. CI runs both `make lint` and `make test`
+(`.github/workflows/lint.yml`), so a finding or a failed test blocks a merge.
+Tool versions are pinned exactly in `pyproject.toml`'s `[dependency-groups]`
+(`lint`) and resolved in full, with sha256 hashes for every artifact, in the
+committed `uv.lock`. CI installs with `uv sync --group lint --locked`, so local
+runs and CI get byte-identical, hash-verified packages, and a mismatch fails the
+install. The analyzers are:
 
 - **shellcheck** over every `.sh` script (`enable=all` via `.shellcheckrc`;
   the two disabled style codes are recorded there with their reasons).
@@ -140,52 +137,51 @@ hash-verified packages or fail loudly on drift:
 resolve (scheduled weekly in CI, since an upstream deleting an asset must not
 look like a broken manifest).
 
-`make images` checks images already built: each one's build history must
-verify the sha256 of every download its recipe fetches, and no two entries
-may hold byte-identical compiler binaries unless one declares the other in
-`same_compiler_as` (one compiler under two ids, identical objects: the
-product versions `msvc-1.52` and `msvc-1.5`, or `msvc-6.0-sp1` and
-`msvc-6.0`, whose service pack left the compiler alone) or `variant_of`,
-which it then verifies.  It
-reads the local engine, or a registry with `make images REGISTRY=<url>`
+`make images` checks images already built: each one's build history must verify
+the sha256 of every download its recipe fetches, and no two entries may hold
+byte-identical compiler binaries unless one declares the other in
+`same_compiler_as` (one compiler under two ids, identical objects: the product
+versions `msvc-1.52` and `msvc-1.5`, or `msvc-6.0-sp1` and `msvc-6.0`, whose
+service pack left the compiler alone) or `variant_of`, which it then verifies.
+It reads the local engine, or a registry with `make images REGISTRY=<url>`
 (manifest and config only, so the binary comparison needs local images: each
-entry installs under its own `/opt` root, so a layer digest cannot stand in
-for the files).  Against local images it also compiles a one-function source
-in each, without network, and fails an object whose machine or code width
-disagrees with the row's `arch` and `bits` (`WRONG-TARGET`).
-A tag built before a re-pin keeps serving the old compiler until it is
-rebuilt; this is the check that sees it.  Run it before publishing.
+entry installs under its own `/opt` root, so a layer digest cannot stand in for
+the files). Against local images it also compiles a one-function source in each,
+without network, and fails an object whose machine or code width disagrees with
+the row's `arch` and `bits` (`WRONG-TARGET`). A tag built before a re-pin keeps
+serving the old compiler until it is rebuilt, and this check finds it. Run it
+before publishing.
 
-`make smoke` is the Docker-requiring counterpart: it builds one image per
-runtime class. A valid fixture must produce exactly its declared artifact.
-A malformed fixture must fail and leave no artifacts, and so must a valid C
-fixture after an `#error` line or a missing include. The IDO 5.3 and 7.1
-profiles warn on `#error` and compile, as the originals do, so they get only
-the include. It is not part of
+`make smoke` needs Docker. It builds one image per runtime class. A valid
+fixture must produce exactly its declared artifact. A malformed fixture must
+fail and leave no artifacts, and so must a valid C fixture after an `#error`
+line or a missing include. The IDO 5.3 and 7.1 profiles warn on `#error` and
+compile, as the originals do, so they get only the include. It is not part of
 `make test` because it needs network and, for the dosemu2 family, `/dev/kvm`
-(skipped with a line where it is missing).  On an engine whose default
-seccomp profile refuses 32-bit sockets (Docker 29.4.2), it runs the Wine cases
-with `--security-opt seccomp=unconfined` and says so; its last line counts the
-cases that ran, ran unconfined, were skipped and failed.
+(skipped with a line where it is missing). On an engine whose default seccomp
+profile refuses 32-bit sockets (Docker 29.4.2), it runs the Wine cases with
+`--security-opt seccomp=unconfined` and says so; its last line counts the cases
+that ran, ran unconfined, were skipped and failed.
 
-Behavioral tests (`make test`) pin the contracts: the wrapper
-runner/watchdog behavior via stub runners; the image matrix itself (every Dockerfile has a complete manifest pin that also
-appears inside it, the OCI labels, the `/opt` install root, the non-root
-runtime user and the shared wrapper helpers); and the generated
-[toolchain catalog](docs/TOOLCHAINS.md), which fails when `make docs` has
-not been re-run after a manifest change.  They also pin the generation
-direction: every Dockerfile and wrapper is rendered from `sources.json` by
-`make generate`, and a test fails when a committed one differs from its
-rendering; a hand edit is a change to the wrong file.
+`make test` checks the behavior of the wrappers and images:
+
+- Stub runners test the wrappers' runner and watchdog behavior.
+- Every Dockerfile must have a complete manifest pin that also appears inside
+  it, the OCI labels, the `/opt` install root, the non-root runtime user and the
+  shared wrapper helpers.
+- The generated [toolchain catalog](docs/TOOLCHAINS.md) must match the manifest.
+  Run `make docs` after a manifest change.
+- Every generated Dockerfile and wrapper must match what `make generate` renders
+  from `sources.json`. Edit `sources.json` and not the generated file.
 
 After editing Python config locally, `uv sync --group lint --locked` (or
 just `uv run make lint`) reproduces exactly what CI installs.
 
 ## Use
 
-Every image's ENTRYPOINT is the compiler wrapper; the container sees your
-source through `/work` (bind-mount your dir, `-w /work`), flags and source
-follow, and the artifact lands back in the mounted dir.
+Every image's ENTRYPOINT is the compiler wrapper. Bind-mount your directory at
+`/work` with `-w /work`, then pass the flags and the source. The artifact is
+written to the mounted directory.
 
 Images drop to the unprivileged user `rebrew` (uid/gid 1000), so the mounted
 directory must be readable **and writable** by that uid: a `0700` scratch dir
@@ -254,29 +250,27 @@ docker run --rm -v "$PWD":/work -w /work rebrew/clang:4.0.1-switch -c f.c -o f.o
 ```
 
 The PE-driving wrappers (the 32-bit MSVC/Borland images and the MinGW images)
-run the compiler through `rebrew_run`, which dispatches
-on the `REBREW_RUNNER` env var: `wine` (default, full Wine; most
-compatible) or `wibo` (the minimal [decompals/wibo](https://github.com/decompals/wibo)
-PE loader baked into the base image; an order of magnitude faster to start,
-good for plain console compilers, but it only implements a subset of Win32;
-if a tool misbehaves, fall back to wine).  The native images (Watcom, GCC,
-Clang, IDO) exec their compiler directly.  The 16-bit DOSBox toolchains
-always use DOSBox and ignore `REBREW_RUNNER`.
+run the compiler through `rebrew_run`, which dispatches on the `REBREW_RUNNER`
+env var: `wine` (default, full Wine; most compatible) or `wibo` (the minimal
+[decompals/wibo](https://github.com/decompals/wibo) PE loader included in the
+base image). wibo starts an order of magnitude faster and suits plain console
+compilers, but it implements only a subset of Win32. If a tool misbehaves, use
+wine. The native images (Watcom, GCC, Clang, IDO) exec their compiler directly.
+The 16-bit DOSBox toolchains always use DOSBox and ignore `REBREW_RUNNER`.
 
-PE loaders and headless DOSBox runs use a watchdog so a hung
-compile fails loudly instead of blocking forever (the native Watcom entrypoint
-is capped by the same knob):
-`REBREW_RUNNER_TIMEOUT` / `REBREW_DOSBOX_TIMEOUT` cap a run in seconds
-(default 600); on expiry the wrapper exits with an explicit error naming
-the knob.
+PE loaders and headless DOSBox runs have a watchdog, so a hung compile fails
+instead of blocking forever. `REBREW_RUNNER_TIMEOUT` and `REBREW_DOSBOX_TIMEOUT`
+cap a run in seconds (default 600). `REBREW_RUNNER_TIMEOUT` also caps the native
+Watcom entrypoint. When the time runs out, the wrapper exits with an error that
+names the variable.
 
-The wrapper validates the source (`rebrew_pick_source`) and forwards every
-other argument to the compiler verbatim, so any flag set works, except the
-Delphi `dcc` wrapper, which runs DCC with a fixed configuration baked into
-the image and ignores extra arguments.  Artifacts are named after the source
-(`.obj`/`.o`/`.exe`), FAT-uppercased for the DOSBox runtimes (`f.OBJ`).
-Three console toolchains produce something other than a linked object in one
-step, and ship the converter the decomp flows use next:
+The wrapper validates the source (`rebrew_pick_source`) and forwards every other
+argument to the compiler verbatim, so any flag set works, except the Delphi
+`dcc` wrapper, which runs DCC with a fixed configuration from the image and
+ignores extra arguments. Artifacts are named after the source
+(`.obj`/`.o`/`.exe`), FAT-uppercased for the DOSBox runtimes (`f.OBJ`). Three
+console toolchains produce something other than a linked object in one step, and
+ship the converter the decomp flows use next:
 
 - `agbcc`/`agbccpp`/agbcc-FE8J emit assembly (`-O2 f.c -o f.s`);
 - `shc` emits a Hitachi ROF object (`shc f.c -cpu=sh4 -endian=little
@@ -314,50 +308,47 @@ Zine uses its guest clock for
 
 The [2026-10-25 ingestion report](docs/RELATED-WORK.md#ingestion-and-repairs--2026-10-25) records the latest additions, consumer coverage and matching limits.
 
-- **[docs/TOOLCHAINS.md](docs/TOOLCHAINS.md)**: the full catalog, with every image
-  tag, its entrypoint, how it runs (native / wine / wibo / DOSBox), its
-  aliases, the pinned source and any second-step caveat.  **Generated** from
-  `sources.json` + the Dockerfiles by `make docs`, and verified by
-  `make test`, so it cannot drift from the images.
-- **[tools/decompme_drift.py](tools/decompme_drift.py)**: how this catalogue
-  stands against decomp.me's: which of its compiler ids resolve to an image
-  here, how many pin the same upstream artifact, and which ids are not
-  provided.  Every gap is declared in the tool with a reason, so a change on
-  their side fails rather than passing unnoticed.  Needs network; not part of
-  `make test`.
-- **[docs/PROVENANCE.md](docs/PROVENANCE.md)**: where every pinned download
-  comes from, which upstreams are our own preservation repos, the licence
-  class of each, and the catalogued-but-not-shipped list with its reasons.
-  **Generated** from the manifest, with a test that fails on an undocumented
-  upstream.
-- **[docs/ADDING-TOOLCHAIN.md](docs/ADDING-TOOLCHAIN.md)**: how to add a toolchain:
-  where to find preserved compilers, how to pin them (and what the contract
-  tests enforce), the naming rules, which wrapper to pick, the traps
-  (flat old-GCC dumps, 32-bit i386 drivers, LMGR licensing, backslash-eating
-  `echo`), and the build-and-prove checklist.
-- **[docs/RELATED-WORK.md](docs/RELATED-WORK.md)**: how Compiler Explorer
-  ("godbolt") organises the same problem (its YAML install list, shared
-  compiler tree and per-compiler properties) and where this repo's
-  image-per-toolchain model differs on purpose. Dated audits record upstream
+- [docs/TOOLCHAINS.md](docs/TOOLCHAINS.md): the full catalog, with every image
+  tag, its entrypoint, how it runs (native, wine, wibo or DOSBox), its aliases,
+  the pinned source and any second step its output needs. `make docs` generates
+  it from `sources.json` and the Dockerfiles, and `make test` fails when it is
+  out of date.
+- [tools/decompme_drift.py](tools/decompme_drift.py): compares this catalogue
+  with decomp.me's. It reports which of its compiler ids resolve to an image
+  here, how many pin the same upstream artifact, and which ids are not provided.
+  Every gap is declared in the tool with a reason, so a change on their side
+  makes it fail. It needs network access and is not part of `make test`.
+- [docs/PROVENANCE.md](docs/PROVENANCE.md): where every pinned download comes
+  from, which upstreams are our own preservation repos, the licence class of
+  each, and the toolchains that are catalogued but not shipped, with reasons. It
+  is generated from the manifest, and a test fails on an undocumented upstream.
+- [docs/ADDING-TOOLCHAIN.md](docs/ADDING-TOOLCHAIN.md): how to add a toolchain.
+  It covers where to find preserved compilers, how to pin them and what the
+  tests enforce, the naming rules, which wrapper to pick, known problems (flat
+  old-GCC dumps, 32-bit i386 drivers, LMGR licensing, backslashes in `echo`),
+  and the build and test checklist.
+- [docs/RELATED-WORK.md](docs/RELATED-WORK.md): how Compiler Explorer
+  ("godbolt") handles the same problem (its YAML install list, shared compiler
+  tree and per-compiler properties) and where this repository's
+  image-per-toolchain model differs by design. Dated audits record upstream
   changes, build health, consumer coverage and candidates for ingestion;
   [the latest audit](docs/RELATED-WORK.md#audit-and-wider-source-search--2026-10-25)
   includes candidate source pins and current blockers.
-- **[sources.json](sources.json)**: the manifest itself, holding per toolchain the
-  pinned `url` + `sha256` (+ `commit` for branch pins), archive `layout`,
-  secondary pins, `aliases` and the consumer fields (`flags_style`,
-  `arg_style`, `obj_ext`, `bits`, `tool_root`, and `arch` where the platform
-  names none).  `build.sh` validates it in both directions before any image
-  is built.
-- **[toolchains.json](toolchains.json)**: the generated release artifact for
-  consumers: every profile with its pin, image tag, target, runtime class,
-  entrypoint, aliases and consumer fields.  **Generated** from `sources.json`
-  + the Dockerfiles by `make docs` and verified by `make test`; consumers
-  vendor it by sha256 instead of keeping another copy of the manifest.
-  A row is a recipe and the tag `./build.sh` gives its image; it does not
-  say the image is published anywhere.  A deployment runs the ids whose
-  images its runtime holds (`make images` lists them).
-  [toolchains.json.sha256](toolchains.json.sha256) beside it is that sha256
-  in `sha256sum -c` form, generated and checked with it.
+- [sources.json](sources.json): the manifest, holding per toolchain the pinned
+  `url` + `sha256` (+ `commit` for branch pins), archive `layout`, secondary
+  pins, `aliases` and the consumer fields (`flags_style`, `arg_style`,
+  `obj_ext`, `bits`, `tool_root`, and `arch` where the platform names none).
+  `build.sh` validates it in both directions before any image is built.
+- [toolchains.json](toolchains.json): the generated release artifact for
+  consumers. It lists every profile with its pin, image tag, target, runtime
+  class, entrypoint, aliases and consumer fields. `make docs` generates it from
+  `sources.json` and the Dockerfiles, and `make test` verifies it. Consumers
+  vendor it by sha256 instead of keeping another copy of the manifest. A row is
+  a recipe and the tag `./build.sh` gives its image; it does not say the image
+  is published anywhere. A deployment runs the ids whose images its runtime
+  holds (`make images` lists them).
+  [toolchains.json.sha256](toolchains.json.sha256) beside it is that sha256 in
+  `sha256sum -c` form, generated and checked with it.
 
 ### Vendoring toolchains.json
 
@@ -379,24 +370,25 @@ Releases before 1.16.0 publish `toolchains.json` only (1.15.0's sha256 is
 
 ## Sources & provenance
 
-**[docs/PROVENANCE.md](docs/PROVENANCE.md)** is the generated provenance and
-licensing record: every upstream, what it hosts, its licence class and how
-many toolchains it supplies, plus the catalogued-but-not-shipped list with
-its reasons.  `make test` fails when a pinned download's upstream is not
-documented there, so provenance cannot drift.
+[docs/PROVENANCE.md](docs/PROVENANCE.md) is the generated provenance and
+licensing record. It lists every upstream, what it hosts, its licence class and
+how many toolchains it supplies, and the toolchains that are catalogued but not
+shipped, with reasons. `make test` fails when a pinned download's upstream is
+not documented there.
 
-The chain is: original vendor media → preservation repos → sha256-pinned
-downloads → images.  Two preservation orgs supply most of the PC compilers:
+Images are built from sha256-pinned downloads. The preserved vendor compilers
+come from preservation repos that hold copies of the original media. Two
+preservation organizations supply most of the PC compilers:
 
-- **[`archaic-msvc`](https://github.com/archaic-msvc)** (community-run): the archived 32-bit
-  Microsoft VC++ trees (`msvc1000`, `msvc1100`, `msvc200`, `msvc410`,
-  `msvc420`, `msvc500(+sp1..sp3)`, `msvc600(+sp5, sp5_vcpp, sp6)`,
-  `msvc700(+sp1)`, `msvc710_sp1`, `msvc800(+sp1)`, `msvc900`): MSVC 2.0–11.0
-  and every service pack available there.
-- **[`archaic-toolchains`](https://github.com/archaic-toolchains)** (our own): the
-  reconstructed 16-bit trees and the Borland/Delphi media (`msvc10`,
-  `msvc15`, `msvc152`, `msvc210`, `msvc400`, `msvc600_sp{1,2,3,4}`, `msvc900_sp1`,
-  `tc20`, `tc31`, `borlandc55`, `delphi10`).
+- [`archaic-msvc`](https://github.com/archaic-msvc) (community-run): the
+  archived 32-bit Microsoft VC++ trees (`msvc1000`, `msvc1100`, `msvc200`,
+  `msvc410`, `msvc420`, `msvc500(+sp1..sp3)`, `msvc600(+sp5, sp5_vcpp, sp6)`,
+  `msvc700(+sp1)`, `msvc710_sp1`, `msvc800(+sp1)`, `msvc900`): MSVC 2.0–11.0 and
+  every service pack available there.
+- [`archaic-toolchains`](https://github.com/archaic-toolchains) (our own): the
+  reconstructed 16-bit trees and the Borland/Delphi media (`msvc10`, `msvc15`,
+  `msvc152`, `msvc210`, `msvc400`, `msvc600_sp{1,2,3,4}`, `msvc900_sp1`, `tc20`,
+  `tc31`, `borlandc55`, `delphi10`).
 
 `sources.json` records, per toolchain: the pinned download URL, sha256,
 the git commit the pin was taken from, layout and any aliases.  The community compiler ids and
@@ -407,85 +399,85 @@ Notes on selected families follow. The generated
 [provenance record](docs/PROVENANCE.md) lists every upstream and the
 [catalog](docs/TOOLCHAINS.md) every profile and pin.
 
-- **MSVC 1.0–12.0 Update 4**: `archaic-msvc` (github.com/archaic-msvc) preservation
+- **MSVC 1.0–12.0 Update 4.** `archaic-msvc` (github.com/archaic-msvc) preservation
   repos, plus `archaic-toolchains/msvc210` (a copy of `archaic-msvc/msvc210`),
   `archaic-toolchains/msvc400` and the `archaic-toolchains`
   service-pack repos (`msvc600_sp{1,2,3,4}`, `msvc900_sp1`); VC 6.0 SP3/SP4
   from the decomp.me `msvc6.3`/`msvc6.4` releases (sha-verified byte-identical
   to the official SP4 CD).
-- **16-bit MSVC 1.0/1.5/1.52**: reconstructed from the original Microsoft
+- **16-bit MSVC 1.0/1.5/1.52.** Reconstructed from the original Microsoft
   media; archive.org `en_vc152` / `en_vc152_202512`, WinWorld's VC 1.0
   3.5" floppy set (SZDD payloads decompressed).
-- **Turbo C 1.0, Turbo C++ 1.0, Microsoft C 3.0/4.0/5.0 and QuickC 1.0/2.0/2.51**:
-  eight DOSBox profiles added in 1.20.0 from the pinned
+- **Turbo C 1.0, Turbo C++ 1.0, Microsoft C 3.0/4.0/5.0 and QuickC 1.0/2.0/2.51.**
+  Eight DOSBox profiles added in 1.20.0 from the pinned
   [davidly/dos_compilers tree](https://github.com/davidly/dos_compilers/tree/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad).
   Microsoft C 3.0 and 4.0 use K&R C for the compile smoke. The remaining
   requests are tracked in [issue #1](https://github.com/maci0/recompile-toolchains/issues/1).
-- **Turbo C 2.0/3.1, Delphi 1.0**: archive.org `turboc20`, `turboc3.1_202112`,
+- **Turbo C 2.0/3.1, Delphi 1.0.** archive.org `turboc20`, `turboc3.1_202112`,
   `delphi10` items.
-- **Borland C++ 5.5**: archive.org `BorlandC55` (official free tools).
-- **MinGW-w64 GCC 14.2.0/16.2.0**: `niXman/mingw-builds-binaries` release
+- **Borland C++ 5.5.** archive.org `BorlandC55` (official free tools).
+- **MinGW-w64 GCC 14.2.0/16.2.0.** `niXman/mingw-builds-binaries` release
   assets (i686-w64-mingw32 target, `.7z`); the driver is a Windows PE binary,
   so the image runs it under wine.
-- **GNU GCC 12.3.0/14.2.0/16.2.0**: `ftp.gnu.org` release tarballs, compiled C-only
+- **GNU GCC 12.3.0/14.2.0/16.2.0.** `ftp.gnu.org` release tarballs, compiled C-only
   inside the image (`--enable-languages=c --disable-bootstrap
   --disable-multilib --with-system-zlib`).
-- **Clang 16.0.4/18.1.8**: LLVM's official prebuilt x86_64 Linux release
+- **Clang 16.0.4/18.1.8.** LLVM's official prebuilt x86_64 Linux release
   tarballs (`clang+llvm-*`); 16.0.4 is the newest 16.x with an x86_64 Linux
   asset (16.0.5/16.0.6 published aarch64 and powerpc64le only).
-- **Watcom 32-bit**: the project's CI snapshot (moving tag, re-pinned).
+- **Watcom 32-bit.** The project's CI snapshot (moving tag, re-pinned).
   **Watcom 16-bit** (`wcc`) pins the dated `2026-09-01-Build` release instead:
   the moving-tag snapshot recorded for the 32-bit image no longer hashes to
   its pin upstream, and a dated release asset stays valid.
-- **IDO 5.3/7.1 (N64)**: `decompals/ido-static-recomp` v1.2 release assets
+- **IDO 5.3/7.1 (N64).** `decompals/ido-static-recomp` v1.2 release assets
   (statically recompiled SGI compilers, native Linux x86_64).
-- **GCC 2.6.3/2.8.1/2.95.2 (PS1)**: `decompals/old-gcc` release 0.17 assets;
+- **GCC 2.6.3/2.8.1/2.95.2 (PS1).** `decompals/old-gcc` release 0.17 assets;
   statically linked x86_64 builds of the psx-flavour compilers (commit-pinned
   source, `b74211c9`).
-- **PSY-Q 4.5 (PS1)**: the SDK's gcc 2.8.1-psx compiler from `decompals/old-gcc`
+- **PSY-Q 4.5 (PS1).** The SDK's gcc 2.8.1-psx compiler from `decompals/old-gcc`
   plus the psyq_4.5 headers/libs from the SHA-256-pinned
   `archaic-toolchains/psyq` SDK release asset.
-- **agbcc / agbccpp (GBA)**: the `pret/agbcc` `release` asset and the
+- **agbcc / agbccpp (GBA).** The `pret/agbcc` `release` asset and the
   `notyourav/agbcc` `cp`-tag asset (the C++ frontend lives in the fork).
   Both tags are rebuilt on pushes to their branches; moving tags, re-pinned
   on drift.
-- **MWCC 2.3.3 b163 (GC) / 2.4.7 92p1 (Wii)**: the dated
+- **MWCC 2.3.3 b163 (GC) / 2.4.7 92p1 (Wii).** The dated
   `files.decomp.dev/compilers_20251015.zip` bundle (`GC/1.2.5` and `GC/2.0p1`
   subtrees, per decompme/compilers' mappings); Windows PE binaries run under
   wine/wibo.
-- **MWCPS2 3.0.3 (PS2)**: the `mwcps2-3.0.3-020716` release asset from
+- **MWCPS2 3.0.3 (PS2).** The `mwcps2-3.0.3-020716` release asset from
   `decompme/compilers` (flat tarball; build 020716 is the correctly labelled
   3.0.3); Windows PE, wine/wibo.
-- **GCC 2.7.2 KMC (N64)**: `decompals/mips-gcc-2.7.2` + `mips-binutils-2.6`
+- **GCC 2.7.2 KMC (N64).** `decompals/mips-gcc-2.7.2` + `mips-binutils-2.6`
   release assets (static x86_64, target `mips-mips-gnu`).
-- **GCC 2.96 Camelot (GBA)**: `SBird1337/camelot-gcc` 2.96 release asset
+- **GCC 2.96 Camelot (GBA).** `SBird1337/camelot-gcc` 2.96 release asset
   (`arm-elf`, complete `--prefix=/usr/local` tree).
-- **EE-GCC 2.95.3-136 / IOP-GCC 2.8.1 (PS2)**: `decompme/compilers` release
+- **EE-GCC 2.95.3-136 / IOP-GCC 2.8.1 (PS2).** `decompme/compilers` release
   assets (EE is a Windows PE driver; IOP is a native Linux driver with its
   own `mipsel-scei-elfl` prefix tree).
-- **SHC 5.1r13 (Dreamcast)**: `decompme/compilers` release asset (Hitachi
+- **SHC 5.1r13 (Dreamcast).** `decompme/compilers` release asset (Hitachi
   SuperH PE tools) plus the revision-pinned `rof2elf.py` gist.
 - **MWCC 2.4.2 b81 (GC) / 4.3 b213 (Wii), ProDG 3.9.3 (GC), MSVC PPC for
-  Xbox 360**: the same dated `files.decomp.dev/compilers_20251015.zip`
+  Xbox 360.** The same dated `files.decomp.dev/compilers_20251015.zip`
   bundle (`GC/1.3.2`, `Wii/1.7`, `ProDG/3.9.3`, `X360/16.00.11886.00`
   subtrees); Windows PE, wine/wibo.
-- **MSVC PPC 16.00.10224 (Xbox 360)**: `X360/16.00.10224.00` of the later
+- **MSVC PPC 16.00.10224 (Xbox 360).** `X360/16.00.10224.00` of the later
   `files.decomp.dev/compilers_20260305.zip`, from our copy in
   `archaic-toolchains/decompdev-compilers`.
-- **MSVC PPC 14.00.4609 (Xbox 360)**: nine files from the archive.org item
+- **MSVC PPC 14.00.4609 (Xbox 360).** Nine files from the archive.org item
   `compiler-msvc-ppc-14.00.4609-xbox360`, whose uploader does not name the
   original source, from our copies in `archaic-toolchains/xbox360-msvc-4609`.
   The item lacks `1033/clui.dll`, `pgodb80.dll` and
   `tlbref.dll`, without which the compiler does not start; they come from
   the 14.00.2110 and 16.00.10224 trees of the bundle above.
-- **ProDG 3.9.3p (GC)**: `ProDG/3.9.3p` of
+- **ProDG 3.9.3p (GC).** `ProDG/3.9.3p` of
   `dbalatoni13/compilers` `compilers_20261205.zip` (our copy:
   `archaic-toolchains/dbalatoni13-compilers`), a community patch of
   3.9.3 (three bytes in `cc1` and in `cc1plus`).
-- **GCC 2.91.60-psx (PS1)**: egcs 1.1.1 from `gcc.gnu.org`, built in the
+- **GCC 2.91.60-psx (PS1).** egcs 1.1.1 from `gcc.gnu.org`, built in the
   image with the psx patches and configuration of `decompals/old-gcc`
   (`cf70ec5`), which has no release carrying it.
-- **Clang 3.9.1/4.0.1/8.0.0/9.0.0 (Switch)**: LLVM's official prebuilt x86_64
+- **Clang 3.9.1/4.0.1/8.0.0/9.0.0 (Switch).** LLVM's official prebuilt x86_64
   Linux tarballs from `releases.llvm.org` (the corresponding GitHub releases
   carry no binary assets).  Those builds link `libtinfo.so.5`, which bookworm
   no longer ships: 3.9.1/4.0.1 are satisfied by the soname symlink, while
@@ -494,37 +486,37 @@ Notes on selected families follow. The generated
   compilers that write x86-64 objects by default, so the wrappers pass
   `-target aarch64-linux-elf` (decomp.me's Switch target) ahead of the
   caller's arguments; a later `-target` overrides it.
-- **MWCCARM (NDS ARM9) / ARM Compiler (3DS)**: the decompme/compilers
+- **MWCCARM (NDS ARM9) / ARM Compiler (3DS).** The decompme/compilers
   `mwccarm.zip` and `armcc.zip` bundles (version → subtree mappings taken
   from decompme/compilers' generated Dockerfiles and recorded in each
   profile's `layout`); the NDS images also install the zip's shared
   `license.dat`.  Windows PE, wibo by default.
-- **MWCCPSP (PSP)**: the `mwccpsp_3.0.1_210` decompme/compilers release
+- **MWCCPSP (PSP).** The `mwccpsp_3.0.1_210` decompme/compilers release
   asset; Windows PE, wibo by default (its LMGR licensing path fails under
   wine).
-- **CodeWarrior R4/R5 (PS1)**: `cc_mips.dll` from the two raw disc images in
+- **CodeWarrior R4/R5 (PS1).** `cc_mips.dll` from the two raw disc images in
   `archaic-toolchains/codewarrior-ps1`. The compiler is an IDE
   plugin with no command line, so the image builds `mwccwrap`
   (`ThirstyWraith/mwccwrap`, commit `1c58d68`) with `patches/mwccwrap.patch`
   and calls the plugin through it.
-- **CodeWarrior R1/R1 FC4/R2/R3.02 (Dreamcast)**: four compilers from one
+- **CodeWarrior R1/R1 FC4/R2/R3.02 (Dreamcast).** Four compilers from one
   300 MB archive in `archaic-toolchains/codewarrior-dreamcast`. R2 and R3.02 ship the
   command-line `mwshc.exe` and its generic `license.dat`; the two R1 builds
   are IDE plugins and use the patched `mwccwrap`.
-- **Green Hills 5.3.22 (Wii U)**: the `ghs5.3.22` decompme/compilers release
+- **Green Hills 5.3.22 (Wii U).** The `ghs5.3.22` decompme/compilers release
   asset (PowerPC `bin/cxppc.exe` toolset); Windows PE, wine/wibo.
-- **IDO 5.2/6.0 (N64)**: `LLONSIT/qemu-irix-helpers` tarballs at branch
+- **IDO 5.2/6.0 (N64).** `LLONSIT/qemu-irix-helpers` tarballs at branch
   commit `d577d165`; the genuine IRIX IDO executables plus the static
   `qemu-irix` user-mode emulator (the image needs `libglib2.0-0` for it).
-- **GCC 2.8.1 papermario (N64)**: `pmret/gcc-papermario` and
+- **GCC 2.8.1 papermario (N64).** `pmret/gcc-papermario` and
   `pmret/binutils-papermario` release assets, merged into one directory the
   wrapper points `-B` at.
-- **PSY-Q 4.6 (PS1)**: the `mkst/esa` `psyq-binaries` release (the genuine
+- **PSY-Q 4.6 (PS1).** The `mkst/esa` `psyq-binaries` release (the genuine
   Sony `CCPSX.EXE` + `psyq.ini`) and the decompme/compilers
   `psyq-obj-parser`; the wrapper writes the drive-letter `SN.INI` CCPSX
   requires in the working directory.
-- **agbcc FE8J (GBA)**: the `laqieer/agbcc` `fe8j-v1` release asset.
-- **SHC 5.1r08/5.1r11 (Dreamcast)**: `decompme/compilers` release assets
+- **agbcc FE8J (GBA).** The `laqieer/agbcc` `fe8j-v1` release asset.
+- **SHC 5.1r08/5.1r11 (Dreamcast).** `decompme/compilers` release assets
   (r08 ships uppercase `SHC.EXE`) plus the revision-pinned `rof2elf.py` gist.
 
 Upstream entries that do not produce a working image here, such as
@@ -538,20 +530,19 @@ image bytes.
 
 ## Copyright
 
-The compiler binaries and media are **proprietary** (Microsoft / Borland /
-Watcom / Sony / Nintendo / Sega / SN Systems / Silicon Graphics) and are
-*not* in this repository.  What's here is our own build
-glue: Dockerfiles, wrapper scripts, the shared base image and the manifest;
-all MIT.  The GCC-derived console compilers (ido-static-recomp, old-gcc,
-agbcc, Camelot gcc, EE/IOP-GCC) are GPL and fetched from their community
-rebuild repos at build time.
+The compiler binaries and media are **proprietary** (Microsoft, Borland, Watcom,
+Sony, Nintendo, Sega, SN Systems, Silicon Graphics) and are *not* in this
+repository. This repository contains our own Dockerfiles, wrapper scripts,
+shared base image and manifest, all under the MIT licence. The GCC-derived
+console compilers (ido-static-recomp, old-gcc, agbcc, Camelot gcc, EE/IOP-GCC)
+are GPL and fetched from their community rebuild repos at build time.
 
 The 16-bit toolchains ultimately derive from scans of the original media
-(archive.org items and WinWorld floppy sets noted under Sources &
-provenance; abandonware; obtaining or using them is at your own
-discretion).  The builds fetch the reconstructed trees from the
-community-run `archaic-msvc`, `archaic-toolchains` and `davidly/dos_compilers`
-GitHub repos, pinned by sha256 in `sources.json`; see also the provenance notes in the
+(archive.org items and WinWorld floppy sets noted under Sources & provenance).
+They are abandonware, and obtaining or using them is at your own discretion. The
+builds fetch the reconstructed trees from the community-run `archaic-msvc`,
+`archaic-toolchains` and `davidly/dos_compilers` GitHub repos, pinned by sha256
+in `sources.json`; see also the provenance notes in the
 [rebrew TOOLCHAIN docs](https://github.com/maci0/rebrew/blob/main/docs/TOOLCHAIN.md).
 
 The Wine base includes pinned libfaketime 0.9.13 libraries for both ELF

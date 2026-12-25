@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- The README, the guide to adding a toolchain and three script messages are reworded. No image, pin or catalogue row changes.
 - CI installs uv 0.14.0.
 - The six CodeWarrior images download from our copies in `archaic-toolchains` (release `2026-12-23` of `codewarrior-ps1` and `codewarrior-dreamcast`) instead of archive.org. The files and their sha256 pins are unchanged.
 

@@ -197,7 +197,7 @@ resolve_dir() {
     # fallback would misreport an ambiguous name as a nonexistent one.  The
     # status propagates out of resolve_dir's command substitution and, under
     # set -e, stops the script.
-    echo "ambiguous toolchain name '$arg' — matches multiple families;" \
+    echo "ambiguous toolchain name '$arg': it matches multiple families;" \
       "use a family-qualified path: ${matches[*]}" >&2
     exit 2
   fi
@@ -276,7 +276,7 @@ reap_build() {
     echo "==> built ${JOB_TAGS[0]}"
   else
     status=$?
-    echo "==> FAILED ${JOB_TAGS[0]} — build log:"
+    echo "==> FAILED ${JOB_TAGS[0]}; build log:"
     cat "${JOB_LOGS[0]}"
     if [ "$status" -eq 124 ]; then
       echo "==> build exceeded ${BUILD_TIMEOUT}s (REBREW_BUILD_TIMEOUT)" \

@@ -1006,7 +1006,7 @@ def main(argv: list[str]) -> int:
             if not path.exists() or path.read_text(encoding="utf-8") != text
         ]
         if stale:
-            print("generate: these files are stale — run `make generate`:", file=sys.stderr)
+            print("generate: these files are stale; run `make generate`:", file=sys.stderr)
             for path in stale[:20]:
                 print(f"  {path}", file=sys.stderr)
             return 1

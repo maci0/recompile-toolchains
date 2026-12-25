@@ -199,7 +199,7 @@ also read:
 decomp.me names some of these compilers differently.  Where the images
 are provably the same compiler, the community id is registered as an
 alias (`./build.sh msvc6.5` builds `msvc/6.0-sp5-win32`); where only the
-version matches, the row says so rather than pretending to be a match.
+version matches, the row says so.
 
 | Community id | Image here | Status | Evidence |
 | --- | --- | --- | --- |
@@ -273,7 +273,7 @@ Per-profile pins (URL, sha256, commit) are in the
 ## Catalogued but not shipped
 
 These upstream entries exist but do not currently produce a working
-image here.  Each is a provenance/asset problem, not an oversight:
+image here, each because of a provenance or asset problem:
 
 | Toolchain | Why it is not shipped |
 | --- | --- |

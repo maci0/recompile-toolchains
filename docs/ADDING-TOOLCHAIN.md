@@ -1,8 +1,8 @@
 # Adding a toolchain
 
-A toolchain is three things: a directory, a Dockerfile, and a manifest entry.
-Nothing else; no compiler binaries live in this repo, every image downloads
-its own sha256-verified source at build time.
+A toolchain is a directory, a Dockerfile and a manifest entry. This repository
+holds no compiler binaries. Every image downloads its own sha256-verified source
+at build time.
 
 ```
 <family>/<version>-<platform>/Dockerfile      the image recipe + entrypoint wrapper
@@ -56,7 +56,7 @@ Prefer, in order:
 3. **The vendor/community release asset** (GCC tarballs, LLVM prebuilts,
    `archaic-toolchains` repos, …).
 
-**Know the traps in the big preservation repos.**  `decompals/IDO` is a ~1.5 GB
+**The large preservation repos hold duplicates.** `decompals/IDO` is a ~1.5 GB
 media archive of IRIX IDO installs, not a per-toolchain source: the IRIX trees
 we actually pin come as individual tarballs from `LLONSIT/qemu-irix-helpers`
 (`ido5.2.tar.xz`, `ido5.3_c++.tar.xz`, `ido6.0.tar.xz`, `ssb_ido5.3.tar`, …).
@@ -64,42 +64,41 @@ That archive was inventoried (38,464 entries) so nobody has to download it
 again: its IDO 5.3 tree is byte-identical to what we ship (`driver`
 `e197752a2c21`), its IRIX4 content is the already-documented 4.1.1 subtree, and
 **no Pascal front end exists anywhere in it** (`pc`/`pascal` appear in no path
-or product manifest), so it cannot unblock `ido5.3Pascal`/`ido7.1Pascal`.  The
+or product manifest), so it cannot unblock `ido5.3Pascal`/`ido7.1Pascal`. The
 only trees in it that we do not already ship are **IDO 5.1** (*Ansi C 3.17* +
-*Development System 5.1*) and the **C++ Translator 4.0** cfront, both would
-need the whole 1.5 GB archive as their pin, and neither backs a community id, so
-they are deliberately unshipped.
-`qemu-irix-helpers` also publishes near-duplicate containers of the same tree:
-`ido6.0.tar.gz` is `ido6.0.tar.xz` minus the bundled emulator (207 shared files,
-all byte-identical), so diff the file lists before picking one.
+*Development System 5.1*) and the **C++ Translator 4.0** cfront. Both would need
+the whole 1.5 GB archive as their pin, and neither backs a community id, so they
+are not shipped. `qemu-irix-helpers` also publishes near-duplicate containers of
+the same tree: `ido6.0.tar.gz` is `ido6.0.tar.xz` minus the bundled emulator
+(207 shared files, all byte-identical), so diff the file lists before picking
+one.
 
-**Sweep the upstream release's asset list against our pins.**  A catalogued
-id list is not the whole story: `decompme/compilers`' release holds assets the
-catalogue never references.  Diffing `.../releases/expanded_assets/compilers`
-against every URL in `sources.json` surfaced 22 unclaimed names, of which one
-was a new toolchain (**Microsoft C 6.0**, now `msc/6.0-msdos`) and the rest
-were alternate packagings of compilers we already ship.
+**Sweep the upstream release's asset list against our pins.**
+`decompme/compilers`' release holds assets that its catalogue does not
+reference. Diffing `.../releases/expanded_assets/compilers` against every URL in
+`sources.json` surfaced 22 unclaimed names, of which one was a new toolchain
+(**Microsoft C 6.0**, now `msc/6.0-msdos`) and the rest were alternate
+packagings of compilers we already ship.
 
 Before adding a candidate, **check it against what we already ship**: hash the
-compiler binary.  Preservation archives are often the same build under another
+compiler binary. Preservation archives are often the same build under another
 name: `bitch-code/Turbo-C-` is byte-identical to our `borland/3.1-win16`
 (`tcc.exe` `2548e4ba9c88b280`), so it is not a gap; conversely
 `earthsiege2/borland-cpp-ide` turned out to hold **Borland C++ 5.6**, a newer
-build than the 5.5 we had, which is now `borland/5.6-win32`.  A duplicate
-finding is worth recording in the PR/commit, not in the catalog: from this
-repo's own sweeps: `n64_sn272_build0001` is byte-identical to
-`n64_sn272_0001`, the `build0006cygnus` tarball's `cc1n64.exe`/`asn64.exe`
-match `n64_sn272_0006`'s, and decomp.me's `msvc4.1` `cl.exe` matches
-`archaic-msvc/msvc410`'s.  Two more from the MSVC sweeps: `widberg/msvc8.0`'s
-`msvc8.0` commit is byte-identical to our tree (the *other* commit, `msvc8.0p`,
-is a patched portable build and is shipped as `msvc/8.0-portable-win32`), and
-`itsmattkc/MSVC600` looks like a third VC6 build but is
-**byte-identical** to our `msvc-6.0-sp6` tree (`cl.exe` `1bf99f206271`,
-`c1.dll` `fc6771ed7352`, `c1xx.dll` `ab4610ad56f7`, `c2.dll` `3f2b5f43e317`),
-so it is a repack of SP6 rather than a new compiler and is not shipped a third
-time.
+build than the 5.5 we had, which is now `borland/5.6-win32`. Record a duplicate
+in the PR or commit and leave it out of the catalog. Some from this repo's own
+sweeps: `n64_sn272_build0001` is byte-identical to `n64_sn272_0001`, the
+`build0006cygnus` tarball's `cc1n64.exe`/`asn64.exe` match `n64_sn272_0006`'s,
+and decomp.me's `msvc4.1` `cl.exe` matches `archaic-msvc/msvc410`'s. Two more
+from the MSVC sweeps: `widberg/msvc8.0`'s `msvc8.0` commit is byte-identical to
+our tree (the *other* commit, `msvc8.0p`, is a patched portable build and is
+shipped as `msvc/8.0-portable-win32`), and `itsmattkc/MSVC600` looks like a
+third VC6 build but is **byte-identical** to our `msvc-6.0-sp6` tree (`cl.exe`
+`1bf99f206271`, `c1.dll` `fc6771ed7352`, `c1xx.dll` `ab4610ad56f7`, `c2.dll`
+`3f2b5f43e317`), so it is a repack of SP6 rather than a new compiler and is not
+shipped a third time.
 
-Two traps found while unblocking the last DOS toolchains (2026):
+Two problems found while adding the last DOS toolchains (2026):
 
 - **DOSBox cannot run DJGPP `go32` binaries.**  PSY-Q 3.x's `CC1PSX.EXE` and
   Cygnus's `CPP/CC1/AS` are 1994 DOS-extended executables; under DOSBox 0.74-3
@@ -148,12 +147,12 @@ Rules the contract tests enforce (`tests/test_image_contract.py`):
   than fetching something the manifest does not pin.
 - Prefer immutable URLs: commit-pinned codeload/raw URLs, dated release
   assets, tag-pinned release assets.
-- **A source commit does not replace a byte checksum.** Keep the SHA-256
-  pin for every download, including secondary SDKs and helpers. If archive
-  bytes change, qualify the replacement and update its pin or use a qualified
-  release asset; do not stream an unchecked download into `tar`. The PSY-Q
-  4.5 recipe uses a SHA-256-verified SDK release asset. The generator refuses
-  any download whose manifest entry has no checksum.
+- **A pin needs a checksum as well as a source commit.** Keep the SHA-256 pin
+  for every download, including secondary SDKs and helpers. If archive bytes
+  change, qualify the replacement and update its pin or use a qualified release
+  asset; do not stream an unchecked download into `tar`. The PSY-Q 4.5 recipe
+  uses a SHA-256-verified SDK release asset. The generator refuses any download
+  whose manifest entry has no checksum.
 
 ## 2. Name it
 
@@ -259,17 +258,17 @@ are shared):
 | PE that only works under wibo | add `ENV REBREW_RUNNER=wibo` | decomp.me-packaged LMGR tools; see `mwccarm`, `mwccpsp`, `mwcps2` |
 | 16-bit DOS | `rebrew_dosbox_*` | see `msvc/1.52-win16` |
 
-Things that bite, learned the hard way:
+Common mistakes:
 
 - **Every instruction must come after `FROM`.** A shell block, `ENV` or
   `LABEL` that ends up above it fails with `no build stage in current
   context`: a header comment block before `FROM` is fine, instructions are
   not.
-- **A generator must assert that nothing is left unrendered.** Two separate
-  bulk runs shipped files whose placeholders were never substituted
-  (`{cpp_flags}` reaching the container, `{{version}}` in a path) because the
-  guard only looked for double braces, or only for `[a-z_]` names and not
-  `cc1_flags`.  Match `\{[a-z0-9_]+\}` after rendering and fail loudly.
+- **A generator must assert that nothing is left unrendered.** Two separate bulk
+  runs shipped files whose placeholders were never substituted (`{cpp_flags}`
+  reaching the container, `{{version}}` in a path) because the guard only looked
+  for double braces, or only for `[a-z_]` names and not `cc1_flags`. Match
+  `\{[a-z0-9_]+\}` after rendering and stop with an error.
 - **Generate Dockerfiles from a template file, not from nested shell/Python
   string escapes.** Line continuations (`\`) and `printf '%s\n'` are easy to
   mangle: a swallowed `\` silently splits a `RUN` in two and the next build
@@ -280,10 +279,10 @@ Things that bite, learned the hard way:
 - **Docker tags allow only `[A-Za-z0-9_.-]`.** A version containing `+`
   (`ido5.3_c++`) produces `invalid reference format`; keep the community id as
   an *alias* and normalise the canonical name (`5.3-cxx`).
-- **`rebrew_run`/`rebrew_exec` end with `exit`.** That is right for a
-  one-command wrapper and fatal for a pipeline: in a multi-stage wrapper call
-  each stage in a subshell (`( rebrew_run … ) || rebrew_die "stage failed"`),
-  otherwise only the first stage ever runs and the wrapper still exits 0.
+- **`rebrew_run`/`rebrew_exec` end with `exit`.** That suits a one-command
+  wrapper and breaks a pipeline. In a multi-stage wrapper, call each stage in a
+  subshell (`( rebrew_run … ) || rebrew_die "stage failed"`), otherwise only the
+  first stage ever runs and the wrapper still exits 0.
 - **Install under `/opt/`** and drop back to `USER rebrew`; a contract test
   enforces both (plus the OCI labels and an absolute `/usr/local/bin`
   entrypoint).
@@ -304,9 +303,9 @@ Things that bite, learned the hard way:
   Always take both the URL and the subtree from the catalog's Dockerfile,
   then confirm the download actually resolves (`curl -fsSL -o /dev/null`).
 - **Baked flags need their separator.** A wrapper line built as
-  `driver{{FLAGS}} "$@"` silently becomes `driver-B` when FLAGS is
-  `-B /path`; keep the leading space with the flag string.  Smoke-testing
-  catches it immediately (`failed to run command '/opt/.../ee-gcc-B'`).
+  `driver{{FLAGS}} "$@"` silently becomes `driver-B` when FLAGS is `-B /path`;
+  keep the leading space with the flag string. A smoke test catches it
+  (`failed to run command '/opt/.../ee-gcc-B'`).
 - **PE tools may need a fixed env var or config file** before they will
   compile at all: `SN_NGC_PATH='Z:\opt\prodg-3.9.3'` (ProDG, Windows-style
   *directory*), `SHC_LIB`/`SHC_TMP` (SHC), `SN.INI` with drive-letter paths
@@ -323,31 +322,30 @@ Things that bite, learned the hard way:
 
 Adding a source means documenting it: append its entry to `SOURCES` in
 `catalog.py` (upstream key, what it hosts, licence class) and re-run
-`make docs`.  `tests/test_catalog.py` fails when a pinned URL's upstream is
-not listed, so an undocumented download cannot be merged: that is the whole
-point of [`PROVENANCE.md`](PROVENANCE.md), which is generated from the same
-manifest.
+`make docs`. `tests/test_catalog.py` fails when a pinned URL's upstream is not
+listed, so an undocumented download cannot be merged.
+[`PROVENANCE.md`](PROVENANCE.md) is generated from the same manifest.
 
-Check the licence class honestly: GPL for rebuilds of GPL toolchains
-(`decompals`, `pret/agbcc`, in-image GNU GCC), proprietary for preserved
-vendor binaries (Microsoft, Sony, Nintendo, Sega, SN Systems, SGI), and note
-mixed bundles (the IRIX images combine a GPL emulator with proprietary IRIX
-binaries).  If a toolchain cannot be shipped: a missing script in the asset,
-a host-glibc mismatch, a pipeline our base image does not implement: add it
-to `GAPS` with the concrete reason instead of leaving it silently absent.
+Set the licence class: GPL for rebuilds of GPL toolchains (`decompals`,
+`pret/agbcc`, in-image GNU GCC), proprietary for preserved vendor binaries
+(Microsoft, Sony, Nintendo, Sega, SN Systems, SGI), and note mixed bundles (the
+IRIX images combine a GPL emulator with proprietary IRIX binaries). If a
+toolchain cannot be shipped (a missing script in the asset, a host-glibc
+mismatch, a pipeline our base image does not implement), add it to `GAPS` with
+the reason.
 
-Two provenance checks worth running before you trust a pin:
+Run two provenance checks before you rely on a pin:
 
 - **Sibling assets are not interchangeable.**  `qemu-irix-helpers` publishes
   `ido6.0.tar.gz` *and* `ido6.0.tar.xz`; the gz is the same 207-file tree
   (byte-identical, verified) **minus** `usr/bin/qemu-irix*`, `lib/rld` and
   `usr/lib/libc.so.1`.  Pinning the gz would ship a tree with no emulator.
   Diff the file lists of near-duplicate assets before choosing one.
-- **Pick the driver that matches the language.**  An IDO tree ships several
+- **Pick the driver that matches the language.** An IDO tree ships several
   (`usr/lib/driver`, `usr/lib/CC`, `NCC`); `driver`/`cc` reject C++ sources
-  outright, `CC`/`NCC` are the C++ entry points.  The entrypoint decides what
-  the image *is*, so a C++ profile whose wrapper calls `driver` compiles C and
-  silently cannot do the one thing its name promises.
+  outright, `CC`/`NCC` are the C++ entry points. The entrypoint decides which
+  languages the image accepts, so a C++ profile whose wrapper calls `driver`
+  compiles C and not C++.
 
 ## 5. Register it
 
@@ -355,9 +353,9 @@ The profile lives in `sources.json`: `family`, `host_dir`, `url`, `sha256`,
 `commit`, optional `aliases`, the secondary pins
 (`binutils_url`/`binutils_sha256`, `parser_url`/`parser_sha256`,
 `helper_url`/`helper_sha256`, `sdk_url`/`sdk_sha256`/`sdk_commit`) and the
-`recipe` from step 3.  A pin without a `sha256` is a manifest gap, not a
-choice: `make pins` re-checks that every URL still resolves, and the image
-contract test checks that every hash in the manifest reaches the Dockerfile.
+`recipe` from step 3. Every pin needs a `sha256`. `make pins` re-checks that
+every URL still resolves, and the image contract test checks that every hash in
+the manifest reaches the Dockerfile.
 
 Then render the image and the catalog:
 
@@ -366,7 +364,7 @@ make generate
 make docs
 ```
 
-## 6. Build, run, prove it
+## 6. Build, run and check it
 
 ```bash
 ./build.sh <profile-or-alias>          # e.g. ./build.sh mwcc_233_163
@@ -376,22 +374,22 @@ docker run --rm -v "$PWD":/work -w /work rebrew/<family>:<ver>-<platform> <flags
 file t.o                               # an object of the right target, or the documented artifact
 ```
 
-Every image in this repo was smoke-tested that way before it landed: a
-build that succeeds but produces no artifact is not done.  Three traps that
-have produced false results here:
+Every image in this repo was smoke-tested that way before it was added. A build
+that succeeds but produces no artifact is not finished. Three mistakes have
+produced false results here:
 
 - **DOSBox artifacts are FAT-uppercased** (`f.obj` → `F.OBJ`).  A case-sensitive
   `[ -s f.o ]` check reports a pass or fail that has nothing to do with the
   run; check the exact name the flow documents.
-- **Isolate the output artifact** before each run (`rm -f` it).  Sharing one
+- **Isolate the output artifact** before each run (`rm -f` it). Sharing one
   scratch directory across images let a previous compiler's `t.obj` make a
-  broken image look green.
-- **Check the artifact has the symbol you asked for, not just that it exists.**
-  A `cpp | cc1 | as | parser` pipeline reports the *last* stage's status, so a
-  first stage that dies still exits 0 with a plausible, empty object.  The SN64
-  C++ images were briefly that: `cpp -lang-c++` needs `cc1plus` (install `g++`,
-  not just `cpp`), and without it every compile "succeeded" into a 444-byte
-  object whose `.symtab` held nothing but a `FILE` symbol.
+  broken image appear to pass.
+- **Check that the artifact contains the symbol you asked for.** A
+  `cpp | cc1 | as | parser` pipeline reports the *last* stage's status, so a
+  first stage that dies still exits 0 with a plausible, empty object. The SN64
+  C++ images had this fault for a while: `cpp -lang-c++` needs `cc1plus`
+  (install `g++`, not just `cpp`), and without it every compile "succeeded" into
+  a 444-byte object whose `.symtab` held nothing but a `FILE` symbol.
 
 Then:
 
@@ -404,16 +402,15 @@ make images                            # built images carry their pin, one compi
 ```
 
 `tests/smoke.sh` covers one image per runtime class *and* every handwritten
-wrapper (`delphi-1.0`, `gcc-2.7.2-snew`, `gcc-2.8.1-snew-cxx`, `psyq-4.6`,
-plus the handwritten ones the runtime list already covers: `icc-5.0.1`,
-`ido-4.1`, `saturn-cygnus`).  A new wrapper shape lands with its smoke case
-in the same change: the shape that ships without one is the shape that
-breaks silently, as the sn64 fetch RUNs did while every other gate stayed
-green.  Non-C compilers need their own fixture: the harness compiles C by
-default, so `delphi-1.0` carries a Pascal source (`run_case` special-cases
-it) rather than failing on the fixture.  Its case also reads the NE module
-name from four more builds: `hello.dpr` must produce module `HELLO`, and
-`longername.dpr`, `a.b.dpr` and `a+b.dpr` (not 8.3) must fall back to `SRC`.
+wrapper (`delphi-1.0`, `gcc-2.7.2-snew`, `gcc-2.8.1-snew-cxx`, `psyq-4.6`, plus
+the handwritten ones the runtime list already covers: `icc-5.0.1`, `ido-4.1`,
+`saturn-cygnus`). Add the smoke case for a new wrapper shape in the same change.
+The sn64 fetch RUNs had none, and they broke while every other check passed.
+Non-C compilers need their own fixture: the script compiles C by default, so
+`delphi-1.0` carries a Pascal source (`run_case` special-cases it) rather than
+failing on the fixture. Its case also reads the NE module name from four more
+builds: `hello.dpr` must produce module `HELLO`, and `longername.dpr`, `a.b.dpr`
+and `a+b.dpr` (not 8.3) must fall back to `SRC`.
 
 `build.sh` validation is bidirectional: a manifest entry without a
 Dockerfile fails, and a Dockerfile without a manifest entry fails (its
@@ -437,45 +434,43 @@ for names in groups.values():
 EOF
 ```
 
-Fixing the pin does not fix an image already built under the tag: the
-registry kept serving the 7.1 compiler as `rebrew/msvc:7.0-win32` for two
-months after `msvc-7.0` moved to `msvc700`.  Run `make images` whenever
-toolchains are renamed or re-pinned, and against the registry a service pulls
-from (`make images REGISTRY=http://<host>:<port>`) before and after
-publishing (nothing in CI can do it; it needs Docker or the registry).  It
-fails on an image whose build history does not verify the sha256 of every
-download its recipe fetches (`MISMATCH`, or `NO-SUMS` for a recipe that
-verified nothing; a history that verifies the branch archive a commit archive
-replaced, as `tools/migrate/commit-archives.json` records, prints
-`ok (branch)` and passes), on byte-identical compiler binaries under two entries
-(`SAME-COMPILER`, local images only) unless `same_compiler_as` or
-`variant_of` ties them, whatever version they claim (an SP4 tag holding the
-SP6 tree claims 6.0 like the tree it replaced); on a declaration whose
-binaries differ (`DIFFERENT`); and on an image without the compiler directory
-its recipe names (`NO-COMPILER`).  With local images it also compiles a
-one-function source in each image, networkless, with the argument dialect's
-default invocation, and fails an object whose machine or code width (COFF
-machine, OMF USE16 or USE32 code segment, ELF machine and class, NE or PE
-header, the sdcc port of an ASxxxx `.rel`, xo65, Z80RMF, Amiga hunk)
-disagrees with the row's `arch` and `bits` (`WRONG-TARGET`; a `withdrawn`
+Fixing the pin does not fix an image already built under the tag: the registry
+kept serving the 7.1 compiler as `rebrew/msvc:7.0-win32` for two months after
+`msvc-7.0` moved to `msvc700`. Run `make images` whenever toolchains are renamed
+or re-pinned, and against the registry a service pulls from
+(`make images REGISTRY=http://<host>:<port>`) before and after publishing
+(nothing in CI can do it; it needs Docker or the registry). It fails on an image
+whose build history does not verify the sha256 of every download its recipe
+fetches (`MISMATCH`, or `NO-SUMS` for a recipe that verified nothing; a history
+that verifies the branch archive a commit archive replaced, as
+`tools/migrate/commit-archives.json` records, prints `ok (branch)` and passes),
+on byte-identical compiler binaries under two entries (`SAME-COMPILER`, local
+images only) unless `same_compiler_as` or `variant_of` ties them, whatever
+version they claim (an SP4 tag holding the SP6 tree claims 6.0 like the tree it
+replaced); on a declaration whose binaries differ (`DIFFERENT`); and on an image
+without the compiler directory its recipe names (`NO-COMPILER`). With local
+images it also compiles a one-function source in each image, networkless, with
+the argument dialect's default invocation, and fails an object whose machine or
+code width (COFF machine, OMF USE16 or USE32 code segment, ELF machine and
+class, NE or PE header, the sdcc port of an ASxxxx `.rel`, xo65, Z80RMF, Amiga
+hunk) disagrees with the row's `arch` and `bits` (`WRONG-TARGET`; a `withdrawn`
 row is reported, not failed): a 32-bit COFF or USE32 OMF object under an
 `x86_16` row fails. Only `ia16-gcc-6.3.0-20260612` accepts ELF32 i386 as
-evidence for `x86_16`. Its object format does not distinguish 16-bit and
-32-bit code. An image that writes no
-object that way, or one in a format the check cannot read (ACK's), prints
-`no-object` or `unidentified`, and the summary counts both as `not checked`:
-`make smoke` proves objects, this proves their target.  A new object format, or a row with a new `arch` and `bits`
-pair, needs a probe in `tests/test_check_images.py` (`_PROBES`); `make test`
-fails without one.  The compiler directory is the one holding
-the recipe's `binary`, so every recipe names one, a pipeline its compiler
-stage (`CC1PSX.EXE`, `cc1n64.exe`, `cc1`); `make test` refuses a recipe that
-does not.  A registry answers the pin check only: it serves layers, not
-files, and each entry installs under its own `/opt` root, so equal compilers
-in two images are unequal layers.  Its
-`absent` lines list every profile with no image under its **current** tag: a
-rename that updates the manifest but leaves the old tag behind is invisible
-otherwise, which is how `ido/5.3-linux` → `ido/5.3-n64` once ended up with a
-manifest entry and no image.
+evidence for `x86_16`. Its object format does not distinguish 16-bit and 32-bit
+code. An image that writes no object that way, or one in a format the check
+cannot read (ACK's), prints `no-object` or `unidentified`, and the summary
+counts both as `not checked`: `make smoke` checks that objects are written, and
+this check verifies their target. A new object format, or a row with a new
+`arch` and `bits` pair, needs a probe in `tests/test_check_images.py`
+(`_PROBES`); `make test` fails without one. The compiler directory is the one
+holding the recipe's `binary`, so every recipe names one, a pipeline its
+compiler stage (`CC1PSX.EXE`, `cc1n64.exe`, `cc1`); `make test` refuses a recipe
+that does not. A registry answers the pin check only: it serves layers, not
+files, and each entry installs under its own `/opt` root, so equal compilers in
+two images are unequal layers. Its `absent` lines list every profile with no
+image under its **current** tag. No other check reports a rename that updates
+the manifest but leaves the old tag behind. That is how the rename of
+`ido/5.3-linux` to `ido/5.3-n64` once left a manifest entry with no image.
 
 ## The manifest, field by field
 
@@ -501,12 +496,12 @@ wrappers accept one translation unit and use `arg_style="pipeline"`; that keeps
 batch compilation from silently dropping sources. SDCC profiles use `.rel`.
 
 Record a smoke fixture in `rebrew/toolchain_cli.py` only after two real compiles
-agree. Mask documented timestamp fields, never code or arbitrary differing
-bytes. Check optimized external calls, global data and the actual object
-format as well as the simple hash probe. Native ASxxxx, xo65, z88dk, ACK and
-Amiga Hunk objects need their own readers; producing an object does not prove
-that Rebrew can match it. LLVM-MOS needs `-fno-lto` to emit MOS ELF and still
-requires variable-width relocation support for matching.
+agree. Mask only documented timestamp fields, never code or other differing
+bytes. Check optimized external calls, global data and the actual object format
+as well as the simple hash probe. Native ASxxxx, xo65, z88dk, ACK and Amiga Hunk
+objects need their own readers; producing an object does not prove that Rebrew
+can match it. LLVM-MOS needs `-fno-lto` to emit MOS ELF and still requires
+variable-width relocation support for matching.
 
 `rebrew toolchain build` and `build.sh` build the selected profile's full local
 base chain. Local DOSEMU runs require `/dev/kvm`; Recompile's container runners

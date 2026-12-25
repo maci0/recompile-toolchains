@@ -3,9 +3,9 @@
 Current results: [2026-10-25 ingestion and repairs](#ingestion-and-repairs--2026-10-25).
 
 [Compiler Explorer](https://godbolt.org) ("godbolt") is the other large public
-collection of old and new compilers, and it solves the same first problem we do:
-how do you keep hundreds of pinned toolchains installable and honest.  Its
-pipeline, from the project's own
+collection of old and new compilers, and it solves the same first problem: how
+to keep hundreds of pinned toolchains installable and verified. Its pipeline,
+from the project's own
 [overview](https://github.com/compiler-explorer/compiler-explorer/blob/main/docs/AddingCustomCompilersOverview.md):
 
 1. build each compiler (for GCC, in
@@ -23,9 +23,9 @@ pipeline, from the project's own
    behaviour in the TypeScript
    [drivers](https://github.com/compiler-explorer/compiler-explorer/tree/main/lib/compilers).
 
-The YAML and our `sources.json` are recognisably the same idea: a declarative
-list of downloads with a verification step (`check_exe`/`check_file` there, a
-`sha256sum -c` inside the Docker build here).  The differences are deliberate:
+The YAML and our `sources.json` work alike. Each is a declarative list of
+downloads with a verification step (`check_exe`/`check_file` there, a
+`sha256sum -c` inside the Docker build here). They differ by design:
 
 | | Compiler Explorer | rebrew (this repo) |
 | --- | --- | --- |
@@ -37,17 +37,17 @@ list of downloads with a verification step (`check_exe`/`check_file` there, a
 | Per-compiler flags/version regex | yes, first-class (`options`, `versionRe`) | no: the wrapper forwards argv, the consumer supplies flags |
 | Scope | a compile *service* (execution, caching, UI) | the toolchains and their runtimes only |
 
-What we borrowed conceptually: a pinned, declarative source list; an explicit
+We borrowed three ideas: a pinned, declarative source list; an explicit
 install-verification step (ours is the smoke test in
-[`ADDING-TOOLCHAIN.md`](ADDING-TOOLCHAIN.md)); and keeping one installation
-behind several names; CE does it with per-compiler flag sets, we do it with
+[`ADDING-TOOLCHAIN.md`](ADDING-TOOLCHAIN.md)); and one installation behind
+several names. CE does the last with per-compiler flag sets, and we do it with
 `aliases` when the compiler binary is byte-identical and with a separate image
 when the entry point differs (`ido7.1_c++`, `wpp10.0a`, `agbcc_arm`).
 
-What we deliberately do not have: CE's `versionRe`/`options` metadata, its
-runtime sandboxing and caching, and its hundreds of *upstream GCC/Clang builds*
-fetched from CE's own S3; that repository is the source of truth for those, and
-this one is the source of truth for preserved, vendor and console toolchains.
+By design we do not have CE's `versionRe`/`options` metadata, its runtime
+sandboxing and caching, and its hundreds of *upstream GCC/Clang builds* fetched
+from CE's own S3. That repository is the authority for those builds, and this
+one for preserved, vendor and console toolchains.
 
 ## Upstream inventory check — 2026-10-21
 

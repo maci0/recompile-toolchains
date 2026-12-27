@@ -1,6 +1,6 @@
 # recompile-toolchains
 
-Standalone docker images for legacy and modern C compilers: Microsoft C, QuickC
+Standalone Docker images for legacy and modern C compilers: Microsoft C, QuickC
 and MSVC (16-bit through 12.0, with preserved service packs), Borland and Turbo
 C, Watcom, Delphi 1.0, Intel C++, MinGW-w64, GNU GCC and Clang; DOS and retro
 compilers (DJGPP, ia16, ACK, cc65, llvm-mos, SDCC, z88dk, GBDK, vbcc, Retro68
@@ -96,7 +96,7 @@ dependency chains and builds only the required shared bases, in order: `rebrew/b
 (Ubuntu 24.04 + the wrapper helpers and user, for toolchains Debian cannot
 host) and `rebrew/base-dosemu` (base-noble + dosemu2 + dj64, for the 16-bit DOS
 toolchains).  Each Dockerfile declares the one it needs in its `ARG BASE_IMAGE=`
-default, and `build.sh` honours it, so an image never inherits a runtime it does
+default, and `build.sh` honors it, so an image never inherits a runtime it does
 not use.  The bases pin their OS image by digest and install distribution
 packages at exact versions from a dated snapshot archive (snapshot.debian.org,
 snapshot.ubuntu.com, timestamps in the base Dockerfiles); the images keep those
@@ -225,11 +225,11 @@ Every other image takes the first form. Tags of the console toolchains end in th
 | 16-bit Windows (DOSBox) | `rebrew/msvc:1.52-win16` | `/c /O2 f.c` |
 | 16-bit Windows, Turbo C 3.1 (DOSBox) | `rebrew/borland:3.1-win16` | `-c f.c` |
 | 16-bit Windows, Delphi 1.0 (DOSBox) | `rebrew/delphi:1.0-win16` | `hello.dpr` |
-| 32-bit Windows, Watcom (native Linux binary, POSIX-ish flags) | `rebrew/watcom:2.0-win32` | `-fo=f.obj -zq f.c` |
-| Linux, GCC built from the GNU source tarball | `rebrew/gcc:14.2.0-linux-x64` | `-c f.c -o f.o` |
-| Linux, GCC | `rebrew/gcc:12.3.0-linux-x64` | `-c f.c -o f.o` |
-| Linux, Clang from LLVM's prebuilt release | `rebrew/clang:18.1.8-linux-x64` | `-c f.c -o f.o` |
-| 32-bit Windows, MinGW-w64 GCC (i686); the driver is a PE binary, run through wine | `rebrew/mingw:16.2.0-win32` | `-c f.c -o f.o` |
+| 32-bit Windows, Watcom | `rebrew/watcom:2.0-win32` | `-fo=f.obj -zq f.c` |
+| Linux, GCC 14 | `rebrew/gcc:14.2.0-linux-x64` | `-c f.c -o f.o` |
+| Linux, GCC 12 | `rebrew/gcc:12.3.0-linux-x64` | `-c f.c -o f.o` |
+| Linux, Clang | `rebrew/clang:18.1.8-linux-x64` | `-c f.c -o f.o` |
+| 32-bit Windows, MinGW-w64 GCC (i686) | `rebrew/mingw:16.2.0-win32` | `-c f.c -o f.o` |
 | N64 | `rebrew/ido:7.1-n64` | `-c f.c -o f.o` |
 | N64 (KMC) | `rebrew/gcc:2.7.2-kmc-n64` | `-c f.c -o f.o` |
 | PS1 | `rebrew/gcc:2.6.3-ps1` | `-c f.c -o f.o` |
@@ -318,14 +318,14 @@ The [2026-10-25 ingestion report](docs/RELATED-WORK.md#ingestion-and-repairs--20
   the pinned source and any second step its output needs. `make docs` generates
   it from `sources.json` and the Dockerfiles, and `make test` fails when it is
   out of date.
-- [tools/decompme_drift.py](tools/decompme_drift.py): compares this catalogue
+- [tools/decompme_drift.py](tools/decompme_drift.py): compares this catalog
   with decomp.me's. It reports which of its compiler ids resolve to an image
   here, how many pin the same upstream artifact, and which ids are not provided.
   Every gap is declared in the tool with a reason, so a change on their side
   makes it fail. It needs network access and is not part of `make test`.
 - [docs/PROVENANCE.md](docs/PROVENANCE.md): where every pinned download comes
-  from, which upstreams are our own preservation repos, the licence class of
-  each, and the toolchains that are catalogued but not shipped, with reasons. It
+  from, which upstreams are our own preservation repos, the license class of
+  each, and the toolchains that are cataloged but not shipped, with reasons. It
   is generated from the manifest, and a test fails on an undocumented upstream.
 - [docs/ADDING-TOOLCHAIN.md](docs/ADDING-TOOLCHAIN.md): how to add a toolchain.
   It covers where to find preserved compilers, how to pin them and what the
@@ -373,11 +373,11 @@ sha256sum -c toolchains.json.sha256
 Releases before 1.16.0 publish `toolchains.json` only (1.15.0's sha256 is
 `f850d0755b68d489fc501575a199e4ad94d6e6098bee1fb838cd24d85c84970a`).
 
-## Sources & provenance
+## Sources and provenance
 
 [docs/PROVENANCE.md](docs/PROVENANCE.md) is the generated provenance and
-licensing record. It lists every upstream, what it hosts, its licence class and
-how many toolchains it supplies, and the toolchains that are catalogued but not
+licensing record. It lists every upstream, what it hosts, its license class and
+how many toolchains it supplies, and the toolchains that are cataloged but not
 shipped, with reasons. `make test` fails when a pinned download's upstream is
 not documented there.
 
@@ -399,7 +399,7 @@ preservation organizations supply most of the PC compilers:
 the git commit the pin was taken from, layout and any aliases.  The community compiler ids and
 version mappings follow
 [decompme/compilers](https://github.com/decompme/compilers) (pinned at
-`0884197d`), which is where the preserved console compilers are catalogued.
+`0884197d`), which is where the preserved console compilers are cataloged.
 Notes on selected families follow. The generated
 [provenance record](docs/PROVENANCE.md) lists every upstream and the
 [catalog](docs/TOOLCHAINS.md) every profile and pin.
@@ -437,7 +437,7 @@ Notes on selected families follow. The generated
 - **IDO 5.3/7.1 (N64).** `decompals/ido-static-recomp` v1.2 release assets
   (statically recompiled SGI compilers, native Linux x86_64).
 - **GCC 2.6.3/2.8.1/2.95.2 (PS1).** `decompals/old-gcc` release 0.17 assets;
-  statically linked x86_64 builds of the psx-flavour compilers (commit-pinned
+  statically linked x86_64 builds of the psx-flavor compilers (commit-pinned
   source, `b74211c9`).
 - **PSY-Q 4.5 (PS1).** The SDK's gcc 2.8.1-psx compiler from `decompals/old-gcc`
   plus the psyq_4.5 headers/libs from the SHA-256-pinned
@@ -451,7 +451,7 @@ Notes on selected families follow. The generated
   subtrees, per decompme/compilers' mappings); Windows PE binaries run under
   wine/wibo.
 - **MWCPS2 3.0.3 (PS2).** The `mwcps2-3.0.3-020716` release asset from
-  `decompme/compilers` (flat tarball; build 020716 is the correctly labelled
+  `decompme/compilers` (flat tarball; build 020716 is the correctly labeled
   3.0.3); Windows PE, wine/wibo.
 - **GCC 2.7.2 KMC (N64).** `decompals/mips-gcc-2.7.2` + `mips-binutils-2.6`
   release assets (static x86_64, target `mips-mips-gnu`).
@@ -538,12 +538,12 @@ image bytes.
 The compiler binaries and media are **proprietary** (Microsoft, Borland, Watcom,
 Sony, Nintendo, Sega, SN Systems, Silicon Graphics) and are *not* in this
 repository. This repository contains our own Dockerfiles, wrapper scripts,
-shared base image and manifest, all under the MIT licence. The GCC-derived
+shared base image and manifest, all under the MIT license. The GCC-derived
 console compilers (ido-static-recomp, old-gcc, agbcc, Camelot gcc, EE/IOP-GCC)
 are GPL and fetched from their community rebuild repos at build time.
 
 The 16-bit toolchains ultimately derive from scans of the original media
-(archive.org items and WinWorld floppy sets noted under Sources & provenance).
+(archive.org items and WinWorld floppy sets noted under Sources and provenance).
 They are abandonware, and obtaining or using them is at your own discretion. The
 builds fetch the reconstructed trees from the community-run `archaic-msvc`,
 `archaic-toolchains` and `davidly/dos_compilers` GitHub repos, pinned by sha256

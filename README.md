@@ -41,7 +41,7 @@ image identities or consumer configuration.
 Compiler archive extraction uses `tar --no-same-owner`: the build's root user
 owns installed payloads, rather than importing unrelated numeric IDs from the
 publisher's archive. Images still run as the non-root `rebrew` user. This lets
-rootless engines unpack the images with ordinary subordinate UID/GID ranges.
+rootless engines unpack the images with ordinary subordinate UID and GID ranges.
 
 ## Why
 
@@ -112,8 +112,8 @@ All names follow one scheme. A toolchain lives in
 `<PREFIX>/<family>:<version>-<platform>`. Every profile may also carry
 `aliases`: the decomp.me ids and pre-normalization rebrew names (`mwcc_233_163`,
 `ido7.1`, `shc-v5.1r13`, `ee-gcc2.95.3-136`, ...), so `./build.sh <alias>`
-resolves to the same canonical dir; an alias that would shadow a profile name or
-a second dir is rejected at startup.
+resolves to the same canonical directory; an alias that would shadow a profile name or
+a second directory is rejected at startup.
 
 The required bases are built first, then the toolchain images build in parallel
 (`REBREW_BUILD_JOBS` concurrent builds, default 4; set it to 1 to build one at a
@@ -192,19 +192,19 @@ Every image's ENTRYPOINT is the compiler wrapper. Bind-mount your directory at
 `/work` with `-w /work`, then pass the flags and the source. The artifact is
 written to the mounted directory.
 
-Images drop to the unprivileged user `rebrew` (uid/gid 1000), so the mounted
-directory must be readable **and writable** by that uid: a `0700` scratch dir
-or a host account with a different uid will fail with `no readable source file`
-(or a silently missing object).  If your uid differs, either relax the
+Images drop to the unprivileged user `rebrew` (UID and GID 1000), so the mounted
+directory must be readable **and writable** by that UID: a `0700` scratch directory
+or a host account with a different UID will fail with `no readable source file`
+(or a silently missing object).  If your UID differs, either relax the
 directory's mode or map the user yourself with `--user "$(id -u):$(id -g)"`
-(only the native-ELF families support an arbitrary uid; Wine needs the prefix
-owner, which is uid 1000):
+(only the native-ELF families support an arbitrary UID; Wine needs the prefix
+owner, which is UID 1000):
 
 ```bash
-# MSVC 6.0, with wine inside the image; writes f.obj
+# MSVC 6.0, with Wine inside the image; writes f.obj
 docker run --rm -v "$PWD":/work -w /work rebrew/msvc:6.0-win32 /c /O2 f.c
 
-# The same image with wibo instead of wine: much faster for plain console tools.
+# The same image with wibo instead of Wine: much faster for plain console tools.
 # The wrapper reads REBREW_RUNNER (wine is the default; wibo is the minimal
 # decompals PE loader baked into the base image).
 docker run --rm -e REBREW_RUNNER=wibo -v "$PWD":/work -w /work \
@@ -234,7 +234,7 @@ Every other image takes the first form. Tags of the console toolchains end in th
 | N64 (KMC) | `rebrew/gcc:2.7.2-kmc-n64` | `-c f.c -o f.o` |
 | PS1 | `rebrew/gcc:2.6.3-ps1` | `-c f.c -o f.o` |
 | PS1 SDK | `rebrew/psyq:4.5-ps1` | `-c f.c -o f.o` |
-| GBA (asm out) | `rebrew/agbcc:gba` | `-O2 f.c -o f.s` |
+| GBA (assembly output) | `rebrew/agbcc:gba` | `-O2 f.c -o f.s` |
 | GBA (Camelot) | `rebrew/gcc:2.96-gba` | `-c f.c -o f.o` |
 | GameCube (Wine) | `rebrew/mwcc:2.3.3-163-gc` | `-c f.c -o f.o` |
 | Wii | `rebrew/mwcc:2.4.7-92p1-wii` | `-c f.c -o f.o` |
@@ -254,7 +254,7 @@ Every other image takes the first form. Tags of the console toolchains end in th
 | Xbox 360 | `rebrew/msvc-ppc:16.00.11886-x360` | `/c f.c` |
 | Switch | `rebrew/clang:4.0.1-switch` | `-c f.c -o f.o` |
 
-The PE-driving wrappers (the 32-bit MSVC/Borland images and the MinGW images)
+The PE-driving wrappers (the 32-bit MSVC and Borland images and the MinGW images)
 run the compiler through `rebrew_run`, which dispatches on the `REBREW_RUNNER`
 environment variable: `wine` (default, full Wine; most compatible) or `wibo` (the minimal
 [decompals/wibo](https://github.com/decompals/wibo) PE loader included in the
@@ -273,7 +273,7 @@ The wrapper validates the source (`rebrew_pick_source`) and forwards every other
 argument to the compiler verbatim, so any flag set works, except the Delphi
 `dcc` wrapper, which runs DCC with a fixed configuration from the image and
 ignores extra arguments. Artifacts are named after the source
-(`.obj`/`.o`/`.exe`), FAT-uppercased for the DOSBox runtimes (`f.OBJ`). Three
+(`.obj`, `.o` or `.exe`), FAT-uppercased for the DOSBox runtimes (`f.OBJ`). Three
 console toolchains produce something other than a linked object in one step, and
 ship the converter the decomp flows use next:
 
@@ -391,7 +391,7 @@ preservation organizations supply most of the PC compilers:
   `msvc700(+sp1)`, `msvc710_sp1`, `msvc800(+sp1)`, `msvc900`): MSVC 2.0 to 11.0 and
   every service pack available there.
 - [`archaic-toolchains`](https://github.com/archaic-toolchains) (our own): the
-  reconstructed 16-bit trees and the Borland/Delphi media (`msvc10`, `msvc15`,
+  reconstructed 16-bit trees and the Borland and Delphi media (`msvc10`, `msvc15`,
   `msvc152`, `msvc210`, `msvc400`, `msvc600_sp{1,2,3,4}`, `msvc900_sp1`, `tc20`,
   `tc31`, `borlandc55`, `delphi10`).
 
@@ -407,62 +407,62 @@ Notes on selected families follow. The generated
 - **MSVC 1.0 to 12.0 Update 4.** `archaic-msvc` (github.com/archaic-msvc) preservation
   repos, plus `archaic-toolchains/msvc210` (a copy of `archaic-msvc/msvc210`),
   `archaic-toolchains/msvc400` and the `archaic-toolchains`
-  service-pack repos (`msvc600_sp{1,2,3,4}`, `msvc900_sp1`); VC 6.0 SP3/SP4
-  from the decomp.me `msvc6.3`/`msvc6.4` releases (sha-verified byte-identical
+  service-pack repos (`msvc600_sp{1,2,3,4}`, `msvc900_sp1`); VC 6.0 SP3 and SP4
+  from the decomp.me `msvc6.3` and `msvc6.4` releases (SHA-verified byte-identical
   to the official SP4 CD).
-- **16-bit MSVC 1.0/1.5/1.52.** Reconstructed from the original Microsoft
-  media; archive.org `en_vc152` / `en_vc152_202512`, WinWorld's VC 1.0
+- **16-bit MSVC 1.0, 1.5 and 1.52.** Reconstructed from the original Microsoft
+  media; archive.org `en_vc152` and `en_vc152_202512`, WinWorld's VC 1.0
   3.5" floppy set (SZDD payloads decompressed).
-- **Turbo C 1.0, Turbo C++ 1.0, Microsoft C 3.0/4.0/5.0 and QuickC 1.0/2.0/2.51.**
+- **Turbo C 1.0, Turbo C++ 1.0, Microsoft C 3.0, 4.0 and 5.0, QuickC 1.0, 2.0 and 2.51.**
   Eight DOSBox profiles added in 1.20.0 from the pinned
   [davidly/dos_compilers tree](https://github.com/davidly/dos_compilers/tree/a588b7bb1ef96a1fedcf741c95c8c262c888d3ad).
   Microsoft C 3.0 and 4.0 use K&R C for the compile smoke. The remaining
   requests are tracked in [issue #1](https://github.com/maci0/recompile-toolchains/issues/1).
-- **Turbo C 2.0/3.1, Delphi 1.0.** archive.org `turboc20`, `turboc3.1_202112`,
+- **Turbo C 2.0 and 3.1, Delphi 1.0.** archive.org `turboc20`, `turboc3.1_202112`,
   `delphi10` items.
 - **Borland C++ 5.5.** archive.org `BorlandC55` (official free tools).
-- **MinGW-w64 GCC 14.2.0/16.2.0.** `niXman/mingw-builds-binaries` release
+- **MinGW-w64 GCC 14.2.0 and 16.2.0.** `niXman/mingw-builds-binaries` release
   assets (i686-w64-mingw32 target, `.7z`); the driver is a Windows PE binary,
   so the image runs it under Wine.
-- **GNU GCC 12.3.0/14.2.0/16.2.0.** `ftp.gnu.org` release tarballs, compiled C-only
+- **GNU GCC 12.3.0, 14.2.0 and 16.2.0.** `ftp.gnu.org` release tarballs, compiled C-only
   inside the image (`--enable-languages=c --disable-bootstrap
   --disable-multilib --with-system-zlib`).
-- **Clang 16.0.4/18.1.8.** LLVM's official prebuilt x86_64 Linux release
+- **Clang 16.0.4 and 18.1.8.** LLVM's official prebuilt x86_64 Linux release
   tarballs (`clang+llvm-*`); 16.0.4 is the newest 16.x with an x86_64 Linux
-  asset (16.0.5/16.0.6 published aarch64 and powerpc64le only).
+  asset (16.0.5 and 16.0.6 published aarch64 and powerpc64le only).
 - **Watcom 32-bit.** The project's CI snapshot (moving tag, re-pinned).
   **Watcom 16-bit** (`wcc`) pins the dated `2026-09-01-Build` release instead:
   the moving-tag snapshot recorded for the 32-bit image no longer hashes to
   its pin upstream, and a dated release asset stays valid.
-- **IDO 5.3/7.1 (N64).** `decompals/ido-static-recomp` v1.2 release assets
+- **IDO 5.3 and 7.1 (N64).** `decompals/ido-static-recomp` v1.2 release assets
   (statically recompiled SGI compilers, native Linux x86_64).
-- **GCC 2.6.3/2.8.1/2.95.2 (PS1).** `decompals/old-gcc` release 0.17 assets;
+- **GCC 2.6.3, 2.8.1 and 2.95.2 (PS1).** `decompals/old-gcc` release 0.17 assets;
   statically linked x86_64 builds of the psx-flavor compilers (commit-pinned
   source, `b74211c9`).
 - **PSY-Q 4.5 (PS1).** The SDK's gcc 2.8.1-psx compiler from `decompals/old-gcc`
-  plus the psyq_4.5 headers/libs from the SHA-256-pinned
+  plus the psyq_4.5 headers and libraries from the SHA-256-pinned
   `archaic-toolchains/psyq` SDK release asset.
-- **agbcc / agbccpp (GBA).** The `pret/agbcc` `release` asset and the
+- **agbcc and agbccpp (GBA).** The `pret/agbcc` `release` asset and the
   `notyourav/agbcc` `cp`-tag asset (the C++ frontend lives in the fork).
   Both tags are rebuilt on pushes to their branches; moving tags, re-pinned
   on drift.
-- **MWCC 2.3.3 b163 (GC) / 2.4.7 92p1 (Wii).** The dated
+- **MWCC 2.3.3 b163 (GC) and 2.4.7 92p1 (Wii).** The dated
   `files.decomp.dev/compilers_20251015.zip` bundle (`GC/1.2.5` and `GC/2.0p1`
   subtrees, per decompme/compilers' mappings); Windows PE binaries run under
   Wine or wibo.
 - **MWCPS2 3.0.3 (PS2).** The `mwcps2-3.0.3-020716` release asset from
   `decompme/compilers` (flat tarball; build 020716 is the correctly labeled
   3.0.3); Windows PE, Wine or wibo.
-- **GCC 2.7.2 KMC (N64).** `decompals/mips-gcc-2.7.2` + `mips-binutils-2.6`
+- **GCC 2.7.2 KMC (N64).** `decompals/mips-gcc-2.7.2` and `mips-binutils-2.6`
   release assets (static x86_64, target `mips-mips-gnu`).
 - **GCC 2.96 Camelot (GBA).** `SBird1337/camelot-gcc` 2.96 release asset
   (`arm-elf`, complete `--prefix=/usr/local` tree).
-- **EE-GCC 2.95.3-136 / IOP-GCC 2.8.1 (PS2).** `decompme/compilers` release
+- **EE-GCC 2.95.3-136 and IOP-GCC 2.8.1 (PS2).** `decompme/compilers` release
   assets (EE is a Windows PE driver; IOP is a native Linux driver with its
   own `mipsel-scei-elfl` prefix tree).
 - **SHC 5.1r13 (Dreamcast).** `decompme/compilers` release asset (Hitachi
   SuperH PE tools) plus the revision-pinned `rof2elf.py` gist.
-- **MWCC 2.4.2 b81 (GC) / 4.3 b213 (Wii), ProDG 3.9.3 (GC), MSVC PPC for
+- **MWCC 2.4.2 b81 (GC) and 4.3 b213 (Wii), ProDG 3.9.3 (GC), MSVC PPC for
   Xbox 360.** The same dated `files.decomp.dev/compilers_20251015.zip`
   bundle (`GC/1.3.2`, `Wii/1.7`, `ProDG/3.9.3`, `X360/16.00.11886.00`
   subtrees); Windows PE, Wine or wibo.
@@ -482,16 +482,16 @@ Notes on selected families follow. The generated
 - **GCC 2.91.60-psx (PS1).** egcs 1.1.1 from `gcc.gnu.org`, built in the
   image with the psx patches and configuration of `decompals/old-gcc`
   (`cf70ec5`), which has no release carrying it.
-- **Clang 3.9.1/4.0.1/8.0.0/9.0.0 (Switch).** LLVM's official prebuilt x86_64
+- **Clang 3.9.1, 4.0.1, 8.0.0 and 9.0.0 (Switch).** LLVM's official prebuilt x86_64
   Linux tarballs from `releases.llvm.org` (the corresponding GitHub releases
   carry no binary assets).  Those builds link `libtinfo.so.5`, which bookworm
-  no longer ships: 3.9.1/4.0.1 are satisfied by the soname symlink, while
-  8.0.0/9.0.0 check the versioned symbol and get a SHA-256-pinned Debian
+  no longer ships: 3.9.1 and 4.0.1 are satisfied by the soname symlink, while
+  8.0.0 and 9.0.0 check the versioned symbol and get a SHA-256-pinned Debian
   `libtinfo5` `.deb` unpacked into their `lib/`.  The tarballs are host
   compilers that write x86-64 objects by default, so the wrappers pass
   `-target aarch64-linux-elf` (decomp.me's Switch target) ahead of the
   caller's arguments; a later `-target` overrides it.
-- **MWCCARM (NDS ARM9) / ARM Compiler (3DS).** The decompme/compilers
+- **MWCCARM (NDS ARM9) and ARM Compiler (3DS).** The decompme/compilers
   `mwccarm.zip` and `armcc.zip` bundles (version → subtree mappings taken
   from decompme/compilers' generated Dockerfiles and recorded in each
   profile's `layout`); the NDS images also install the zip's shared
@@ -499,29 +499,29 @@ Notes on selected families follow. The generated
 - **MWCCPSP (PSP).** The `mwccpsp_3.0.1_210` decompme/compilers release
   asset; Windows PE, wibo by default (its LMGR licensing path fails under
   Wine).
-- **CodeWarrior R4/R5 (PS1).** `cc_mips.dll` from the two raw disc images in
+- **CodeWarrior R4 and R5 (PS1).** `cc_mips.dll` from the two raw disc images in
   `archaic-toolchains/codewarrior-ps1`. The compiler is an IDE
   plugin with no command line, so the image builds `mwccwrap`
   (`ThirstyWraith/mwccwrap`, commit `1c58d68`) with `patches/mwccwrap.patch`
   and calls the plugin through it.
-- **CodeWarrior R1/R1 FC4/R2/R3.02 (Dreamcast).** Four compilers from one
+- **CodeWarrior R1, R1 FC4, R2 and R3.02 (Dreamcast).** Four compilers from one
   300 MB archive in `archaic-toolchains/codewarrior-dreamcast`. R2 and R3.02 ship the
   command-line `mwshc.exe` and its generic `license.dat`; the two R1 builds
   are IDE plugins and use the patched `mwccwrap`.
 - **Green Hills 5.3.22 (Wii U).** The `ghs5.3.22` decompme/compilers release
   asset (PowerPC `bin/cxppc.exe` toolset); Windows PE, Wine or wibo.
-- **IDO 5.2/6.0 (N64).** `LLONSIT/qemu-irix-helpers` tarballs at branch
+- **IDO 5.2 and 6.0 (N64).** `LLONSIT/qemu-irix-helpers` tarballs at branch
   commit `d577d165`; the genuine IRIX IDO executables plus the static
   `qemu-irix` user-mode emulator (the image needs `libglib2.0-0` for it).
 - **GCC 2.8.1 papermario (N64).** `pmret/gcc-papermario` and
   `pmret/binutils-papermario` release assets, merged into one directory the
   wrapper points `-B` at.
 - **PSY-Q 4.6 (PS1).** The `mkst/esa` `psyq-binaries` release (the genuine
-  Sony `CCPSX.EXE` + `psyq.ini`) and the decompme/compilers
+  Sony `CCPSX.EXE` and `psyq.ini`) and the decompme/compilers
   `psyq-obj-parser`; the wrapper writes the drive-letter `SN.INI` CCPSX
   requires in the working directory.
 - **agbcc FE8J (GBA).** The `laqieer/agbcc` `fe8j-v1` release asset.
-- **SHC 5.1r08/5.1r11 (Dreamcast).** `decompme/compilers` release assets
+- **SHC 5.1r08 and 5.1r11 (Dreamcast).** `decompme/compilers` release assets
   (r08 ships uppercase `SHC.EXE`) plus the revision-pinned `rof2elf.py` gist.
 
 Upstream entries that do not produce a working image here, such as
@@ -539,7 +539,7 @@ The compiler binaries and media are **proprietary** (Microsoft, Borland, Watcom,
 Sony, Nintendo, Sega, SN Systems, Silicon Graphics) and are *not* in this
 repository. This repository contains our own Dockerfiles, wrapper scripts,
 shared base image and manifest, all under the MIT license. The GCC-derived
-console compilers (ido-static-recomp, old-gcc, agbcc, Camelot gcc, EE/IOP-GCC)
+console compilers (ido-static-recomp, old-gcc, agbcc, Camelot gcc, EE-GCC, IOP-GCC)
 are GPL and fetched from their community rebuild repos at build time.
 
 The 16-bit toolchains ultimately derive from scans of the original media

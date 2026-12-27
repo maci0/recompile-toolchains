@@ -33,7 +33,7 @@ recipe and the wrapper to one runner). The file also carries `flags_style`,
 from the manifest beside the target and runtime class, which no reader takes
 from it yet (rebrew's registry repeats them by hand), so every image must
 still declare the consumer fields. A row that carries `withdrawn` is not to
-be offered or run: its compiler is not what its id says.
+be offered or run: its compiler is not what its ID says.
 
 Read [TOOLCHAINS.md](TOOLCHAINS.md) for what already exists, and the
 [README](../README.md) for how consumers run the images.
@@ -50,8 +50,8 @@ Prefer, in order:
 2. **[decompme/compilers](https://github.com/decompme/compilers)**:
    `values.yaml` lists every preserved console compiler with its download
    URLs, and `platforms/<platform>/<id>/Dockerfile` shows the **exact
-   subtree** each id maps to. Copy that mapping into the recipe's unpack step
-   verbatim; do not guess it from the id (the ids use internal build numbers,
+   subtree** each ID maps to. Copy that mapping into the recipe's unpack step
+   verbatim; do not guess it from the ID (the IDs use internal build numbers,
    the archives use marketing versions: `mwcc_20_87` is `mwccarm/1.2/sp4`).
 3. **The vendor/community release asset** (GCC tarballs, LLVM prebuilts,
    `archaic-toolchains` repos, …).
@@ -67,7 +67,7 @@ again: its IDO 5.3 tree is byte-identical to what we ship (`driver`
 or product manifest), so it cannot unblock `ido5.3Pascal`/`ido7.1Pascal`. The
 only trees in it that we do not already ship are **IDO 5.1** (*Ansi C 3.17* +
 *Development System 5.1*) and the **C++ Translator 4.0** cfront. Both would need
-the whole 1.5 GB archive as their pin, and neither backs a community id, so they
+the whole 1.5 GB archive as their pin, and neither backs a community ID, so they
 are not shipped. `qemu-irix-helpers` also publishes near-duplicate containers of
 the same tree: `ido6.0.tar.gz` is `ido6.0.tar.xz` minus the bundled emulator
 (207 shared files, all byte-identical), so diff the file lists before picking
@@ -106,10 +106,10 @@ Two problems found while adding the last DOS toolchains (2026):
   dosemu2 with the dj64 DPMI host (the runtime `base-dosemu` builds) and
   dosemu2 drives the CPU through KVM, so those images run with
   `--device /dev/kvm` (the wrapper says so if the device is missing).
-- **A recipe may fetch more than one file for one id.**  decomp.me's
+- **A recipe may fetch more than one file for one ID.**  decomp.me's
   `icc5.0.1-010525z` entry lists Microsoft C 6.0 (for the linker) *and* the
   Intel tree; downloading only the first made an earlier round here record the
-  id as "a plain MSVC 6.0 tree: contains no Intel compiler", which was wrong.
+  ID as "a plain MSVC 6.0 tree: contains no Intel compiler", which was wrong.
 
 Then pin it by content:
 
@@ -166,7 +166,7 @@ Platforms: `win16`, `win32`, `linux-x64`, `n64`, `ps1`, `ps2`, `gba`, `nds`,
 `3ds`, `psp`, `gc`, `wii`, `wiiu`, `dreamcast`, `x360`, `switch`.
 
 Add `aliases` for the names the community and older rebrew configs use
-(decomp.me ids, pre-normalization names): `mwcc_233_163`, `ido7.1`,
+(decomp.me IDs, pre-normalization names): `mwcc_233_163`, `ido7.1`,
 `shc-v5.1r13`, `ee-gcc2.95.3-136`. `./build.sh <alias>` then resolves to the
 same directory. Two rules apply, both enforced at startup: an alias may not
 equal a profile name (that is a no-op; drop it) and may not map to two
@@ -277,7 +277,7 @@ Common mistakes:
   generated before finding out the `ENV` was misplaced), and `docker build`
   each family's first member.
 - **Docker tags allow only `[A-Za-z0-9_.-]`.** A version containing `+`
-  (`ido5.3_c++`) produces `invalid reference format`; keep the community id as
+  (`ido5.3_c++`) produces `invalid reference format`; keep the community ID as
   an *alias* and normalise the canonical name (`5.3-cxx`).
 - **`rebrew_run`/`rebrew_exec` end with `exit`.** That suits a one-command
   wrapper and breaks a pipeline. In a multi-stage wrapper, call each stage in a
@@ -297,7 +297,7 @@ Common mistakes:
   `WINEPATH=Z:\\opt\\<install>\\dll` the driver dies before it finds its
   assembler (same fix as the MinGW image).  These builds also cannot run
   under wibo: keep wine as their default.
-- **The decomp.me id is not the upstream filename.** `ee-gcc2.9-991111b-r4`
+- **The decomp.me ID is not the upstream filename.** `ee-gcc2.9-991111b-r4`
   lives at `ee-gcc2.9-991111.tar.gz` (a *different* file from the
   `ee-gcc2.9-991111.tar.xz` build), and `mwcc_20_87` is `mwccarm/1.2/sp4`.
   Always take both the URL and the subtree from the catalog's Dockerfile,
@@ -483,8 +483,8 @@ the manifest but leaves the old tag behind. That is how the rename of
 | `recipe` | everything the Dockerfile is rendered from: base, apt, fetch, steps, env, root, binary, entrypoint, runner, wrapper, labels (see step 3) |
 | `notes` | optional authored documentation for the image: the catalog's Notes column, verbatim.  It lives here, not in the recipe, because re-deriving a recipe rewrites it. Anything the image does not render belongs at the profile level. |
 | `aliases` | extra names `build.sh` accepts for this profile |
-| `withdrawn` | optional: why the image must not be built or offered under its id (its compiler is not what the id says).  The entry and its id stay, so records that name it resolve; `./build.sh <id>` refuses with this sentence, a full `./build.sh` skips it, and `toolchains.json` publishes it as the row's `withdrawn`, which a consumer must treat as not offered.  No double quote or backslash (`build.sh` reads it with `awk`) |
-| `same_compiler_as` | optional: the profile whose compiler binaries this one ships byte for byte, so the two produce identical objects: two product versions (`msvc-1.52` names `msvc-1.5`, both C/C++ 8.00c), service packs that left the compiler alone (`msvc-6.0-sp1` and `-sp2` name `msvc-6.0`), or a second id for one archive (`msvc-7.0-rtm` names `msvc-7.0`).  Published in `toolchains.json`; `make images` fails if the binaries differ, and fails byte-identical binaries that no declaration ties |
+| `withdrawn` | optional: why the image must not be built or offered under its ID (its compiler is not what the ID says).  The entry and its ID stay, so records that name it resolve; `./build.sh <id>` refuses with this sentence, a full `./build.sh` skips it, and `toolchains.json` publishes it as the row's `withdrawn`, which a consumer must treat as not offered.  No double quote or backslash (`build.sh` reads it with `awk`) |
+| `same_compiler_as` | optional: the profile whose compiler binaries this one ships byte for byte, so the two produce identical objects: two product versions (`msvc-1.52` names `msvc-1.5`, both C/C++ 8.00c), service packs that left the compiler alone (`msvc-6.0-sp1` and `-sp2` name `msvc-6.0`), or a second ID for one archive (`msvc-7.0-rtm` names `msvc-7.0`).  Published in `toolchains.json`; `make images` fails if the binaries differ, and fails byte-identical binaries that no declaration ties |
 | `*_url`/`*_sha256`/`*_commit` | additional pinned sources the image needs |
 
 ## Consumer registration and qualification

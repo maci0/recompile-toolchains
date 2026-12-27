@@ -194,14 +194,14 @@ also read:
   and .ii measured on the image), valid or malformed. Its wrapper
   refuses such a -c compile with 2 and names the accepted suffixes.
 
-## Community id mappings
+## Community ID mappings
 
 decomp.me names some of these compilers differently.  Where the images
-are provably the same compiler, the community id is registered as an
+are provably the same compiler, the community ID is registered as an
 alias (`./build.sh msvc6.5` builds `msvc/6.0-sp5-win32`); where only the
 version matches, the row says so.
 
-| Community id | Image here | Status | Evidence |
+| Community ID | Image here | Status | Evidence |
 | --- | --- | --- | --- |
 | `msvc8.0sp1` | `msvc/8.0-sp1-win32` | verified alias | Drahsid/ffxiv_msvc8.0sp1@0d6f444c and archaic-msvc/msvc800_sp1@4b1bafba have identical cl.exe, c1.dll, c1xx.dll and c2.dll Git blobs |
 | `msvc6.3` | `msvc/6.0-sp3-win32` | verified alias | `c1xx.dll` `28c355499c` and `c2.dll` `a0cc45f83f`, identical in both trees |
@@ -209,15 +209,15 @@ version matches, the row says so.
 | `msvc6.5` | `msvc/6.0-sp5-win32` | verified alias | `c1xx.dll` `f014b3bee6` and `c2.dll` `d50100ac23`, identical in both trees |
 | `msvc6.5pp` | `msvc/6.0-sp5-pp-win32` | verified alias | `c1xx.dll` `f014b3bee6` and `c2.dll` `6c8e3988a5`, identical in both trees |
 | `msvc6.6` | `msvc/6.0-sp6-win32` | verified alias | `c1xx.dll` `ab4610ad56` and `c2.dll` `3f2b5f43e3`, identical in both trees |
-| `msvc6.0` | `msvc/6.0-win9x-win32` | verified alias (distinct build) | the win9x repack decomp.me serves under this id, shipped here as its own image because its front ends differ from `msvc-6.0`'s (`c1xx.dll` `71554a7688` vs `f3f0245453`), with the same banner 12.00.8168 |
+| `msvc6.0` | `msvc/6.0-win9x-win32` | verified alias (distinct build) | the win9x repack decomp.me serves under this ID, shipped here as its own image because its front ends differ from `msvc-6.0`'s (`c1xx.dll` `71554a7688` vs `f3f0245453`), with the same banner 12.00.8168 |
 | `bcc2.0` | `borland/2.0-decompme-win16` | verified alias (distinct build) | the decomp.me repack itself, shipped alongside `borland-2.0` (our `archaic-toolchains/tc20` media, different binaries) |
 | `bcc3.1` | `borland/3.1-decompme-win16` | verified alias (distinct build) | the decomp.me repack itself, shipped alongside `borland-3.1` (our `archaic-toolchains/tc31` media, different binaries) |
-| `msvc4.1` | `msvc/4.1-win32` | covered from `archaic-msvc` | decomp.me's 4.1 asset and the `archaic-msvc/msvc410` tree carry the same `cl.exe` (`899f0f597f`), so the id needs no second image |
-| `msvc4.0` | `msvc/4.0-win32` | verified alias | decomp.me serves `itsmattkc/MSVC400@821e942f` for this id; our `archaic-toolchains/msvc400` tree has the same compilers (`cl.exe` `f097e736bb04`, `c1.exe` `7a7c14aff963`, `c1xx.exe` `3376b1dfaff0`) |
+| `msvc4.1` | `msvc/4.1-win32` | covered from `archaic-msvc` | decomp.me's 4.1 asset and the `archaic-msvc/msvc410` tree carry the same `cl.exe` (`899f0f597f`), so the ID needs no second image |
+| `msvc4.0` | `msvc/4.0-win32` | verified alias | decomp.me serves `itsmattkc/MSVC400@821e942f` for this ID; our `archaic-toolchains/msvc400` tree has the same compilers (`cl.exe` `f097e736bb04`, `c1.exe` `7a7c14aff963`, `c1xx.exe` `3376b1dfaff0`) |
 | `msvc4.2` | `msvc/4.2-win32` | verified alias | decomp.me serves `itsmattkc/MSVC420@df2c13aa`; byte-identical to the `archaic-msvc/msvc420` (`cl.exe` `c5bf7ad84482`, `c1.exe` `c5a62937d806`, `c1xx.exe` `9e0782ec157b`) |
-| `msvc7.1` | `msvc/7.1-win32` | verified alias | decomp.me serves OmniBlade's win9x repack (`msvc7.0.tar.gz`) under this id; the `archaic-msvc/msvc710` `Vc7/bin` carries the same compiler (`cl.exe` `2ecf86a3edfd`, `c1.dll` `11f452af93f8`, `c1xx.dll` `353f3d5dcd05`, `c2.dll` `bcd28f39b179`); only stray `.config`/`.sql` files differ |
+| `msvc7.1` | `msvc/7.1-win32` | verified alias | decomp.me serves OmniBlade's win9x repack (`msvc7.0.tar.gz`) under this ID; the `archaic-msvc/msvc710` `Vc7/bin` carries the same compiler (`cl.exe` `2ecf86a3edfd`, `c1.dll` `11f452af93f8`, `c1xx.dll` `353f3d5dcd05`, `c2.dll` `bcd28f39b179`); only stray `.config`/`.sql` files differ |
 | `msvc7.0` | `msvc/7.0-win32` | covered from `archaic-msvc` | we ship the RTM tree as `msvc-7.0` (`archaic-msvc/msvc700`, 13.00.9466) and SP1 as `msvc-7.0-sp1`; `msvc-7.0-rtm` pins the same tarball byte-for-byte as its own `7.0-rtm-win32` image.  Note: this profile used to point at the *7.1* tree (13.10.3077), the same compiler as `msvc-7.1` |
-| `msvc8.0p` | `msvc/8.0-portable-win32` | verified alias (distinct build) | the portable repack decomp.me serves for this id: same banner (14.00.50727.42) as `msvc-8.0` but patched binaries (`cl.exe` `6e7de73a82ac` vs `3cbf4306526c`).  The repack's other commit (`msvc8.0`, d6c4aa20) *is* byte-identical to ours and is not shipped twice |
+| `msvc8.0p` | `msvc/8.0-portable-win32` | verified alias (distinct build) | the portable repack decomp.me serves for this ID: same banner (14.00.50727.42) as `msvc-8.0` but patched binaries (`cl.exe` `6e7de73a82ac` vs `3cbf4306526c`).  The repack's other commit (`msvc8.0`, d6c4aa20) *is* byte-identical to ours and is not shipped twice |
 | `ido5.3_c++_irix` | `ido/5.3-cxx-n64` | verified alias | decomp.me declares this as `base_compiler=IDO53_CXX`, so it is the same `ido5.3_c++.tar.xz` tree behind the same `usr/lib/CC` driver under qemu-irix; only the platform label differs from `ido5.3_c++` |
 | `ido5.3_cfront` | `ido/5.3-cxx-n64` | verified alias | same CC, cfront and QEMU SHA-256 hashes; a C++ probe emitted identical MIPS objects |
 | `ido5.3_cfront_irix` | `ido/5.3-cxx-n64` | verified alias | decomp.me uses the same IDO53_CFRONT package on IRIX |
@@ -226,9 +226,9 @@ version matches, the row says so.
 | `ido7.1_irix` | `ido/7.1-n64` | verified alias | `base_compiler=IDO71`: the same `ido-7.1-recomp-linux.tar.gz` recomp tree and the same `cc` driver |
 | `ido7.1_c++` | `ido/7.1-cxx-n64` | verified alias | the same `ido-7.1-recomp-linux.tar.gz` tree, entered through `NCC` (drags in `acpp` + `edgcpfe`); it is a separate image because the `cc` entrypoint of `ido-7.1` rejects C++ sources outright |
 | `mips_pro_744_irix` | `ido/mipspro-744-n64` | verified alias | `base_compiler=MIPS_PRO_744`: same `mipspro7.4.4.tar.xz` tree, same `usr/lib/driver` under qemu-irix |
-| `ido5.3_asm_irix` | `ido/5.3-irix-n64` | verified alias | IDO 5.3 with the assembler dialect selected (`.s` input); the driver is the same `cc`, the id only switches decomp.me's language flag |
+| `ido5.3_asm_irix` | `ido/5.3-irix-n64` | verified alias | IDO 5.3 with the assembler dialect selected (`.s` input); the driver is the same `cc`, the ID only switches decomp.me's language flag |
 | `ido5.3_irix` | `ido/5.3-irix-n64` | equivalent (different artifact) | decomp.me runs its *static recompilation* of 5.3 on the IRIX platform here; we ship the genuine IRIX `cc` from `ssb_ido5.3.tar` instead (`cc` `e197752a2c21`, byte-identical to the `ido_root.tar.xz` tree), so the compiler is the same one with better provenance |
-| `ssb_ido5.3` | `ido/5.3-irix-n64` | equivalent (same tree) | the smash-brothers decomp id names the `ssb_ido5.3.tar` asset we pin; the `usr/irix4` sub-tree of that archive is the part that does not run here |
+| `ssb_ido5.3` | `ido/5.3-irix-n64` | equivalent (same tree) | the smash-brothers decomp ID names the `ssb_ido5.3.tar` asset we pin; the `usr/irix4` sub-tree of that archive is the part that does not run here |
 | `gcc2.7.2sn0001-cxx` | `gcc/2.7.2-sn0001-cxx-n64` | verified alias | same `n64_sn272_0001.tar.gz` tree as `gcc2.7.2sn0001` with the C++ cpp defines and `cc1pln64.exe`; the C image's pipeline feeds `cpp -lang-c` into `cc1n64.exe`, which yields an empty object for C++ input |
 | `gcc2.7.2sn0006-cxx` | `gcc/2.7.2-sn0006-cxx-n64` | verified alias | same `n64_sn272_0006.tar.gz` tree as `gcc2.7.2sn0006`, C++ front end and defines; the C image cannot serve C++ at all |
 | `gcc2.8.1sn-cxx` | `gcc/2.8.1-sn-cxx-n64` | verified alias | the `marijnvdwerf/sn64` 2.8.1 assets as `gcc2.8.1sn` plus the `cc1pln64.exe` front end that the C profile does not install |
@@ -248,7 +248,7 @@ version matches, the row says so.
 | `psyq3.6` | `psyq/3.6-ps1` | verified alias | the `mkst/esa` psyq3.6 asset, same DOS pipeline as `psyq3.3` |
 | `psyq_263_221` | `psyq/2.6.3-ps1` | verified alias | decomp.me's own repack of PSY-Q 2.6.3 (CC1PSX + ASPSX + the parser) under the dosemu2 pipeline; the asset already carries psyq-obj-parser |
 | `cygnus-2.7-96Q3` | `saturn/cygnus-2.7-96Q3-saturn` | verified alias | the `sozud/saturn-compilers` `cygnus-2.7-96Q3-bin` subtree (CPP/CC1/AS) under dosemu2; the final coff-sh -> elf32-sh conversion uses `sh-elf-objcopy` as in decomp.me's recipe, because the archive's own DOS OBJCOPY.EXE exits 1 under the emulator |
-| `icc5.0.1-010525z` | `icc/5.0.1-010525z-win32` | verified alias | decomp.me's two-file recipe for this id is Microsoft C 6.0 (linker) plus `bwrsandman/icc5.0.1.010525Z`; an earlier round here downloaded only the first file and mis-filed the id as *not an Intel compiler*.  Compiling (`/c`) needs just the Intel tree, whose `icl.exe` reports Version 5.0.1 Build 010525Z |
+| `icc5.0.1-010525z` | `icc/5.0.1-010525z-win32` | verified alias | decomp.me's two-file recipe for this ID is Microsoft C 6.0 (linker) plus `bwrsandman/icc5.0.1.010525Z`; an earlier round here downloaded only the first file and mis-filed the ID as *not an Intel compiler*.  Compiling (`/c`) needs just the Intel tree, whose `icl.exe` reports Version 5.0.1 Build 010525Z |
 | `ido4.1` | `ido/4.1-n64` | verified alias | decomp.me's `ido4.1` recipe (bundled `qemu-irix-4.0` running the IRIX `cc` with `-EL`, then the asset's own `ecoff_tool.py`).  It was blocked here until the image moved to a GLIBC_2.38+ base: Ubuntu noble's 2.39 loads that emulator where bookworm's 2.36 aborted |
 | `psp-gcc-1.3.1` | `psp-gcc/1.3.1-psp` | covered by the profile key | the asset's split layout (driver in `psp/bin`, internals in `lib/gcc-lib`) reassembled under the prefix the driver hard-codes, `/usr/local/psp/devkit`. An earlier round recorded it as blocked because `as`/`ld` looked empty, but they are real 32-bit i386 binaries; what is missing is the `pspspecs`/`pspfixup`/`psplibgen` trio that only matters for linking |
 
@@ -277,8 +277,8 @@ image here, each because of a provenance or asset problem:
 
 | Toolchain | Why it is not shipped |
 | --- | --- |
-| IDO IRIX4-flavoured trees (`ido7.1_irix4`, `ido7.1_irix4_c++`) | these are not vendor toolchains but decomp.me's own `cc-irix4` driver stitching three trees together (the 4.1 front end, the 5.3 `c++` cfront and the 7.1 backend, the latter two from archives we do pin).  The GLIBC_2.38 obstacle is gone (`ido/4.1-n64` runs the bundled `qemu-irix-4.0` on the Ubuntu-noble base), so what remains is that no vendor id maps to this franken-driver; the plain `ido7.1_irix` id *is* shipped as the static recomp |
-| IDO Pascal ids (`ido5.3Pascal`, `ido7.1Pascal`) | decomp.me reuses the C recomp assets and only flips a language flag; neither `ido-5.3-recomp-linux.tar.gz` nor `ido-7.1-recomp-linux.tar.gz` contains a Pascal front end (`pc`), so there is no artifact to ship |
+| IDO IRIX4-flavoured trees (`ido7.1_irix4`, `ido7.1_irix4_c++`) | these are not vendor toolchains but decomp.me's own `cc-irix4` driver stitching three trees together (the 4.1 front end, the 5.3 `c++` cfront and the 7.1 backend, the latter two from archives we do pin).  The GLIBC_2.38 obstacle is gone (`ido/4.1-n64` runs the bundled `qemu-irix-4.0` on the Ubuntu-noble base), so what remains is that no vendor ID maps to this franken-driver; the plain `ido7.1_irix` ID *is* shipped as the static recomp |
+| IDO Pascal IDs (`ido5.3Pascal`, `ido7.1Pascal`) | decomp.me reuses the C recomp assets and only flips a language flag; neither `ido-5.3-recomp-linux.tar.gz` nor `ido-7.1-recomp-linux.tar.gz` contains a Pascal front end (`pc`), so there is no artifact to ship |
 | `wibo_dlls` | not a compiler: decomp.me's dated `msvcrt_*.zip` DLL bundle that its wibo-backed Windows toolchains mount at run time.  Our images get the same effect from the shared base image's wine/wibo prefix |
 | `dummy_longrunning` | not a compiler: decomp.me's job-timeout fixture (`sleep 3600`) |
 | psp-gcc 1.7.1 (`psp-gcc-1.7.1`) | its asset ships **0-byte** `psp/bin/{ar,as,g++,ld,nm,ranlib,strip}` (re-verified 2026-09-15: tarball sha256 `55d4267b1d74855157501d5fd61ed31b68d961a737306b5831b582a2d58f3484`, 7,412,657 bytes; only `gcc`/`c++` and `cc1`/`cc1plus` are real 32-bit ELF), and none of the `pspspecs`/`pspfixup`/`psplibgen` scripts the driver hard-codes, so the driver's cc1 runs and then fails with "cannot exec `/usr/local/psp/devkit/bin/as`: Exec format error".  `psp-gcc-1.3.1` from the same release series carries real 32-bit binutils and *is* shipped; note that decomp.me's own compiler list serves only 1.3.1 as well |

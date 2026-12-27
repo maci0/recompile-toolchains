@@ -33,7 +33,7 @@ downloads with a verification step (`check_exe`/`check_file` there, a
 | Isolation | host install plus CE's own execution sandbox | the container boundary; `--network none` runs |
 | Fetch | tarballs, S3, installer scripts, `url` templates with `{{name}}` | one pinned URL + sha256 per profile (secondary pins for binutils/parsers/SDKs) |
 | Verification | `check_exe` runs the installed binary once | sha256 verified in-build, plus a per-image smoke compile and contract tests |
-| Name normalisation | `compiler.<id>` entries may share one install, differing in flags/target | `aliases` map community ids to a profile, with hash evidence in [`PROVENANCE.md`](PROVENANCE.md) |
+| Name normalisation | `compiler.<id>` entries may share one install, differing in flags/target | `aliases` map community IDs to a profile, with hash evidence in [`PROVENANCE.md`](PROVENANCE.md) |
 | Per-compiler flags/version regex | yes, first-class (`options`, `versionRe`) | no: the wrapper forwards argv, the consumer supplies flags |
 | Scope | a compile *service* (execution, caching, UI) | the toolchains and their runtimes only |
 

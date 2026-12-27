@@ -473,7 +473,7 @@ SOURCES: dict[str, tuple[str, str]] = {
     ),
 }
 
-#: Community (decomp.me) ids that resolve to images here, with the evidence.
+#: Community (decomp.me) IDs that resolve to images here, with the evidence.
 #: Only rows whose equivalence was *verified* get an alias in ``sources.json``;
 #: the rest explain why a same-version id is nevertheless a different build.
 #: (decompme id, our profile, status, evidence)
@@ -522,7 +522,7 @@ EQUIVALENCES: tuple[tuple[str, str, str, str], ...] = (
         "msvc-6.0-win9x",
         "verified alias (distinct build)",
         (
-            "the win9x repack decomp.me serves under this id, shipped here as its own "
+            "the win9x repack decomp.me serves under this ID, shipped here as its own "
             "image because its front ends differ from `msvc-6.0`'s "
             "(`c1xx.dll` `71554a7688` vs `f3f0245453`), with the same banner 12.00.8168"
         ),
@@ -551,7 +551,7 @@ EQUIVALENCES: tuple[tuple[str, str, str, str], ...] = (
         "covered from `archaic-msvc`",
         (
             "decomp.me's 4.1 asset and the `archaic-msvc/msvc410` tree carry the same "
-            "`cl.exe` (`899f0f597f`), so the id needs no second image"
+            "`cl.exe` (`899f0f597f`), so the ID needs no second image"
         ),
     ),
     (
@@ -559,7 +559,7 @@ EQUIVALENCES: tuple[tuple[str, str, str, str], ...] = (
         "msvc-4.0",
         "verified alias",
         (
-            "decomp.me serves `itsmattkc/MSVC400@821e942f` for this id; our "
+            "decomp.me serves `itsmattkc/MSVC400@821e942f` for this ID; our "
             "`archaic-toolchains/msvc400` tree has the same compilers "
             "(`cl.exe` `f097e736bb04`, `c1.exe` `7a7c14aff963`, `c1xx.exe` "
             "`3376b1dfaff0`)"
@@ -581,7 +581,7 @@ EQUIVALENCES: tuple[tuple[str, str, str, str], ...] = (
         "verified alias",
         (
             "decomp.me serves OmniBlade's win9x repack (`msvc7.0.tar.gz`) under this "
-            "id; the `archaic-msvc/msvc710` `Vc7/bin` carries the same compiler "
+            "ID; the `archaic-msvc/msvc710` `Vc7/bin` carries the same compiler "
             "(`cl.exe` `2ecf86a3edfd`, `c1.dll` `11f452af93f8`, `c1xx.dll` "
             "`353f3d5dcd05`, `c2.dll` `bcd28f39b179`); only stray `.config`/`.sql` "
             "files differ"
@@ -604,7 +604,7 @@ EQUIVALENCES: tuple[tuple[str, str, str, str], ...] = (
         "msvc-8.0-portable",
         "verified alias (distinct build)",
         (
-            "the portable repack decomp.me serves for this id: same banner "
+            "the portable repack decomp.me serves for this ID: same banner "
             "(14.00.50727.42) as `msvc-8.0` but patched binaries "
             "(`cl.exe` `6e7de73a82ac` vs `3cbf4306526c`).  The repack's other commit "
             "(`msvc8.0`, d6c4aa20) *is* byte-identical to ours and is not shipped twice"
@@ -678,7 +678,7 @@ EQUIVALENCES: tuple[tuple[str, str, str, str], ...] = (
         "verified alias",
         (
             "IDO 5.3 with the assembler dialect selected (`.s` input); the driver is "
-            "the same `cc`, the id only switches decomp.me's language flag"
+            "the same `cc`, the ID only switches decomp.me's language flag"
         ),
     ),
     (
@@ -697,7 +697,7 @@ EQUIVALENCES: tuple[tuple[str, str, str, str], ...] = (
         "ido-5.3-irix",
         "equivalent (same tree)",
         (
-            "the smash-brothers decomp id names the `ssb_ido5.3.tar` asset we pin; the "
+            "the smash-brothers decomp ID names the `ssb_ido5.3.tar` asset we pin; the "
             "`usr/irix4` sub-tree of that archive is the part that does not run here"
         ),
     ),
@@ -864,9 +864,9 @@ EQUIVALENCES: tuple[tuple[str, str, str, str], ...] = (
         "icc-5.0.1-010525z",
         "verified alias",
         (
-            "decomp.me's two-file recipe for this id is Microsoft C 6.0 (linker) plus "
+            "decomp.me's two-file recipe for this ID is Microsoft C 6.0 (linker) plus "
             "`bwrsandman/icc5.0.1.010525Z`; an earlier round here downloaded only the "
-            "first file and mis-filed the id as *not an Intel compiler*.  Compiling "
+            "first file and mis-filed the ID as *not an Intel compiler*.  Compiling "
             "(`/c`) needs just the Intel tree, whose `icl.exe` reports Version 5.0.1 "
             "Build 010525Z"
         ),
@@ -909,12 +909,12 @@ GAPS: tuple[tuple[str, str], ...] = (
             "and the 7.1 backend, the latter two from archives we do pin).  The "
             "GLIBC_2.38 obstacle is gone (`ido/4.1-n64` runs the bundled "
             "`qemu-irix-4.0` on the Ubuntu-noble base), so what remains is that no "
-            "vendor id maps to this franken-driver; the plain `ido7.1_irix` id *is* "
+            "vendor ID maps to this franken-driver; the plain `ido7.1_irix` ID *is* "
             "shipped as the static recomp"
         ),
     ),
     (
-        "IDO Pascal ids (`ido5.3Pascal`, `ido7.1Pascal`)",
+        "IDO Pascal IDs (`ido5.3Pascal`, `ido7.1Pascal`)",
         (
             "decomp.me reuses the C recomp assets and only flips a language flag; "
             "neither `ido-5.3-recomp-linux.tar.gz` nor `ido-7.1-recomp-linux.tar.gz` "
@@ -1307,14 +1307,14 @@ def provenance(entries: dict[str, dict[str, object]]) -> str:
         "  and .ii measured on the image), valid or malformed. Its wrapper",
         "  refuses such a -c compile with 2 and names the accepted suffixes.",
         "",
-        "## Community id mappings",
+        "## Community ID mappings",
         "",
         "decomp.me names some of these compilers differently.  Where the images",
-        "are provably the same compiler, the community id is registered as an",
+        "are provably the same compiler, the community ID is registered as an",
         "alias (`./build.sh msvc6.5` builds `msvc/6.0-sp5-win32`); where only the",
         "version matches, the row says so.",
         "",
-        "| Community id | Image here | Status | Evidence |",
+        "| Community ID | Image here | Status | Evidence |",
         "| --- | --- | --- | --- |",
     ]
     for community, profile, status, evidence in EQUIVALENCES:

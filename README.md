@@ -38,17 +38,12 @@ existing settings such as `REBREW_TOOLCHAINS_DIR`, `REBREW_BUILD_JOBS` and
 `REBREW_RUNNER` keep their names. The repository rename does not change
 image identities or consumer configuration.
 
-Compiler archive extraction uses `tar --no-same-owner`: the build's root user
-owns installed payloads, rather than importing unrelated numeric IDs from the
-publisher's archive. Images still run as the non-root `rebrew` user. This lets
-rootless engines unpack the images with ordinary subordinate UID and GID ranges.
-
 ## Why
 
 [rebrew](https://github.com/maci0/rebrew) uses these images for
 compiler-in-the-loop decompilation. They are packaged separately so that any
 tool can use them without rebrew. The reference consumer is a local `recompile`
-service, which takes C source and a toolchain id and returns the object.
+service, which takes C source and a toolchain ID and returns the object.
 
 ## Status
 
@@ -83,13 +78,18 @@ class, and `make images` checks the images a host holds.  Open:
 | `./build.sh gcc-14.2.0` | The GCC image, `gcc/14.2.0-linux-x64` |
 | `./build.sh mwcc_233_163` | `mwcc/2.3.3-163-gc`, by its community alias |
 
-The `PREFIX` environment variable re-tags the images (`PREFIX=archaic ./build.sh` →
-`archaic/msvc:6.0-win32`). The builder adds OCI labels for the checkout's Git
-version and commit. Use `REBREW_RELEASE_BUILD=1 ./build.sh` for release
-images. This requires a clean checkout at a version tag. Before publishing,
-run `PREFIX=<build-prefix> REBREW_SMOKE_BUILT=1 sh tests/smoke.sh <profile> ...`
-on every profile selected for the release. This exercises the local images
-that will be published.
+The `PREFIX` environment variable re-tags the images: for example,
+`PREFIX=archaic ./build.sh` builds `archaic/msvc:6.0-win32`. The builder adds
+OCI labels for the checkout's Git version and commit. Use
+`REBREW_RELEASE_BUILD=1 ./build.sh` for release images. This requires a clean
+checkout at a version tag. Before publishing, run `PREFIX=<build-prefix>
+REBREW_SMOKE_BUILT=1 sh tests/smoke.sh <profile> ...` on every profile selected
+for the release. This exercises the local images that will be published.
+
+Compiler archive extraction uses `tar --no-same-owner`: the build's root user
+owns installed payloads, rather than importing unrelated numeric IDs from the
+publisher's archive. Images still run as the non-root `rebrew` user. This lets
+rootless engines unpack the images with ordinary subordinate UID and GID ranges.
 
 The builder follows the selected images' base
 dependency chains and builds only the required shared bases, in order: `rebrew/base` (Debian with Wine, wibo and DOSBox), `rebrew/base-noble`
@@ -110,7 +110,7 @@ All names follow one scheme. A toolchain lives in
 `switch`; the catalog lists every one), its manifest key in `sources.json` is
 `<family>-<version>[-<variant>]`, and its image tag is
 `<PREFIX>/<family>:<version>-<platform>`. Every profile may also carry
-`aliases`: the decomp.me ids and pre-normalization rebrew names (`mwcc_233_163`,
+`aliases`: the decomp.me IDs and pre-normalization rebrew names (`mwcc_233_163`,
 `ido7.1`, `shc-v5.1r13`, `ee-gcc2.95.3-136`, ...), so `./build.sh <alias>`
 resolves to the same canonical directory; an alias that would shadow a profile name or
 a second directory is rejected at startup.
@@ -149,7 +149,7 @@ look like a broken manifest).
 `make images` checks images already built: each one's build history must verify
 the SHA-256 of every download its recipe fetches, and no two entries may hold
 byte-identical compiler binaries unless one declares the other in
-`same_compiler_as` (one compiler under two ids, identical objects: the product
+`same_compiler_as` (one compiler under two IDs, identical objects: the product
 versions `msvc-1.52` and `msvc-1.5`, or `msvc-6.0-sp1` and `msvc-6.0`, whose
 service pack left the compiler alone) or `variant_of`, which it then verifies.
 It reads the local engine, or a registry with `make images REGISTRY=<url>`
@@ -319,8 +319,8 @@ The [2026-10-25 ingestion report](docs/RELATED-WORK.md#ingestion-and-repairs--20
   it from `sources.json` and the Dockerfiles, and `make test` fails when it is
   out of date.
 - [tools/decompme_drift.py](tools/decompme_drift.py): compares this catalog
-  with decomp.me's. It reports which of its compiler ids resolve to an image
-  here, how many pin the same upstream artifact, and which ids are not provided.
+  with decomp.me's. It reports which of its compiler IDs resolve to an image
+  here, how many pin the same upstream artifact, and which IDs are not provided.
   Every gap is declared in the tool with a reason, so a change on their side
   makes it fail. It needs network access and is not part of `make test`.
 - [docs/PROVENANCE.md](docs/PROVENANCE.md): where every pinned download comes
@@ -350,7 +350,7 @@ The [2026-10-25 ingestion report](docs/RELATED-WORK.md#ingestion-and-repairs--20
   `sources.json` and the Dockerfiles, and `make test` verifies it. Consumers
   vendor it by SHA-256 instead of keeping another copy of the manifest. A row is
   a recipe and the tag `./build.sh` gives its image; it does not say the image
-  is published anywhere. A deployment runs the ids whose images its runtime
+  is published anywhere. A deployment runs the IDs whose images its runtime
   holds (`make images` lists them).
   [toolchains.json.sha256](toolchains.json.sha256) beside it is that SHA-256 in
   `sha256sum -c` form, generated and checked with it.
@@ -396,7 +396,7 @@ preservation organizations supply most of the PC compilers:
   `tc31`, `borlandc55`, `delphi10`).
 
 `sources.json` records, per toolchain: the pinned download URL, SHA-256,
-the git commit the pin was taken from, layout and any aliases.  The community compiler ids and
+the git commit the pin was taken from, layout and any aliases.  The community compiler IDs and
 version mappings follow
 [decompme/compilers](https://github.com/decompme/compilers) (pinned at
 `0884197d`), which is where the preserved console compilers are cataloged.

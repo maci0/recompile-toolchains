@@ -10,6 +10,15 @@ contains one compiler and the runtime it needs (wine, wibo, DOSBox, dosemu2,
 Daze, qemu-irix or native Linux). The entrypoint is the compiler wrapper: mount
 a work directory and pass compiler flags.
 
+<p>
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/maci0/recompile-toolchains/main/.github/readme/banner-narrow-dark.png">
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/maci0/recompile-toolchains/main/.github/readme/banner-narrow-light.png">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/maci0/recompile-toolchains/main/.github/readme/banner-dark.png">
+    <img src="https://raw.githubusercontent.com/maci0/recompile-toolchains/main/.github/readme/banner-light.png" width="1280" alt="358 images by platform, one cell each: PlayStation 61, Windows 32-bit 51, PlayStation 2 42, GameCube 26, and more.">
+  </picture>
+</p>
+
 The generated [toolchain catalog](docs/TOOLCHAINS.md) gives the current count
 and lists every image with its entrypoint, runtime, aliases and pin.
 [docs/ADDING-TOOLCHAIN.md](docs/ADDING-TOOLCHAIN.md) explains how to add
@@ -67,12 +76,12 @@ class, and `make images` checks the images a host holds.  Open:
 
 ## Build
 
-```bash
-./build.sh                # base + every toolchain image
-./build.sh msvc-6.0          # one image (accepts msvc/6.0-win32 or 6.0-win32)
-./build.sh gcc-14.2.0     # the GCC image (gcc/14.2.0-linux-x64)
-./build.sh mwcc_233_163   # community alias → mwcc/2.3.3-163-gc
-```
+| Command | What it builds |
+| --- | --- |
+| `./build.sh` | The base and every toolchain image |
+| `./build.sh msvc-6.0` | One image; `msvc/6.0-win32` and `6.0-win32` name it too |
+| `./build.sh gcc-14.2.0` | The GCC image, `gcc/14.2.0-linux-x64` |
+| `./build.sh mwcc_233_163` | `mwcc/2.3.3-163-gc`, by its community alias |
 
 `PREFIX` env var re-tags the images (`PREFIX=archaic ./build.sh` →
 `archaic/msvc:6.0-win32`). The builder adds OCI labels for the checkout's Git
@@ -82,7 +91,7 @@ run `PREFIX=<build-prefix> REBREW_SMOKE_BUILT=1 sh tests/smoke.sh <profile> ...`
 on every profile selected for the release. This exercises the local images
 that will be published.
 
-The builder follows the selected images’ base
+The builder follows the selected images' base
 dependency chains and builds only the required shared bases, in order: `rebrew/base` (Debian + wine/wibo/dosbox), `rebrew/base-noble`
 (Ubuntu 24.04 + the wrapper helpers and user, for toolchains Debian cannot
 host) and `rebrew/base-dosemu` (base-noble + dosemu2 + dj64, for the 16-bit DOS
@@ -192,62 +201,58 @@ directory's mode or map the user yourself with `--user "$(id -u):$(id -g)"`
 owner, which is uid 1000):
 
 ```bash
-# MSVC 6.0 (wine inside the image)
-docker run --rm -v "$PWD":/work -w /work rebrew/msvc:6.0-win32 /c /O2 f.c   # → f.obj
+# MSVC 6.0, with wine inside the image; writes f.obj
+docker run --rm -v "$PWD":/work -w /work rebrew/msvc:6.0-win32 /c /O2 f.c
 
-# Same image, wibo instead of wine: much faster for plain console tools.
+# The same image with wibo instead of wine: much faster for plain console tools.
 # The wrapper reads REBREW_RUNNER (wine is the default; wibo is the minimal
 # decompals PE loader baked into the base image).
-docker run --rm -e REBREW_RUNNER=wibo -v "$PWD":/work -w /work rebrew/msvc:6.0-win32 /c /O2 f.c
+docker run --rm -e REBREW_RUNNER=wibo -v "$PWD":/work -w /work \
+  rebrew/msvc:6.0-win32 /c /O2 f.c
 
-# MSVC 1.52 / Turbo C 3.1 / Delphi 1.0 (DOSBox inside the image)
-docker run --rm -v "$PWD":/work -w /work rebrew/msvc:1.52-win16 /c /O2 f.c
-docker run --rm -v "$PWD":/work -w /work rebrew/borland:3.1-win16 -c f.c
-docker run --rm -v "$PWD":/work -w /work rebrew/delphi:1.0-win16 hello.dpr
-
-# Watcom (native Linux binary in the image, POSIX-ish flags)
-docker run --rm -v "$PWD":/work -w /work rebrew/watcom:2.0-win32 -fo=f.obj -zq f.c
-
-# 16-bit DOS compilers that need a DPMI host: PSY-Q 3.x/2.6.3 and Saturn
-# Cygnus.  These run under dosemu2 (DOSBox cannot load their DJGPP stub), which
-# drives the CPU through KVM, so they take --device /dev/kvm:
-docker run --rm --device /dev/kvm -v "$PWD":/work -w /work rebrew/psyq:3.3-ps1 -c f.c -o f.o
-
-# GCC / Clang (native Linux compilers in the image; the GCC image is built
-# from the GNU source tarball, Clang from LLVM's prebuilt release)
-docker run --rm -v "$PWD":/work -w /work rebrew/gcc:14.2.0-linux-x64 -c f.c -o f.o
-docker run --rm -v "$PWD":/work -w /work rebrew/gcc:12.3.0-linux-x64 -c f.c -o f.o
-docker run --rm -v "$PWD":/work -w /work rebrew/clang:18.1.8-linux-x64 -c f.c -o f.o
-
-# MinGW-w64 GCC (i686 target): the driver is a Windows PE binary, so the
-# wrapper runs it through wine like the MSVC images
-docker run --rm -v "$PWD":/work -w /work rebrew/mingw:16.2.0-win32 -c f.c -o f.o
-
-# Console decomp toolchains (platform-suffixed tags: <family>:<ver>-<platform>)
-docker run --rm -v "$PWD":/work -w /work rebrew/ido:7.1-n64 -c f.c -o f.o        # N64
-docker run --rm -v "$PWD":/work -w /work rebrew/gcc:2.7.2-kmc-n64 -c f.c -o f.o  # N64 (KMC)
-docker run --rm -v "$PWD":/work -w /work rebrew/gcc:2.6.3-ps1 -c f.c -o f.o      # PS1
-docker run --rm -v "$PWD":/work -w /work rebrew/psyq:4.5-ps1 -c f.c -o f.o       # PS1 SDK
-docker run --rm -v "$PWD":/work -w /work rebrew/agbcc:gba -O2 f.c -o f.s         # GBA (asm out)
-docker run --rm -v "$PWD":/work -w /work rebrew/gcc:2.96-gba -c f.c -o f.o       # GBA (Camelot)
-docker run --rm -v "$PWD":/work -w /work rebrew/mwcc:2.3.3-163-gc -c f.c -o f.o  # GameCube (wine)
-docker run --rm -v "$PWD":/work -w /work rebrew/mwcc:2.4.7-92p1-wii -c f.c -o f.o # Wii
-docker run --rm -v "$PWD":/work -w /work rebrew/prodg:3.9.3-gc -c f.c -o f.o     # GameCube (ProDG)
-docker run --rm -v "$PWD":/work -w /work rebrew/mwcps2:3.0.3-ps2 -c f.c -o f.o   # PS2 (wine)
-docker run --rm -v "$PWD":/work -w /work rebrew/ee-gcc:2.95.3-136-ps2 -c f.c -o f.o # PS2 EE
-docker run --rm -v "$PWD":/work -w /work rebrew/iop-gcc:2.8.1-ps2 -c f.c -o f.o  # PS2 IOP
-docker run --rm -v "$PWD":/work -w /work rebrew/shc:5.1r13-dreamcast -c f.c -o f.o # Dreamcast
-docker run --rm -v "$PWD":/work -w /work rebrew/mwccarm:2.0-87-nds -proc arm946e -c f.c -o f.o # NDS
-docker run --rm -v "$PWD":/work -w /work rebrew/armcc:5.04-82-3ds --cpu=MPCore -c f.c -o f.o  # 3DS
-docker run --rm -v "$PWD":/work -w /work rebrew/mwccpsp:3.0.1-210-psp -c f.c -o f.o  # PSP
-docker run --rm -v "$PWD":/work -w /work rebrew/mwccps1:r5-ps1 -O4 -c f.c -o f.o  # PS1 (CodeWarrior)
-docker run --rm -v "$PWD":/work -w /work rebrew/mwccdc:r2-dreamcast -O4 -c f.c -o f.o  # Dreamcast (CodeWarrior)
-docker run --rm -v "$PWD":/work -w /work rebrew/ghs:5.3.22-wiiu -c f.c -o f.o    # Wii U
-docker run --rm -v "$PWD":/work -w /work rebrew/ido:5.2-n64 -c -G0 -non_shared -32 f.c -o f.o # N64 (IRIX IDO)
-docker run --rm -v "$PWD":/work -w /work rebrew/psyq:4.6-ps1 -c f.c -o f.obj      # PS1 (CCPSX)
-docker run --rm -v "$PWD":/work -w /work rebrew/msvc-ppc:16.00.11886-x360 /c f.c  # Xbox 360
-docker run --rm -v "$PWD":/work -w /work rebrew/clang:4.0.1-switch -c f.c -o f.o # Switch
+# 16-bit DOS compilers that need a DPMI host: PSY-Q 3.x/2.6.3 and Saturn Cygnus.
+# These run under dosemu2 (DOSBox cannot load their DJGPP stub), which drives the
+# CPU through KVM, so they take --device /dev/kvm:
+docker run --rm --device /dev/kvm -v "$PWD":/work -w /work \
+  rebrew/psyq:3.3-ps1 -c f.c -o f.o
 ```
+
+Every other image takes the first form. Tags of the console toolchains end in the platform
+(`<family>:<version>-<platform>`).
+
+| Target | Image | Arguments |
+| --- | --- | --- |
+| 16-bit Windows (DOSBox) | `rebrew/msvc:1.52-win16` | `/c /O2 f.c` |
+| 16-bit Windows, Turbo C 3.1 (DOSBox) | `rebrew/borland:3.1-win16` | `-c f.c` |
+| 16-bit Windows, Delphi 1.0 (DOSBox) | `rebrew/delphi:1.0-win16` | `hello.dpr` |
+| 32-bit Windows, Watcom (native Linux binary, POSIX-ish flags) | `rebrew/watcom:2.0-win32` | `-fo=f.obj -zq f.c` |
+| Linux, GCC built from the GNU source tarball | `rebrew/gcc:14.2.0-linux-x64` | `-c f.c -o f.o` |
+| Linux, GCC | `rebrew/gcc:12.3.0-linux-x64` | `-c f.c -o f.o` |
+| Linux, Clang from LLVM's prebuilt release | `rebrew/clang:18.1.8-linux-x64` | `-c f.c -o f.o` |
+| 32-bit Windows, MinGW-w64 GCC (i686); the driver is a PE binary, run through wine | `rebrew/mingw:16.2.0-win32` | `-c f.c -o f.o` |
+| N64 | `rebrew/ido:7.1-n64` | `-c f.c -o f.o` |
+| N64 (KMC) | `rebrew/gcc:2.7.2-kmc-n64` | `-c f.c -o f.o` |
+| PS1 | `rebrew/gcc:2.6.3-ps1` | `-c f.c -o f.o` |
+| PS1 SDK | `rebrew/psyq:4.5-ps1` | `-c f.c -o f.o` |
+| GBA (asm out) | `rebrew/agbcc:gba` | `-O2 f.c -o f.s` |
+| GBA (Camelot) | `rebrew/gcc:2.96-gba` | `-c f.c -o f.o` |
+| GameCube (wine) | `rebrew/mwcc:2.3.3-163-gc` | `-c f.c -o f.o` |
+| Wii | `rebrew/mwcc:2.4.7-92p1-wii` | `-c f.c -o f.o` |
+| GameCube (ProDG) | `rebrew/prodg:3.9.3-gc` | `-c f.c -o f.o` |
+| PS2 (wine) | `rebrew/mwcps2:3.0.3-ps2` | `-c f.c -o f.o` |
+| PS2 EE | `rebrew/ee-gcc:2.95.3-136-ps2` | `-c f.c -o f.o` |
+| PS2 IOP | `rebrew/iop-gcc:2.8.1-ps2` | `-c f.c -o f.o` |
+| Dreamcast | `rebrew/shc:5.1r13-dreamcast` | `-c f.c -o f.o` |
+| NDS | `rebrew/mwccarm:2.0-87-nds` | `-proc arm946e -c f.c -o f.o` |
+| 3DS | `rebrew/armcc:5.04-82-3ds` | `--cpu=MPCore -c f.c -o f.o` |
+| PSP | `rebrew/mwccpsp:3.0.1-210-psp` | `-c f.c -o f.o` |
+| PS1 (CodeWarrior) | `rebrew/mwccps1:r5-ps1` | `-O4 -c f.c -o f.o` |
+| Dreamcast (CodeWarrior) | `rebrew/mwccdc:r2-dreamcast` | `-O4 -c f.c -o f.o` |
+| Wii U | `rebrew/ghs:5.3.22-wiiu` | `-c f.c -o f.o` |
+| N64 (IRIX IDO) | `rebrew/ido:5.2-n64` | `-c -G0 -non_shared -32 f.c -o f.o` |
+| PS1 (CCPSX) | `rebrew/psyq:4.6-ps1` | `-c f.c -o f.obj` |
+| Xbox 360 | `rebrew/msvc-ppc:16.00.11886-x360` | `/c f.c` |
+| Switch | `rebrew/clang:4.0.1-switch` | `-c f.c -o f.o` |
 
 The PE-driving wrappers (the 32-bit MSVC/Borland images and the MinGW images)
 run the compiler through `rebrew_run`, which dispatches on the `REBREW_RUNNER`
@@ -362,7 +367,7 @@ file nor its hash is copied by hand:
 tag=v1.16.0
 base=https://raw.githubusercontent.com/maci0/recompile-toolchains/$tag
 curl -fsSL -O "$base/toolchains.json" -O "$base/toolchains.json.sha256"
-sha256sum -c toolchains.json.sha256   # toolchains.json: OK
+sha256sum -c toolchains.json.sha256
 ```
 
 Releases before 1.16.0 publish `toolchains.json` only (1.15.0's sha256 is
@@ -383,7 +388,7 @@ preservation organizations supply most of the PC compilers:
 - [`archaic-msvc`](https://github.com/archaic-msvc) (community-run): the
   archived 32-bit Microsoft VC++ trees (`msvc1000`, `msvc1100`, `msvc200`,
   `msvc410`, `msvc420`, `msvc500(+sp1..sp3)`, `msvc600(+sp5, sp5_vcpp, sp6)`,
-  `msvc700(+sp1)`, `msvc710_sp1`, `msvc800(+sp1)`, `msvc900`): MSVC 2.0–11.0 and
+  `msvc700(+sp1)`, `msvc710_sp1`, `msvc800(+sp1)`, `msvc900`): MSVC 2.0 to 11.0 and
   every service pack available there.
 - [`archaic-toolchains`](https://github.com/archaic-toolchains) (our own): the
   reconstructed 16-bit trees and the Borland/Delphi media (`msvc10`, `msvc15`,
@@ -399,7 +404,7 @@ Notes on selected families follow. The generated
 [provenance record](docs/PROVENANCE.md) lists every upstream and the
 [catalog](docs/TOOLCHAINS.md) every profile and pin.
 
-- **MSVC 1.0–12.0 Update 4.** `archaic-msvc` (github.com/archaic-msvc) preservation
+- **MSVC 1.0 to 12.0 Update 4.** `archaic-msvc` (github.com/archaic-msvc) preservation
   repos, plus `archaic-toolchains/msvc210` (a copy of `archaic-msvc/msvc210`),
   `archaic-toolchains/msvc400` and the `archaic-toolchains`
   service-pack repos (`msvc600_sp{1,2,3,4}`, `msvc900_sp1`); VC 6.0 SP3/SP4

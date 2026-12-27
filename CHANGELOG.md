@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- The README opens with a picture of the catalog: 358 images by platform, the count of `toolchains.json` at 1.24.0. A table replaces 31 near-identical build commands, and one lists the image and source of each family.
 - The README, the guide to adding a toolchain and three script messages are reworded. No image, pin or catalogue row changes.
 - CI installs uv 0.14.0.
 - The six CodeWarrior images download from our copies in `archaic-toolchains` (release `2026-12-23` of `codewarrior-ps1` and `codewarrior-dreamcast`) instead of archive.org. The files and their sha256 pins are unchanged.

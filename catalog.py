@@ -18,7 +18,7 @@ import re
 import sys
 from pathlib import Path
 from urllib.parse import urlsplit
-lazy import json
+import json
 
 REPO = Path(__file__).resolve().parent
 DOC = REPO / "docs" / "TOOLCHAINS.md"
@@ -268,6 +268,10 @@ SOURCES: dict[str, tuple[str, str]] = {
     ),
     "archive.org/download/bcd50r1": (
         "Borland C++ Development Suite 5.0 R1 CD, preserved by the Internet Archive",
+        "proprietary",
+    ),
+    "archive.org/download/bcd501r1c": (
+        "Borland C++ Development Suite 5.01 R1C CD, preserved by the Internet Archive",
         "proprietary",
     ),
     "github.com/archaic-toolchains/borland-cpp-ide": (

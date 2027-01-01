@@ -67,6 +67,7 @@ listed here, so a new upstream cannot arrive undocumented.
 | `github.com/pmret` | `gcc-papermario` / `binutils-papermario`: N64 rebuilds for the Paper Mario decomp | GPL | 1 |
 | `github.com/ps2dev/ps2dev` | PS2 homebrew EE and IOP SDK bundle | GPL compiler and binutils; SDK and library component terms | 2 |
 | `github.com/sozud/saturn-compiler-repro` | Native Linux reproductions of the Sega Saturn Cygnus 2.7-96Q3 compiler | GPL compiler sources; AGPL-3.0 reproduction tooling | 2 |
+| `archive.org/download/bcd501r1c` | Borland C++ Development Suite 5.01 R1C CD, preserved by the Internet Archive | proprietary | 1 |
 | `archive.org/download/bcd50r1` | Borland C++ Development Suite 5.0 R1 CD, preserved by the Internet Archive | proprietary | 1 |
 | `codeload.github.com/autc04/Retro68` | Commit-pinned Retro68 source; Apple Universal Interfaces excluded | GPL-3.0-or-later and component terms | 1 |
 | `codeload.github.com/autc04/multiversal` | Commit-pinned open Multiversal Interfaces | MIT and component terms retained | 1 |

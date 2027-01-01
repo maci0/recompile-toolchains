@@ -1861,6 +1861,77 @@
     ],
     "tool_root": "/opt/bcc50/BIN"
   },
+  "borland-5.01": {
+    "family": "borland",
+    "host_dir": "borland/5.01-win32",
+    "flags_style": "posix",
+    "arg_style": "borland",
+    "obj_ext": ".obj",
+    "bits": 32,
+    "url": "https://archive.org/download/borlandcppdevsuite5.01/BCD501_R1C.ISO",
+    "sha256": "bf55d0e6f0d4e4ed6772c2571ac7c7a2c7dfd54563132ee5d400409fa64d3228",
+    "commit": "",
+    "recipe": {
+      "base": "base",
+      "apt": [
+        "libarchive-tools"
+      ],
+      "fetch": [
+        {
+          "pin": "primary",
+          "as": "/tmp/BCD501_R1C.ISO"
+        }
+      ],
+      "steps": [
+        {
+          "op": "mkdir",
+          "paths": [
+            "/opt/bcc501"
+          ]
+        },
+        {
+          "op": "script",
+          "run": "bsdtar -xf /tmp/BCD501_R1C.ISO --no-same-owner -C /opt/bcc501 --strip-components 1 BC5/BIN BC5/INCLUDE BC5/LIB"
+        },
+        {
+          "op": "rm",
+          "cmd": "rm /tmp/BCD501_R1C.ISO /opt/bcc501/BIN/BCC32.CFG"
+        },
+        {
+          "op": "chmod",
+          "cmd": "chmod -R a+rX /opt/bcc501"
+        },
+        {
+          "op": "guard",
+          "cmd": "ls /opt/bcc501/BIN/BCC32.EXE"
+        }
+      ],
+      "env": {},
+      "root": "bcc501",
+      "title": "rebrew Borland C++ 5.01 (win32, wine)",
+      "description": "Borland C++ 5.01 (win32, wine) toolchain image",
+      "entrypoint": "bcc",
+      "binary": "BIN/BCC32.EXE",
+      "runner": "wine",
+      "wrapper": {
+        "shape": "passthrough",
+        "validate_source": true,
+        "argv": [
+          "-I/opt/bcc501/INCLUDE",
+          "-L/opt/bcc501/LIB"
+        ],
+        "notes": [
+          "Compile with Borland C++ 5.01. The object defaults to <source>.obj."
+        ],
+        "set_e": true,
+        "file": "bcc-wrapper.sh"
+      }
+    },
+    "notes": [
+      "Borland C++ Development Suite 5.01 R1C CD. Use Wine."
+    ],
+    "tool_root": "/opt/bcc501/BIN"
+  },
   "borland-5.5": {
     "family": "borland",
     "host_dir": "borland/5.5-win32",
